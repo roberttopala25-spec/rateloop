@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rateloop · Informe mensual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#00FF41; --verde-o:#00AA2E; --negro:#1a1a1a; --gris:#2d3748; --gris-c:#E2E8F0; --rojo:#c53030; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  [hidden] { display:none !important; }
+  body { font-family:Inter,-apple-system,sans-serif; background:#f7fafc; color:var(--negro); font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .layout { max-width:1180px; margin:24px auto; padding:0 16px; display:grid; grid-template-columns:340px 1fr; gap:24px; align-items:start; }
+  .form { background:#fff; border:1px solid var(--gris-c); border-radius:4px; padding:20px; position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+  .form h1 { font-size:18px; }
+  .form .s { font-size:13px; color:var(--gris); margin:4px 0 8px; }
+  .form h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin:18px 0 6px; padding-top:12px; border-top:1px solid var(--gris-c); }
+  label { display:block; font-size:11px; font-weight:600; color:var(--gris); margin:8px 0 3px; }
+  input, textarea { width:100%; font:inherit; font-size:14px; border:1px solid var(--gris-c); border-radius:4px; padding:7px 9px; }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--verde); border-color:var(--negro); }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .btn { width:100%; margin-top:16px; background:var(--verde); border:0; font:inherit; font-weight:700; padding:12px; border-radius:4px; cursor:pointer; }
+  .btn.sec { background:#fff; border:1px solid var(--gris-c); margin-top:8px; font-weight:600; }
+
+  .hoja { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.08); }
+  .cab { background:var(--negro); color:#fff; padding:32px 40px; border-bottom:6px solid var(--verde); display:flex; justify-content:space-between; gap:24px; }
+  .marca { display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; }
+  .marca img { width:32px; }
+  .lbl { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--gris); }
+  .cab .lbl { color:var(--verde); }
+  .cab h1 { font-size:30px; line-height:1.15; letter-spacing:-.02em; margin-top:6px; }
+  .cab .der { text-align:right; color:#a0aec0; font-size:13px; }
+  .cuerpo { padding:32px 40px 40px; }
+  .hero { display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; border:2px solid var(--negro); border-radius:4px; padding:24px; }
+  .hero .col { text-align:center; }
+  .hero .n { font-size:56px; font-weight:800; letter-spacing:-.04em; line-height:1; margin:6px 0; }
+  .hero .n.verde { color:var(--verde-o); }
+  .hero .flecha { font-size:13px; font-weight:700; background:var(--verde); color:var(--negro); padding:6px 14px; border-radius:999px; white-space:nowrap; }
+  .hero .flecha.baja { background:#fed7d7; color:var(--rojo); }
+  .hero .sub { color:var(--gris); font-size:13px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0 8px; }
+  .kpi { border:1px solid var(--gris-c); border-radius:4px; padding:14px; }
+  .kpi .v { font-size:26px; font-weight:800; letter-spacing:-.02em; margin-top:2px; }
+  .kpi .d { font-size:12px; color:var(--gris); }
+  .kpi .d b.mas { color:var(--verde-o); } .kpi .d b.menos { color:var(--rojo); }
+  h2.sec { font-size:18px; margin:28px 0 10px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--gris); padding:8px 10px; border-bottom:2px solid var(--gris-c); }
+  td { padding:10px; border-bottom:1px solid var(--gris-c); }
+  tr.tu td { background:#f0fff4; font-weight:700; }
+  tr.tu td:first-child { border-left:4px solid var(--verde); }
+  .lista { list-style:none; }
+  .lista li { display:flex; gap:12px; padding:8px 0; border-bottom:1px solid var(--gris-c); }
+  .lista li::before { content:"✓"; flex:none; width:22px; height:22px; border-radius:50%; background:var(--verde); display:grid; place-items:center; font-size:12px; font-weight:800; }
+  .proximo { background:var(--negro); color:#fff; border-radius:4px; padding:22px 26px; margin-top:28px; }
+  .proximo .lbl { color:var(--verde); }
+  .proximo ol { margin:10px 0 0 20px; }
+  .proximo li { padding:3px 0; }
+  .pie { margin-top:28px; padding-top:16px; border-top:1px solid var(--gris-c); display:flex; justify-content:space-between; color:var(--gris); font-size:13px; gap:12px; flex-wrap:wrap; }
+  .vacio { color:var(--gris); font-style:italic; }
+
+  @media (max-width:980px) { .layout { grid-template-columns:1fr; } .form { position:static; max-height:none; } }
+  @media (max-width:640px) { .cab, .cuerpo { padding:24px 18px; } .cab { flex-direction:column; } .cab .der { text-align:left; } .kpis { grid-template-columns:1fr 1fr; } .hero { grid-template-columns:1fr; } .hero .n { font-size:44px; } }
+  @media print {
+    @page { size:A4; margin:10mm; }
+    body { background:#fff; } .form { display:none; } .layout { display:block; margin:0; padding:0; max-width:none; } .hoja { box-shadow:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    h2.sec, table, .proximo, .hero { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <form class="form" id="f" onsubmit="return false">
+    <h1>Informe mensual</h1>
+    <p class="s">Semana 4 del onboarding. Rellena con los datos reales de la ficha y guarda como PDF para el cliente.</p>
+
+    <h2>Cliente</h2>
+    <label>Negocio</label><input name="negocio" placeholder="Nombre del negocio">
+    <label>Mes del informe</label><input name="mes" placeholder="Octubre 2026">
+
+    <h2>Google Maps · inicio y fin de mes</h2>
+    <div class="dos">
+      <div><label>⭐ al empezar</label><input name="e0" type="number" step="0.1" min="1" max="5"></div>
+      <div><label>⭐ ahora</label><input name="e1" type="number" step="0.1" min="1" max="5"></div>
+      <div><label>Reseñas al empezar</label><input name="r0" type="number" min="0"></div>
+      <div><label>Reseñas ahora</label><input name="r1" type="number" min="0"></div>
+      <div><label>Reseñas respondidas este mes</label><input name="resp" type="number" min="0"></div>
+      <div><label>Fotos nuevas subidas</label><input name="fotos" type="number" min="0"></div>
+    </div>
+    <label>Opcional · Datos del panel de Google (visitas, llamadas, rutas)</label>
+    <div class="dos">
+      <div><input name="v0" type="number" min="0" placeholder="Visitas mes anterior"></div>
+      <div><input name="v1" type="number" min="0" placeholder="Visitas este mes"></div>
+      <div><input name="l0" type="number" min="0" placeholder="Llamadas+rutas antes"></div>
+      <div><input name="l1" type="number" min="0" placeholder="Llamadas+rutas ahora"></div>
+    </div>
+
+    <h2>Competencia (hasta 3)</h2>
+    <div class="dos" id="comp"></div>
+
+    <h2>Qué hicimos y qué sigue</h2>
+    <label>Hecho este mes (una línea por cosa)</label>
+    <textarea name="hecho" placeholder="Auditoría completa de la ficha&#10;QR de reseñas en mostrador&#10;Respuesta a todas las reseñas"></textarea>
+    <label>Próximo mes (una línea por cosa)</label>
+    <textarea name="sigue" placeholder="Subir 10 fotos nuevas&#10;Publicar 2 novedades en la ficha"></textarea>
+    <label>Comentario personal (opcional)</label>
+    <textarea name="nota"></textarea>
+
+    <button class="btn" type="button" onclick="print()">Guardar como PDF</button>
+    <button class="btn sec" type="button" id="limpiar">Empezar uno nuevo</button>
+  </form>
+
+  <div class="hoja" id="hoja"></div>
+</div>
+
+<script>
+const f = document.getElementById('f');
+document.getElementById('comp').innerHTML = [1, 2, 3].map(i => `
+  <div style="grid-column:1/-1"><input name="c${i}n" placeholder="Competidor ${i}"></div>
+  <div><input name="c${i}e" type="number" step="0.1" min="1" max="5" placeholder="⭐"></div>
+  <div><input name="c${i}r" type="number" min="0" placeholder="Reseñas"></div>`).join('');
+
+const CLAVE = 'rateup-informe-mensual';
+try { const d = JSON.parse(localStorage.getItem(CLAVE)) || {}; for (const [k, v] of Object.entries(d)) if (f[k]) f[k].value = v; } catch (e) {}
+if (!f.mes.value) f.mes.value = new Date().toLocaleDateString('es-ES', { month:'long', year:'numeric' }).replace(/^./, c => c.toUpperCase());
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = k => f[k].value === '' ? null : Number(f[k].value);
+const fmt = (n, d = 0) => n == null ? '—' : n.toLocaleString('es-ES', { minimumFractionDigits:d, maximumFractionDigits:d });
+function delta(a, b, d = 0, suf = '') {
+  if (a == null || b == null) return '';
+  const x = Math.round((b - a) * 10 ** d) / 10 ** d;
+  if (x === 0) return 'igual que antes';
+  return `<b class="${x > 0 ? 'mas' : 'menos'}">${x > 0 ? '+' : ''}${fmt(x, d)}${suf}</b> vs. mes anterior`;
+}
+const pctDelta = (a, b) => (a && b != null) ? Math.round((b - a) / a * 100) : null;
+const lineas = t => t.split('\n').map(s => s.trim()).filter(Boolean);
+
+function pintar() {
+  const d = Object.fromEntries([...f.elements].filter(e => e.name).map(e => [e.name, e.value]));
+  try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {}
+  const negocio = d.negocio || 'Tu negocio';
+  const e0 = num('e0'), e1 = num('e1'), r0 = num('r0'), r1 = num('r1');
+  const nuevas = r0 != null && r1 != null ? r1 - r0 : null;
+  const sube = e0 != null && e1 != null ? Math.round((e1 - e0) * 10) / 10 : null;
+  const v0 = num('v0'), v1 = num('v1'), l0 = num('l0'), l1 = num('l1');
+
+  const comp = [1, 2, 3].map(i => ({ n:d[`c${i}n`], e:num(`c${i}e`), r:num(`c${i}r`) })).filter(c => c.n);
+  const ranking = [...comp.map(c => ({ ...c, tu:false })), { n:negocio, e:e1, r:r1, tu:true }]
+    .sort((a, b) => (b.e ?? 0) - (a.e ?? 0) || (b.r ?? 0) - (a.r ?? 0));
+  const pos = ranking.findIndex(x => x.tu) + 1;
+
+  const kpi = (l, v, dd) => `<div class="kpi"><div class="lbl">${l}</div><div class="v">${v}</div><div class="d">${dd || '&nbsp;'}</div></div>`;
+  const hecho = lineas(d.hecho), sigue = lineas(d.sigue);
+
+  document.getElementById('hoja').innerHTML = `
+    <div class="cab">
+      <div>
+        <div class="marca"><img src="../landing/logotipo-oscuro.svg" alt="Rateloop" style="width:auto;height:22px"></div>
+        <div class="lbl" style="margin-top:24px">Informe mensual · ${esc(d.mes)}</div>
+        <h1>${esc(negocio)}</h1>
+      </div>
+      <div class="der">Reputación en Google Maps<br>Más estrellas. Más clientes.</div>
+    </div>
+    <div class="cuerpo">
+      <div class="hero">
+        <div class="col"><div class="lbl">Al empezar</div><div class="n">${fmt(e0, 1)}⭐</div><div class="sub">${fmt(r0)} reseñas</div></div>
+        <div class="col"><span class="flecha ${sube != null && sube < 0 ? 'baja' : ''}">${sube == null ? '→' : sube > 0 ? `↑ +${fmt(sube, 1)} estrellas` : sube < 0 ? `↓ ${fmt(sube, 1)}` : '= mismas estrellas'}</span></div>
+        <div class="col"><div class="lbl">Ahora</div><div class="n verde">${fmt(e1, 1)}⭐</div><div class="sub">${fmt(r1)} reseñas</div></div>
+      </div>
+
+      <div class="kpis">
+        ${kpi('Reseñas nuevas', nuevas == null ? '—' : (nuevas > 0 ? '+' : '') + fmt(nuevas), nuevas && r0 ? `+${Math.round(nuevas / Math.max(1, r0) * 100)}% sobre las que tenías` : '')}
+        ${kpi('Respondidas', fmt(num('resp')), 'reseñas contestadas')}
+        ${kpi('Visitas a la ficha', fmt(v1), v0 != null && v1 != null ? `${pctDelta(v0, v1) >= 0 ? '<b class="mas">+' : '<b class="menos">'}${pctDelta(v0, v1)}%</b> vs. mes anterior` : '')}
+        ${kpi('Llamadas y rutas', fmt(l1), delta(l0, l1))}
+      </div>
+
+      ${comp.length ? `<h2 class="sec">Tú frente a tu competencia ${pos ? `<span class="lbl" style="margin-left:8px">puesto ${pos} de ${ranking.length}</span>` : ''}</h2>
+      <table><thead><tr><th>#</th><th>Negocio</th><th>Estrellas</th><th>Reseñas</th></tr></thead><tbody>
+        ${ranking.map((c, i) => `<tr class="${c.tu ? 'tu' : ''}"><td>${i + 1}</td><td>${esc(c.n)}${c.tu ? ' (tú)' : ''}</td><td>${fmt(c.e, 1)}⭐</td><td>${fmt(c.r)}</td></tr>`).join('')}
+      </tbody></table>` : ''}
+
+      <h2 class="sec">Qué hemos hecho este mes</h2>
+      ${hecho.length ? `<ul class="lista">${hecho.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '<p class="vacio">Añade lo que hiciste en el formulario.</p>'}
+
+      ${sigue.length ? `<div class="proximo"><div class="lbl">El mes que viene</div><ol>${sigue.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+      ${d.nota ? `<p style="margin-top:24px; border-left:4px solid var(--verde); padding-left:14px; color:var(--gris); white-space:pre-wrap">${esc(d.nota)}</p>` : ''}
+
+      <div class="pie"><span>Rateloop · WhatsApp +34 651 165 046</span><span>Datos tomados de la ficha pública de Google y del panel del negocio.</span></div>
+    </div>`;
+}
+f.addEventListener('input', pintar);
+document.getElementById('limpiar').onclick = () => {
+  if (!confirm('¿Vaciar el formulario para otro cliente?')) return;
+  f.reset(); f.mes.value = new Date().toLocaleDateString('es-ES', { month:'long', year:'numeric' }).replace(/^./, c => c.toUpperCase()); pintar();
+};
+pintar();
+</script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mis clientes · Rateloop</title>
+<link rel="icon" href="../landing/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#00FF41; --verde-o:#00AA2E; --negro:#1a1a1a; --gris:#2d3748; --gris-c:#E2E8F0; --fondo:#f7fafc; --rojo:#c53030; --ambar:#b7791f; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  body { font-family:Inter,-apple-system,sans-serif; font-size:15px; line-height:1.5; color:var(--negro); background:var(--fondo); -webkit-font-smoothing:antialiased; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+
+  header { background:var(--negro); color:#fff; padding:16px 16px 14px; padding-top:calc(16px + env(safe-area-inset-top)); border-bottom:3px solid var(--verde); position:sticky; top:0; z-index:10; }
+  header .in { max-width:640px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  header h1 { font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.2; }
+  header small { display:block; font-size:12px; color:#a0aec0; font-weight:500; }
+  header small b { color:var(--verde); font-weight:600; }
+  .ico-btn { background:none; border:0; color:#fff; font-size:22px; padding:6px; cursor:pointer; line-height:1; }
+
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  .label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--verde); color:var(--negro); border:2px solid var(--verde); font-weight:700; padding:12px 18px; border-radius:6px; cursor:pointer; text-decoration:none; font-size:15px; }
+  .btn:active { background:var(--verde-o); border-color:var(--verde-o); }
+  .btn.sec { background:#fff; border-color:var(--gris-c); font-weight:600; }
+  .btn.oscuro { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .btn.peq { padding:8px 12px; font-size:14px; }
+  .btn.ancho { width:100%; }
+  .btn.peligro { background:#fff; color:var(--rojo); border-color:#fed7d7; }
+
+  /* Resumen */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  .stat { background:#fff; border:1px solid var(--gris-c); border-radius:6px; padding:12px; text-align:center; }
+  .stat .v { font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .stat .k { font-size:11px; color:var(--gris); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .stat.dest { background:var(--negro); color:#fff; border-color:var(--negro); }
+  .stat.dest .v { color:var(--verde); } .stat.dest .k { color:#a0aec0; }
+
+  /* Filtros */
+  .tabs { display:flex; gap:6px; overflow-x:auto; margin-bottom:12px; padding-bottom:2px; }
+  .tabs button { flex:none; border:1px solid var(--gris-c); background:#fff; border-radius:999px; padding:7px 14px; font-weight:600; font-size:14px; cursor:pointer; }
+  .tabs button.on { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .tabs button .n { opacity:.7; margin-left:4px; }
+  .buscar { width:100%; border:1px solid var(--gris-c); border-radius:6px; padding:10px 12px; margin-bottom:12px; background:#fff; }
+
+  /* Lista */
+  .lista { display:flex; flex-direction:column; gap:8px; }
+  .cli { background:#fff; border:1px solid var(--gris-c); border-left:4px solid var(--gris-c); border-radius:6px; padding:12px 14px; display:flex; gap:12px; align-items:center; }
+  .cli.pendiente { border-left-color:var(--ambar); }
+  .cli.pedida { border-left-color:#3182ce; }
+  .cli.resena { border-left-color:var(--verde-o); }
+  .cli .info { flex:1; min-width:0; cursor:pointer; }
+  .cli .nom { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cli .meta { font-size:13px; color:var(--gris); }
+  .cli .meta .aviso { color:var(--ambar); font-weight:600; }
+  .cli .estado-ok { font-size:13px; font-weight:700; color:var(--verde-o); white-space:nowrap; }
+  .vacio { text-align:center; padding:40px 16px; color:var(--gris); }
+  .vacio b { display:block; color:var(--negro); font-size:17px; margin-bottom:6px; }
+
+  /* Botón flotante */
+  .fab { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom)); width:min(608px, calc(100% - 32px)); box-shadow:0 8px 24px rgba(0,0,0,.25); font-size:17px; padding:16px; z-index:20; }
+
+  /* Hojas modales */
+  dialog { margin:auto auto 0; border:0; border-radius:14px 14px 0 0; padding:0; width:100%; max-width:640px; max-height:92vh; box-shadow:0 -8px 32px rgba(0,0,0,.2); }
+  @media (min-width:700px) { dialog { margin:auto; border-radius:10px; } }
+  dialog::backdrop { background:rgba(26,26,26,.55); }
+  .h-head { display:flex; justify-content:space-between; align-items:center; padding:16px 18px 8px; position:sticky; top:0; background:#fff; z-index:2; }
+  .h-head h2 { font-size:18px; }
+  .h-body { padding:4px 18px 18px; }
+  .h-foot { padding:12px 18px calc(16px + env(safe-area-inset-bottom)); border-top:1px solid var(--gris-c); display:flex; gap:8px; position:sticky; bottom:0; background:#fff; }
+  .h-foot .btn { flex:1; }
+  .campo { margin-bottom:12px; }
+  .campo label { display:block; font-size:12px; font-weight:600; color:var(--gris); margin-bottom:4px; }
+  .campo input, .campo select, .campo textarea { width:100%; border:1px solid var(--gris-c); border-radius:6px; padding:12px; background:#fff; font-size:16px; }
+  .campo textarea { min-height:150px; resize:vertical; font-size:15px; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline:2px solid var(--verde); border-color:var(--negro); }
+  .campo .ayuda { font-size:12px; color:var(--gris); margin-top:4px; }
+  .check { display:flex; gap:10px; align-items:flex-start; background:var(--fondo); border:1px solid var(--gris-c); border-radius:6px; padding:12px; cursor:pointer; font-size:14px; }
+  .check input { width:20px; height:20px; accent-color:var(--verde-o); flex:none; margin-top:1px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .chips button { border:1px solid var(--gris-c); background:#fff; border-radius:999px; padding:5px 12px; font-size:13px; cursor:pointer; }
+  .preview { white-space:pre-wrap; background:#dcf8c6; border-radius:8px 8px 8px 2px; padding:12px 14px; font-size:14px; box-shadow:0 1px 2px rgba(0,0,0,.1); margin:6px 0 12px; }
+  .nota { font-size:12px; color:var(--gris); line-height:1.5; }
+  .ficha-datos { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:14px; margin-bottom:16px; }
+  .ficha-datos dt { color:var(--gris); }
+  .ficha-datos dd { font-weight:600; word-break:break-word; }
+  .acciones { display:flex; flex-direction:column; gap:8px; }
+  .sep { height:1px; background:var(--gris-c); margin:16px 0; }
+
+  /* Bienvenida */
+  .bienvenida { text-align:center; padding:24px 8px 8px; }
+  .bienvenida img { width:64px; margin-bottom:12px; }
+  .bienvenida h2 { font-size:24px; letter-spacing:-.02em; margin-bottom:6px; }
+  .bienvenida p { color:var(--gris); margin-bottom:20px; }
+
+  /* Valoración interna (modo mostrador) */
+  .kiosco { position:fixed; inset:0; z-index:100; background:var(--negro); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; padding-top:calc(24px + env(safe-area-inset-top)); overflow:auto; }
+  .kiosco .k-in { width:100%; max-width:460px; }
+  .kiosco img.logo { width:56px; margin-bottom:16px; }
+  .kiosco h2 { font-size:28px; line-height:1.15; letter-spacing:-.02em; margin-bottom:8px; }
+  .kiosco h2 em { font-style:normal; color:var(--verde); }
+  .kiosco p { color:#cbd5e0; margin-bottom:20px; }
+  .estrellas-k { display:flex; justify-content:center; gap:6px; margin:16px 0 8px; }
+  .estrellas-k button { background:none; border:0; line-height:0; color:#4a5568; cursor:pointer; padding:2px; transition:transform .1s, color .1s; }
+  .estrellas-k svg { width:52px; height:52px; display:block; fill:currentColor; }
+  .estrellas-k button.on { color:#f6b100; }
+  .estrellas-k button:active { transform:scale(1.15); }
+  .etiqueta-nota { height:22px; font-weight:700; color:var(--verde); margin-bottom:16px; }
+  .kiosco textarea { width:100%; min-height:90px; border-radius:8px; border:1px solid #4a5568; background:#2d3748; color:#fff; padding:12px; font-size:16px; resize:none; margin-bottom:16px; }
+  .kiosco textarea::placeholder { color:#a0aec0; }
+  .kiosco .btn { width:100%; font-size:17px; padding:16px; }
+  .kiosco .btn:disabled { opacity:.35; }
+  .kiosco .saltar { background:none; border:0; color:#718096; margin-top:18px; font-size:13px; cursor:pointer; text-decoration:underline; }
+  .kiosco .qr-k { background:#fff; display:inline-block; padding:12px; border-radius:10px; border:3px solid var(--verde); margin:4px 0 16px; }
+  .kiosco .qr-k img, .kiosco .qr-k canvas { display:block; width:180px !important; height:180px !important; }
+  .val { display:inline-flex; align-items:center; gap:4px; font-weight:700; }
+  .val.baja { color:var(--rojo); }
+  .falta { color:var(--ambar); font-weight:600; }
+
+  .toast { position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--negro); color:#fff; padding:10px 18px; border-radius:6px; border-left:4px solid var(--verde); font-weight:600; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:60; white-space:nowrap; }
+  .toast.on { opacity:1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <div><h1 id="h-negocio">Mis clientes</h1><small>Reseñas con <b>Rateloop</b></small></div>
+    <button class="ico-btn" id="b-ajustes" aria-label="Ajustes">⚙︎</button>
+  </div>
+</header>
+
+<main id="app">
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs"></div>
+  <input class="buscar" id="buscar" type="search" placeholder="Buscar cliente…" autocomplete="off">
+  <div class="lista" id="lista"></div>
+</main>
+
+<button class="btn fab" id="b-nuevo">+ Nuevo cliente</button>
+
+<!-- ============ NUEVO / EDITAR CLIENTE ============ -->
+<dialog id="d-cliente">
+  <form method="dialog" id="f-cliente">
+    <div class="h-head"><h2 id="dc-titulo">Nuevo cliente</h2><button class="ico-btn" style="color:var(--negro)" value="cancel" aria-label="Cerrar">×</button></div>
+    <div class="h-body">
+      <div class="campo"><label for="c-nombre">Nombre *</label><input id="c-nombre" name="nombre" required autocomplete="off" autocapitalize="words" placeholder="María"></div>
+      <div class="campo"><label for="c-tel">Móvil (WhatsApp)</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></div>
+      <div class="campo"><label for="c-serv">Servicio</label><input id="c-serv" name="servicio" list="servicios" autocomplete="off" placeholder="Ej.: corte, revisión, menú del día…">
+        <datalist id="servicios"></datalist>
+        <div class="chips" id="chips-serv"></div></div>
+      <div class="campo"><label for="c-fecha">Fecha de la visita</label><input id="c-fecha" name="fecha" type="date"></div>
+      <div class="campo"><label for="c-notas">Notas</label><input id="c-notas" name="notas" autocomplete="off" placeholder="Opcional"></div>
+      <label class="check"><input type="checkbox" name="consiente" id="c-consiente">
+        <span><b>Ha aceptado que le escribamos por WhatsApp</b><br>Pregúntaselo en el mostrador: “¿Te puedo mandar un WhatsApp para que nos dejes tu opinión?”</span></label>
+    </div>
+    <div class="h-foot">
+      <button type="button" class="btn peligro" id="dc-borrar" hidden>Borrar</button>
+      <button type="submit" value="ok" class="btn" id="dc-guardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ FICHA ============ -->
+<dialog id="d-ficha">
+  <div class="h-head"><h2 id="df-nombre"></h2><button class="ico-btn" style="color:var(--negro)" onclick="this.closest('dialog').close()" aria-label="Cerrar">×</button></div>
+  <div class="h-body">
+    <dl class="ficha-datos" id="df-datos"></dl>
+    <div id="df-msg-wrap">
+      <div class="label">Mensaje que se enviará</div>
+      <div class="preview" id="df-msg"></div>
+    </div>
+    <div class="acciones" id="df-acciones"></div>
+  </div>
+</dialog>
+
+<!-- ============ AJUSTES ============ -->
+<dialog id="d-ajustes">
+  <form method="dialog" id="f-ajustes">
+    <div class="h-head"><h2>Ajustes</h2><button class="ico-btn" style="color:var(--negro)" value="cancel" aria-label="Cerrar">×</button></div>
+    <div class="h-body">
+      <div id="bienvenida" class="bienvenida" hidden>
+        <img src="../landing/icon.svg" alt="">
+        <h2>Bienvenido</h2>
+        <p>Rellena estos datos una vez y empieza a pedir reseñas a tus clientes.</p>
+      </div>
+      <div id="aj-resumen" hidden>
+        <dl class="ficha-datos" id="aj-datos"></dl>
+        <button type="button" class="btn sec ancho" id="aj-editar">Editar datos</button>
+      </div>
+      <div id="aj-campos">
+      <div class="campo"><label for="a-negocio">Nombre del negocio *</label><input id="a-negocio" name="negocio" required placeholder="Nombre de tu negocio"></div>
+      <div class="campo"><label for="a-firma">Quién firma los mensajes</label><input id="a-firma" name="firma" placeholder="Tu nombre"></div>
+      <div class="campo"><label for="a-enlace">Enlace para dejar reseña en Google *</label><input id="a-enlace" name="enlace" type="url" required placeholder="https://g.page/r/…/review">
+        <div class="ayuda">Te lo da Rateloop. Si no lo tienes: en Google, busca tu negocio con tu cuenta → “Pedir reseñas” → copiar enlace.</div></div>
+      <div class="campo"><label for="a-servicios">Tus servicios (separados por comas)</label><input id="a-servicios" name="servicios" placeholder="Ej.: Corte, Revisión, Menú del día"></div>
+      <div class="campo"><label for="a-msg">Mensaje para pedir la reseña</label><textarea id="a-msg" name="msg"></textarea>
+        <div class="ayuda">Puedes usar {nombre}, {servicio}, {negocio}, {firma} y {enlace}.</div></div>
+      <div class="campo"><label for="a-rec">Mensaje de recordatorio (solo se envía una vez)</label><textarea id="a-rec" name="rec" style="min-height:110px"></textarea></div>
+      <div class="campo"><label for="a-dias">Días antes de poder recordar</label><input id="a-dias" name="dias" type="number" min="1" max="30"></div>
+
+      <div class="label" style="margin:16px 0 8px">Valoración interna (como Uber)</div>
+      <label class="check" style="margin-bottom:8px"><input type="checkbox" name="valorarAlGuardar">
+        <span><b>Pedir valoración al registrar la visita</b><br>Al guardar un cliente se abre la pantalla de estrellas para que se la pases.</span></label>
+      <label class="check"><input type="checkbox" name="valObligatoria">
+        <span><b>Valoración obligatoria antes de una nueva visita</b><br>Si vuelve un cliente con la visita anterior sin valorar, primero valora esa.</span></label>
+      <p class="nota" style="margin-top:8px">Esta valoración es privada: solo la ves tú. Después, a <b>todos</b> se les invita a Google, pongan la nota que pongan.</p>
+
+      </div>
+      <div class="sep"></div>
+      <div class="label" style="margin-bottom:8px">Tus datos</div>
+      <div class="acciones">
+        <button type="button" class="btn sec ancho" id="b-export">Descargar lista de clientes (CSV)</button>
+        <button type="button" class="btn sec ancho" id="b-backup">Descargar copia de seguridad</button>
+        <button type="button" class="btn sec ancho" id="b-restaurar">Restaurar copia</button>
+        <input type="file" id="file-json" accept=".json" hidden>
+        <button type="button" class="btn peligro ancho" id="b-antiguos">Borrar clientes de hace más de 12 meses</button>
+      </div>
+      <p class="nota" style="margin-top:12px">Los datos de tus clientes se guardan <b>solo en este dispositivo</b>; ni Rateloop ni nadie más los ve. Escribe solo a quien haya dado permiso, y si alguien pide que borres sus datos, ábrelo y pulsa “Borrar”.</p>
+      <p class="nota" style="margin-top:8px">Normas de Google: pide la reseña a <b>todos</b> tus clientes, no solo a los contentos, y no ofrezcas regalos ni descuentos a cambio.</p>
+    </div>
+    <div class="h-foot" id="aj-foot"><button type="submit" value="ok" class="btn">Guardar</button></div>
+  </form>
+</dialog>
+
+<!-- ============ VALORACIÓN INTERNA (se le pasa el móvil/tablet al cliente) ============ -->
+<div class="kiosco" id="kiosco" hidden>
+  <div class="k-in" id="k-paso1">
+    <img class="logo" src="../landing/rateloop-simbolo.svg" alt="">
+    <h2>¿Qué tal ha ido, <em id="k-nombre"></em>?</h2>
+    <p id="k-sub">Tu valoración es privada: solo la ve <span id="k-negocio"></span> para mejorar.</p>
+    <div class="estrellas-k" id="k-estrellas" role="radiogroup" aria-label="Valoración de 1 a 5">
+      <button data-n="1" aria-label="1 estrella"></button><button data-n="2" aria-label="2 estrellas"></button><button data-n="3" aria-label="3 estrellas"></button><button data-n="4" aria-label="4 estrellas"></button><button data-n="5" aria-label="5 estrellas"></button>
+    </div>
+    <div class="etiqueta-nota" id="k-etq"></div>
+    <textarea id="k-com" placeholder="¿Algo que quieras contarnos? (opcional)"></textarea>
+    <button class="btn" id="k-enviar" disabled>Enviar valoración</button>
+    <button class="btn" id="k-google" style="margin-top:10px;background:transparent;color:#fff;border-color:#4a5568">Prefiero opinar directamente en Google</button>
+    <button class="saltar" id="k-saltar">Ahora no (personal)</button>
+  </div>
+  <div class="k-in" id="k-paso2" hidden>
+    <img class="logo" src="../landing/rateloop-simbolo.svg" alt="">
+    <h2>¡Gracias, <em id="k-nombre2"></em>!</h2>
+    <p>¿Nos lo cuentas también en Google? Ayuda a otras personas a encontrarnos.</p>
+    <div class="qr-k" id="k-qr"></div>
+    <p id="k-qr-txt" style="font-size:13px; margin-bottom:16px">Escanea con la cámara de tu móvil</p>
+    <button class="btn" id="k-fin">Listo · devolver al personal</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============================================================
+   Rateloop · Mis clientes
+   App para el negocio cliente: registra a sus clientes y
+   les pide la reseña de Google por WhatsApp.
+   Todo se guarda en este dispositivo (localStorage).
+   ============================================================ */
+const CLAVE = 'rateup-mis-clientes-v1';
+const MSG_DEF = `¡Hola {nombre}! 😊
+
+Gracias por venir hoy a {negocio}. ¿Nos ayudas con tu opinión en Google? Nos lleva 1 minuto leerla y a ti 30 segundos escribirla:
+
+👉 {enlace}
+
+¡Muchas gracias!
+{firma}`;
+const REC_DEF = `Hola {nombre}, perdona que te moleste otra vez 🙏
+
+Si tienes un momento, tu opinión sobre {negocio} nos ayuda muchísimo:
+👉 {enlace}
+
+¡Gracias!
+{firma}`;
+const AJ_DEF = { negocio:'', firma:'', enlace:'', servicios:'', msg:MSG_DEF, rec:REC_DEF, dias:3, valorarAlGuardar:true, valObligatoria:true };
+const ETQ = ['', 'Muy mal', 'Mal', 'Normal', 'Bien', '¡Genial!'];
+
+/* ---------- Estado ---------- */
+let db = cargar();
+function cargar() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CLAVE));
+    if (d && Array.isArray(d.clientes)) return { clientes:d.clientes, ajustes:{ ...AJ_DEF, ...d.ajustes } };
+  } catch (e) {}
+  return { clientes:[], ajustes:{ ...AJ_DEF } };
+}
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(db)); }
+  catch (e) { toast('No se pudo guardar. Descarga una copia.'); }
+}
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy = () => new Date().toLocaleDateString('sv-SE');
+const dias = (a, b = hoy()) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const fFecha = iso => {
+  if (!iso) return '—';
+  const d = dias(iso);
+  if (d === 0) return 'hoy'; if (d === 1) return 'ayer'; if (d > 1 && d < 7) return `hace ${d} días`;
+  return new Date(iso + 'T12:00').toLocaleDateString('es-ES', { day:'numeric', month:'short' });
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function telWa(t) {
+  let d = String(t || '').replace(/[^\d]/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.length === 9) d = '34' + d;
+  return d.length >= 10 ? d : '';
+}
+function fmtTel(t) { const d = String(t || '').replace(/[^\d+]/g, ''); return d.length === 9 ? d.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3') : t; }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
+function descargar(nombre, contenido, tipo) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([contenido], { type:tipo + ';charset=utf-8' }));
+  a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function rellenar(plantilla, c) {
+  const a = db.ajustes;
+  const nombre = (c.nombre || '').trim().split(/\s+/)[0];
+  return plantilla
+    .replace(/\{nombre\}/g, nombre)
+    .replace(/\{servicio\}/g, c.servicio || 'tu visita')
+    .replace(/\{negocio\}/g, a.negocio || 'nuestro negocio')
+    .replace(/\{firma\}/g, a.firma || a.negocio || '')
+    .replace(/\{enlace\}/g, a.enlace || '[enlace de reseñas]')
+    .trim();
+}
+
+/* ---------- Estados de un cliente ---------- */
+// pendiente: aún no se le ha pedido · pedida: se le pidió · resena: la dejó · sinpermiso
+function estado(c) {
+  if (c.resena) return 'resena';
+  if (c.pedida) return 'pedida';
+  if (!c.consiente || !telWa(c.tel)) return 'sinpermiso';
+  return 'pendiente';
+}
+const puedeRecordar = c => estado(c) === 'pedida' && !c.recordada && dias(c.pedida) >= Number(db.ajustes.dias || 3);
+
+/* ---------- Pintar ---------- */
+let filtro = 'pendiente';
+const FILTROS = [['atencion','⚠ Atención'], ['pendiente','Por pedir'], ['recordar','Recordar'], ['valorar','Sin valorar'], ['pedida','Pedidas'], ['resena','Con reseña'], ['todos','Todos']];
+const notaBaja = c => c.valoracion && c.valoracion.nota <= 3 && !c.valoracion.atendida;
+const htmlNota = c => c.valoracion ? `<span class="val ${c.valoracion.nota <= 3 ? 'baja' : ''}">${'★︎'.repeat(c.valoracion.nota)}</span>` : '';
+
+function pintar() {
+  const a = db.ajustes;
+  $('#h-negocio').textContent = a.negocio || 'Mis clientes';
+  document.title = (a.negocio ? a.negocio + ' · ' : '') + 'Mis clientes';
+
+  const cs = db.clientes;
+  const mes = cs.filter(c => dias(c.fecha) < 30);
+  const resenasMes = cs.filter(c => c.resena && dias(c.resena) < 30).length;
+  const vals = mes.filter(c => c.valoracion).map(c => c.valoracion.nota);
+  const media = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1).replace('.', ',') : '—';
+  $('#stats').innerHTML = `
+    <div class="stat"><div class="v">${mes.length}</div><div class="k">Clientes 30 d</div></div>
+    <div class="stat"><div class="v">${media}${vals.length ? '<span style="font-size:16px;color:#f6b100"> ★</span>' : ''}</div><div class="k">Nota interna</div></div>
+    <div class="stat dest"><div class="v">${resenasMes}</div><div class="k">Reseñas Google</div></div>`;
+
+  const cuenta = {
+    atencion: cs.filter(notaBaja).length,
+    valorar: cs.filter(c => !c.valoracion).length,
+    pendiente: cs.filter(c => estado(c) === 'pendiente').length,
+    recordar: cs.filter(puedeRecordar).length,
+    pedida: cs.filter(c => estado(c) === 'pedida').length,
+    resena: cs.filter(c => estado(c) === 'resena').length,
+    todos: cs.length,
+  };
+  if ((filtro === 'atencion' && !cuenta.atencion) || (filtro === 'recordar' && !cuenta.recordar)) filtro = 'pendiente';
+  $('#tabs').innerHTML = FILTROS.filter(([k]) => !['recordar', 'atencion'].includes(k) || cuenta[k])
+    .map(([k, t]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${t}<span class="n">${cuenta[k]}</span></button>`).join('');
+
+  const q = $('#buscar').value.trim().toLowerCase();
+  let lista = cs.filter(c => {
+    if (q) return [c.nombre, c.tel, c.servicio, c.notas].join(' ').toLowerCase().includes(q);
+    if (filtro === 'todos') return true;
+    if (filtro === 'recordar') return puedeRecordar(c);
+    if (filtro === 'atencion') return notaBaja(c);
+    if (filtro === 'valorar') return !c.valoracion;
+    return estado(c) === filtro;
+  });
+  lista.sort((x, y) => (y.fecha || '').localeCompare(x.fecha || '') || (y.creado || 0) - (x.creado || 0));
+
+  if (!lista.length) {
+    const msgs = {
+      pendiente: cs.length ? ['Todo al día', 'No tienes clientes pendientes de pedir reseña.'] : ['Empieza aquí', 'Añade a tu primer cliente con el botón de abajo. Tarda 10 segundos.'],
+      recordar: ['Nada que recordar', ''], atencion: ['Nada que atender', ''], valorar: ['Todos han valorado', '¡Bien hecho!'], pedida: ['Nadie esperando', 'Aquí salen los clientes a los que ya pediste la reseña.'],
+      resena: ['Aún no hay reseñas marcadas', 'Cuando veas en Google la reseña de un cliente, márcala en su ficha.'], todos: ['Sin clientes', 'Añade el primero con el botón de abajo.'],
+    };
+    const [t, s] = q ? ['Sin resultados', ''] : msgs[filtro];
+    $('#lista').innerHTML = `<div class="vacio"><b>${t}</b>${s}</div>`;
+    return;
+  }
+
+  $('#lista').innerHTML = lista.map(c => {
+    const e = estado(c);
+    let meta = [c.valoracion ? htmlNota(c) : '<span class="falta">sin valorar</span>', esc(c.servicio), fFecha(c.fecha)].filter(Boolean).join(' · ');
+    let accion = '';
+    if (filtro === 'atencion') accion = `<button class="btn oscuro peq" data-ficha="${c.id}">Ver</button>`;
+    else if (filtro === 'valorar') accion = `<button class="btn peq" data-valorar="${c.id}">Valorar</button>`;
+    else if (e === 'pendiente') accion = `<button class="btn peq" data-pedir="${c.id}">Pedir reseña</button>`;
+    else if (puedeRecordar(c)) { meta += ` · <span class="aviso">pedida ${fFecha(c.pedida)}</span>`; accion = `<button class="btn sec peq" data-recordar="${c.id}">Recordar</button>`; }
+    else if (e === 'pedida') { meta += ` · pedida ${fFecha(c.pedida)}`; accion = `<button class="btn sec peq" data-resena="${c.id}">✓ Dejó reseña</button>`; }
+    else if (e === 'resena') accion = `<span class="estado-ok">★ Reseña</span>`;
+    else if (e === 'sinpermiso') meta += ` · <span class="aviso">${telWa(c.tel) ? 'sin permiso' : 'sin móvil'}</span>`;
+    return `<div class="cli ${e}"><div class="info" data-ficha="${c.id}"><div class="nom">${esc(c.nombre)}</div><div class="meta">${meta}</div></div>${accion}</div>`;
+  }).join('');
+}
+
+/* ---------- Nuevo / editar ---------- */
+const dC = $('#d-cliente'), fC = $('#f-cliente');
+let editando = null;
+function serviciosLista() { return db.ajustes.servicios.split(',').map(s => s.trim()).filter(Boolean); }
+function abrirCliente(id) {
+  editando = id ? db.clientes.find(c => c.id === id) : null;
+  fC.reset();
+  const c = editando || { fecha:hoy(), consiente:true };
+  fC.nombre.value = c.nombre || ''; fC.tel.value = c.tel || ''; fC.servicio.value = c.servicio || '';
+  fC.fecha.value = c.fecha || hoy(); fC.notas.value = c.notas || ''; fC.consiente.checked = !!c.consiente;
+  const sv = serviciosLista();
+  $('#servicios').innerHTML = sv.map(s => `<option value="${esc(s)}">`).join('');
+  $('#chips-serv').innerHTML = sv.slice(0, 8).map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+  $('#dc-titulo').textContent = editando ? 'Editar cliente' : 'Nuevo cliente';
+  $('#dc-borrar').hidden = !editando;
+  dC.showModal();
+  if (!editando) setTimeout(() => fC.nombre.focus(), 50);
+}
+$('#chips-serv').onclick = e => { const b = e.target.closest('button'); if (b) fC.servicio.value = b.dataset.s; };
+$('#b-nuevo').onclick = () => db.ajustes.negocio && db.ajustes.enlace ? abrirCliente() : abrirAjustes(true);
+
+fC.addEventListener('submit', e => {
+  if (e.submitter?.value !== 'ok') return;
+  const datos = { nombre:fC.nombre.value.trim(), tel:fC.tel.value.trim(), servicio:fC.servicio.value.trim(), fecha:fC.fecha.value || hoy(), notas:fC.notas.value.trim(), consiente:fC.consiente.checked };
+  if (!datos.nombre) return;
+  if (editando) { Object.assign(editando, datos); guardar(); pintar(); toast('Guardado'); return; }
+
+  const nuevo = { id:uid(), creado:Date.now(), ...datos };
+  const guardarNuevo = () => {
+    db.clientes.push(nuevo); guardar(); filtro = 'pendiente'; $('#buscar').value = ''; pintar();
+    if (db.ajustes.valorarAlGuardar) abrirKiosco(nuevo, () => abrirFicha(nuevo.id));
+    else { toast('Guardado'); setTimeout(() => abrirFicha(nuevo.id), 300); }
+  };
+  // Como Uber: si la visita anterior de este cliente está sin valorar, se valora antes
+  const previa = visitaSinValorar(datos);
+  if (db.ajustes.valObligatoria && previa) {
+    toast(`Antes, ${previa.nombre.split(' ')[0]} valora su visita anterior`);
+    setTimeout(() => abrirKiosco(previa, guardarNuevo, `tu visita del ${new Date(previa.fecha + 'T12:00').toLocaleDateString('es-ES', { day:'numeric', month:'long' })}`), 400);
+  } else guardarNuevo();
+});
+function visitaSinValorar(d) {
+  const tel = telWa(d.tel), nom = d.nombre.trim().toLowerCase();
+  return db.clientes
+    .filter(c => !c.valoracion && !c.soloGoogle && c.fecha < (d.fecha || hoy()) && ((tel && telWa(c.tel) === tel) || (!tel && c.nombre.trim().toLowerCase() === nom)))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+}
+
+/* ---------- Valoración interna (modo mostrador) ---------- */
+let kCliente = null, kNota = 0, kAlTerminar = null;
+// Estrella en SVG: el carácter ★ se pinta como emoji en iPhone/Mac y no cambia de color
+document.querySelectorAll('#k-estrellas button').forEach(b => b.innerHTML =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>');
+function abrirKiosco(c, alTerminar, sobreQue) {
+  kCliente = c; kNota = 0; kAlTerminar = alTerminar || null;
+  if (dC.open) dC.close(); if (dF.open) dF.close();
+  $('#k-nombre').textContent = $('#k-nombre2').textContent = c.nombre.trim().split(/\s+/)[0];
+  $('#k-negocio').textContent = db.ajustes.negocio || 'el negocio';
+  $('#k-sub').firstChild.textContent = sobreQue ? `Cuéntanos qué tal ${sobreQue}. Es privado: solo lo ve ` : 'Tu valoración es privada: solo la ve ';
+  $('#k-com').value = ''; $('#k-etq').textContent = ''; $('#k-enviar').disabled = true;
+  document.querySelectorAll('#k-estrellas button').forEach(b => b.classList.remove('on'));
+  $('#k-paso1').hidden = false; $('#k-paso2').hidden = true; $('#kiosco').hidden = false;
+}
+function cerrarKiosco() {
+  $('#kiosco').hidden = true;
+  const f = kAlTerminar; kAlTerminar = null; kCliente = null;
+  pintar(); if (f) f();
+}
+$('#k-estrellas').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  kNota = +b.dataset.n;
+  document.querySelectorAll('#k-estrellas button').forEach(x => x.classList.toggle('on', +x.dataset.n <= kNota));
+  $('#k-etq').textContent = ETQ[kNota]; $('#k-enviar').disabled = false;
+};
+// Paso 2: invitación a Google IGUAL para todos, valoren o no y pongan la nota que pongan (Google prohíbe filtrar)
+function mostrarGoogle() {
+  const qr = $('#k-qr'); qr.innerHTML = '';
+  if (db.ajustes.enlace && window.QRCode) new QRCode(qr, { text:db.ajustes.enlace, width:360, height:360, colorDark:'#1a1a1a', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M });
+  qr.hidden = !qr.innerHTML;
+  $('#k-qr-txt').hidden = qr.hidden;
+  $('#k-paso1').hidden = true; $('#k-paso2').hidden = false;
+}
+$('#k-enviar').onclick = () => {
+  if (!kNota || !kCliente) return;
+  kCliente.valoracion = { nota:kNota, comentario:$('#k-com').value.trim(), fecha:hoy() }; delete kCliente.soloGoogle;
+  guardar(); mostrarGoogle();
+};
+// La valoración interna nunca es un paso obligatorio antes de Google: quien quiera va directo
+$('#k-google').onclick = () => {
+  if (!kCliente) return;
+  kCliente.soloGoogle = hoy(); guardar(); mostrarGoogle();
+};
+$('#k-fin').onclick = cerrarKiosco;
+$('#k-saltar').onclick = () => { if (confirm('¿Saltar la valoración? Quedará como “sin valorar”.')) cerrarKiosco(); };
+$('#dc-borrar').onclick = () => {
+  if (!editando || !confirm(`¿Borrar a ${editando.nombre} y todos sus datos?`)) return;
+  db.clientes = db.clientes.filter(c => c !== editando);
+  guardar(); dC.close(); dF.close(); pintar(); toast('Cliente borrado');
+};
+
+/* ---------- Ficha ---------- */
+const dF = $('#d-ficha');
+let fichaId = null;
+function abrirFicha(id) {
+  const c = db.clientes.find(x => x.id === id); if (!c) return;
+  fichaId = id;
+  const e = estado(c);
+  $('#df-nombre').textContent = c.nombre;
+  const fila = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
+  $('#df-datos').innerHTML =
+    fila('Móvil', c.tel ? esc(fmtTel(c.tel)) : '<span style="color:var(--ambar)">sin móvil</span>') +
+    fila('Servicio', esc(c.servicio)) + fila('Visita', fFecha(c.fecha)) +
+    fila('Permiso', c.consiente ? 'Sí, por WhatsApp' : '<span style="color:var(--ambar)">No</span>') +
+    fila('Pedida', c.pedida ? fFecha(c.pedida) + (c.recordada ? ' · recordada ' + fFecha(c.recordada) : '') : '') +
+    fila('Reseña Google', c.resena ? '★ ' + fFecha(c.resena) : '') + fila('Notas', esc(c.notas)) +
+    fila('Valoración', c.valoracion ? `${htmlNota(c)} ${ETQ[c.valoracion.nota]}${c.valoracion.comentario ? `<br><span style="font-weight:400">“${esc(c.valoracion.comentario)}”</span>` : ''}` : '<span class="falta">sin valorar</span>');
+
+  const tipo = puedeRecordar(c) ? 'rec' : 'msg';
+  const verMsg = e === 'pendiente' || puedeRecordar(c);
+  $('#df-msg-wrap').hidden = !verMsg;
+  if (verMsg) $('#df-msg').textContent = rellenar(db.ajustes[tipo], c);
+
+  let acc = '';
+  if (notaBaja(c)) acc += `<p class="nota" style="background:#fff5f5;border:1px solid #fed7d7;border-radius:6px;padding:10px;margin-bottom:4px"><b style="color:var(--rojo)">No salió contento.</b> Llámale o escríbele en privado para arreglarlo antes de que lo cuente fuera.</p>
+    ${telWa(c.tel) ? `<a class="btn oscuro ancho" href="tel:+${telWa(c.tel)}">Llamar</a>` : ''}
+    <button class="btn sec ancho" data-atendida="${c.id}">Ya lo he hablado con él/ella</button>`;
+  if (!c.valoracion) acc += `<button class="btn oscuro ancho" data-valorar="${c.id}">Pedir valoración (pásale el móvil)</button>`;
+  if (e === 'pendiente') acc +=`<button class="btn ancho" data-pedir="${c.id}">Enviar por WhatsApp</button>`;
+  if (puedeRecordar(c)) acc += `<button class="btn ancho" data-recordar="${c.id}">Enviar recordatorio</button>`;
+  if (e === 'pedida') acc += `<button class="btn oscuro ancho" data-resena="${c.id}">✓ Ya ha dejado la reseña</button>`;
+  if (e === 'resena') acc += `<button class="btn sec ancho" data-quitar="${c.id}">Quitar marca de reseña</button>`;
+  if (e === 'sinpermiso') acc += `<p class="nota" style="margin-bottom:4px">${telWa(c.tel) ? 'Este cliente no ha dado permiso para escribirle. Puedes pedírselo la próxima vez o enseñarle el QR del mostrador.' : 'Añade su móvil para poder pedirle la reseña, o enséñale el QR del mostrador.'}</p>`;
+  if (e === 'pedida' || e === 'resena') acc += `<button class="btn sec ancho" data-reabrir="${c.id}">Volver a “por pedir”</button>`;
+  acc += `<button class="btn sec ancho" data-editar="${c.id}">Editar datos</button>`;
+  $('#df-acciones').innerHTML = acc;
+  if (!dF.open) dF.showModal();
+}
+
+/* ---------- Acciones ---------- */
+function abrirWhatsApp(c, plantilla) {
+  const tel = telWa(c.tel);
+  if (!tel) { toast('Falta el móvil'); return false; }
+  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(rellenar(plantilla, c))}`, '_blank', 'noopener');
+  return true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pedir],[data-recordar],[data-resena],[data-quitar],[data-reabrir],[data-editar],[data-ficha],[data-valorar],[data-atendida]');
+  if (!b) return;
+  const id = Object.values(b.dataset)[0];
+  const c = db.clientes.find(x => x.id === id); if (!c) return;
+  if ('pedir' in b.dataset) {
+    if (!abrirWhatsApp(c, db.ajustes.msg)) return;
+    c.pedida = hoy(); guardar(); pintar(); if (dF.open) dF.close();
+    toast('Abierto en WhatsApp. Pulsa enviar allí.');
+  } else if ('recordar' in b.dataset) {
+    if (!abrirWhatsApp(c, db.ajustes.rec)) return;
+    c.recordada = hoy(); guardar(); pintar(); if (dF.open) dF.close();
+    toast('Recordatorio listo. No se vuelve a recordar.');
+  } else if ('resena' in b.dataset) {
+    c.resena = hoy(); guardar(); pintar(); if (dF.open) dF.close(); toast('★ ¡Una reseña más!');
+  } else if ('quitar' in b.dataset) {
+    delete c.resena; guardar(); pintar(); abrirFicha(id);
+  } else if ('reabrir' in b.dataset) {
+    delete c.pedida; delete c.recordada; delete c.resena; guardar(); pintar(); abrirFicha(id);
+  } else if ('editar' in b.dataset) {
+    dF.close(); abrirCliente(id);
+  } else if ('valorar' in b.dataset) {
+    abrirKiosco(c, () => abrirFicha(id));
+  } else if ('atendida' in b.dataset) {
+    c.valoracion.atendida = hoy(); guardar(); pintar(); abrirFicha(id); toast('Marcado como atendido');
+  } else if ('ficha' in b.dataset) abrirFicha(id);
+});
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.f; $('#buscar').value = ''; pintar(); } };
+$('#buscar').oninput = pintar;
+
+/* ---------- Ajustes ---------- */
+const dA = $('#d-ajustes'), fA = $('#f-ajustes');
+function abrirAjustes(primeraVez) {
+  const a = db.ajustes;
+  for (const k of Object.keys(AJ_DEF)) if (fA[k]) { if (fA[k].type === 'checkbox') fA[k].checked = !!a[k]; else fA[k].value = a[k] ?? ''; }
+  $('#bienvenida').hidden = !primeraVez;
+  // Los datos se rellenan una vez; después se ven en resumen y se editan solo si se pide
+  const configurado = !primeraVez && a.negocio && a.enlace;
+  $('#aj-resumen').hidden = !configurado;
+  $('#aj-campos').hidden = $('#aj-foot').hidden = configurado;
+  if (configurado) {
+    const fila = (k, v) => `<dt>${k}</dt><dd>${esc(v)}</dd>`;
+    $('#aj-datos').innerHTML = fila('Negocio', a.negocio) + fila('Firma', a.firma || a.negocio) +
+      `<dt>Reseñas</dt><dd><a href="${esc(a.enlace)}" target="_blank" rel="noopener">Enlace de Google ✓</a></dd>` +
+      (a.servicios ? fila('Servicios', a.servicios.split(',').map(s => s.trim()).filter(Boolean).join(', ')) : '') +
+      fila('Valoración', a.valorarAlGuardar ? (a.valObligatoria ? 'Al registrar · obligatoria' : 'Al registrar') : (a.valObligatoria ? 'Obligatoria' : 'Desactivada'));
+  }
+  dA.showModal();
+}
+$('#aj-editar').onclick = () => { $('#aj-resumen').hidden = true; $('#aj-campos').hidden = $('#aj-foot').hidden = false; $('#a-negocio').focus(); };
+$('#b-ajustes').onclick = () => abrirAjustes(false);
+fA.addEventListener('submit', e => {
+  if (e.submitter?.value !== 'ok') return;
+  const a = db.ajustes;
+  for (const k of Object.keys(AJ_DEF)) if (fA[k]) a[k] = fA[k].type === 'checkbox' ? fA[k].checked : fA[k].value.trim();
+  a.msg = a.msg || MSG_DEF; a.rec = a.rec || REC_DEF; a.dias = Math.max(1, Number(a.dias) || 3);
+  guardar(); pintar(); toast('Ajustes guardados');
+});
+$('#b-export').onclick = () => {
+  const q = v => { const s = String(v ?? ''); return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const cab = ['nombre','movil','servicio','fecha_visita','permiso_whatsapp','valoracion_interna','comentario','resena_pedida','recordada','resena_dejada','notas'];
+  const filas = db.clientes.map(c => [c.nombre, c.tel, c.servicio, c.fecha, c.consiente ? 'sí' : 'no', c.valoracion?.nota, c.valoracion?.comentario, c.pedida, c.recordada, c.resena, c.notas].map(q).join(','));
+  descargar(`clientes_${hoy()}.csv`, '﻿' + [cab.join(','), ...filas].join('\n'), 'text/csv');
+};
+$('#b-backup').onclick = () => descargar(`copia_mis_clientes_${hoy()}.json`, JSON.stringify(db, null, 2), 'application/json');
+$('#b-restaurar').onclick = () => $('#file-json').click();
+$('#file-json').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try {
+    const d = JSON.parse(await f.text()); if (!Array.isArray(d.clientes)) throw 0;
+    if (!confirm(`Se sustituirán tus datos por la copia (${d.clientes.length} clientes). ¿Seguir?`)) return;
+    db = { clientes:d.clientes, ajustes:{ ...AJ_DEF, ...d.ajustes } }; guardar(); pintar(); toast('Copia restaurada');
+  } catch (err) { toast('Ese archivo no es una copia válida'); }
+};
+$('#b-antiguos').onclick = () => {
+  const viejos = db.clientes.filter(c => dias(c.fecha) > 365);
+  if (!viejos.length) return toast('No hay clientes de hace más de 12 meses');
+  if (!confirm(`¿Borrar ${viejos.length} clientes de hace más de 12 meses?`)) return;
+  db.clientes = db.clientes.filter(c => !viejos.includes(c)); guardar(); pintar(); toast(`${viejos.length} borrados`);
+};
+
+/* ---------- Configuración inicial por enlace ----------
+   Rateloop puede dar a cada negocio un enlace ya configurado:
+   index.html#negocio=Peluquería%20Lola&firma=Lola&enlace=https%3A%2F%2Fg.page%2Fr%2F…%2Freview&servicios=Corte,Color
+*/
+(function configDesdeEnlace() {
+  if (!location.hash.includes('=')) return;
+  const p = new URLSearchParams(location.hash.slice(1));
+  let cambio = false;
+  for (const k of ['negocio', 'firma', 'enlace', 'servicios']) {
+    const v = p.get(k);
+    if (v && !db.ajustes[k]) { db.ajustes[k] = v; cambio = true; }
+  }
+  if (cambio) { guardar(); toast('Configurado para ' + db.ajustes.negocio); }
+  history.replaceState(null, '', location.pathname);
+})();
+
+/* ---------- Inicio ---------- */
+pintar();
+if (!db.ajustes.negocio || !db.ajustes.enlace) setTimeout(() => abrirAjustes(true), 300);
+</script>
+</body>
+</html>

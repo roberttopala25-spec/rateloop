@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rateloop · Inicio</title>
+<link rel="icon" href="landing/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#00FF41; --negro:#1a1a1a; --gris:#2d3748; --gris-c:#E2E8F0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,-apple-system,sans-serif; background:var(--negro); color:#fff; min-height:100vh; -webkit-font-smoothing:antialiased; }
+  main { max-width:960px; margin:0 auto; padding:48px 16px; }
+  .marca { display:flex; align-items:center; gap:12px; font-size:28px; font-weight:800; letter-spacing:-.02em; }
+  .marca img { width:44px; }
+  .lema { color:#a0aec0; margin:8px 0 40px; }
+  .lema b { color:var(--verde); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:var(--verde); margin:28px 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+  a.c { display:block; background:#fff; color:var(--negro); text-decoration:none; border-radius:4px; padding:18px 20px; border:2px solid transparent; transition:border-color .15s, transform .15s; }
+  a.c:hover { border-color:var(--verde); transform:translateY(-2px); }
+  a.c b { display:block; font-size:16px; margin-bottom:4px; }
+  a.c span { color:var(--gris); font-size:13px; line-height:1.5; }
+  a.c.top { background:var(--verde); }
+  a.c.top span { color:var(--negro); }
+  footer { margin-top:48px; color:#718096; font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><img src="landing/logotipo-oscuro.svg" alt="Rateloop" style="width:auto;height:30px"></div>
+  <p class="lema">Más estrellas. <b>Más clientes.</b></p>
+
+  <h2>Ahora: validar (14 días)</h2>
+  <div class="grid">
+    <a class="c top" href="validacion/index.html"><b>Kit de validación →</b><span>Plan de 14 días, mensajes para los 7 prospectos, guion de entrevista y cómo decidir.</span></a>
+    <a class="c" href="validacion/diagnostico-ia.html"><b>Diagnóstico de IA</b><span>Informe de una página: ¿te mencionan ChatGPT, Gemini y Perplexity?</span></a>
+    <a class="c" href="asistente/index.html"><b>Asistente de WhatsApp (demo)</b><span>Responde horario y precios y reserva citas en la agenda. Para enseñar a los negocios.</span></a>
+  </div>
+
+  <h2>Cada día</h2>
+  <div class="grid">
+    <a class="c top" href="panel/index.html"><b>Panel de prospección →</b><span>Prospectos, mensajes de WhatsApp, seguimientos, auditorías y métricas.</span></a>
+  </div>
+
+  <h2>Con cada cliente</h2>
+  <div class="grid">
+    <a class="c top" href="app-negocio/index.html"><b>App “Mi negocio” →</b><span>Jefe y empleados: agenda, clientes, frecuentes, equipo, gráficas y tendencia del mes.</span></a>
+    <a class="c" href="app-clientes/index.html"><b>App “Mis clientes” →</b><span>Para el negocio: registra clientes, valoración interna y reseñas por WhatsApp.</span></a>
+    <a class="c" href="clientes/tarjeta-resenas.html"><b>Tarjeta QR de reseñas</b><span>Semana 2 · Para el mostrador y las mesas.</span></a>
+    <a class="c" href="clientes/respuestas-resenas.html"><b>Respuestas a reseñas</b><span>Semana 3 · 12 respuestas listas para copiar.</span></a>
+    <a class="c" href="clientes/informe-mensual.html"><b>Informe mensual</b><span>Semana 4 · Antes y después, competencia, próximos pasos.</span></a>
+  </div>
+
+  <h2>Marca</h2>
+  <div class="grid">
+    <a class="c" href="landing/index.html"><b>Landing page</b><span>La web de Rateloop (aún sin publicar).</span></a>
+    <a class="c" href="redes/plantilla.html"><b>Imágenes para redes</b><span>Banner de X, avatar, 5 posts y una story.</span></a>
+    <a class="c" href="email/firma.html"><b>Firma de email</b><span>Para pegar en Gmail.</span></a>
+  </div>
+
+  <footer>Los datos del panel y de los formularios se guardan solo en este navegador.</footer>
+</main>
+</body>
+</html>

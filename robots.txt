@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /app-negocio/
+Disallow: /app-clientes/
+Disallow: /clientes/

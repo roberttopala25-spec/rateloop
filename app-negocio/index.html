@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a1a">
+<title>Mi negocio · Rateloop</title>
+<link rel="icon" href="../landing/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --verde:#00FF41; --verde-o:#00AA2E; --negro:#1a1a1a; --gris:#2d3748; --gris-m:#52514e; --gris-c:#E2E8F0; --fondo:#f7fafc;
+    --rojo:#d03b3b; --ambar:#b7791f; --azul:#2a78d6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  body { font-family:Inter,-apple-system,sans-serif; font-size:14px; line-height:1.5; color:var(--negro); background:var(--fondo); -webkit-font-smoothing:antialiased; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  a { color:inherit; }
+
+  /* ---------- Cabecera y navegación ---------- */
+  header { background:var(--negro); color:#fff; border-bottom:3px solid var(--verde); position:sticky; top:0; z-index:30; padding-top:var(--margen-sup, env(safe-area-inset-top)); }
+  .top { max-width:1200px; margin:0 auto; padding:0 16px; height:56px; display:flex; align-items:center; gap:16px; }
+  .top .marca { display:flex; align-items:center; gap:10px; min-width:0; }
+  .top .marca img { width:28px; flex:none; }
+  .top .marca b { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .top nav { display:flex; gap:2px; overflow-x:auto; flex:1; scrollbar-width:none; }
+  .top nav::-webkit-scrollbar { display:none; }
+  .top nav button { background:none; border:0; color:#a0aec0; padding:8px 12px; border-radius:4px; cursor:pointer; font-weight:600; white-space:nowrap; }
+  .top nav button.on { background:var(--verde); color:var(--negro); }
+  .usuario { display:flex; align-items:center; gap:8px; flex:none; }
+  .chip-user { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:#2d3748; display:flex; align-items:center; gap:6px; }
+  .chip-user i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .ya-cuenta { margin-top:20px; text-align:left; } .ya-cuenta summary { cursor:pointer; color:#cbd5e0; font-size:14px; padding:8px 0; }
+  .nube { width:10px; height:10px; border-radius:50%; background:#4a5568; flex:none; }
+  .nube.ok { background:var(--verde); } .nube.subiendo { background:#eda100; } .nube.sin-red, .nube.error { background:#e34948; }
+  .salir { background:none; border:1px solid #4a5568; color:#cbd5e0; border-radius:4px; padding:4px 10px; cursor:pointer; font-size:12px; }
+
+  main { max-width:1200px; margin:0 auto; padding:20px 16px 80px; }
+  .vista[hidden] { display:none; }
+  h2.tit { font-size:22px; letter-spacing:-.01em; }
+  .sub { color:var(--gris); margin:2px 0 18px; }
+  .label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); }
+  .fila-tit { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .fila-tit .sub { margin-bottom:0; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--verde); color:var(--negro); border:2px solid var(--verde); font-weight:700; padding:9px 16px; border-radius:6px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .btn:hover { background:var(--verde-o); border-color:var(--verde-o); }
+  .btn.sec { background:#fff; border-color:var(--gris-c); font-weight:600; }
+  .btn.sec:hover { border-color:var(--negro); }
+  .btn.oscuro { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .btn.peq { padding:5px 10px; font-size:13px; }
+  .btn.ancho { width:100%; }
+  .btn.peligro { background:#fff; border-color:#fed7d7; color:var(--rojo); }
+
+  .card { background:#fff; border:1px solid var(--gris-c); border-radius:8px; }
+  .card > h3 { font-size:15px; padding:14px 16px 0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .card .cuerpo { padding:14px 16px 16px; }
+  .grid { display:grid; gap:16px; }
+  .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:repeat(3,1fr); }
+  .mb { margin-bottom:16px; }
+
+  /* KPIs */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { padding:16px; }
+  .kpi .v { font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-top:4px; }
+  .kpi .v small { font-size:15px; font-weight:600; color:var(--gris-m); }
+  .kpi .d { font-size:12px; color:var(--gris-m); margin-top:2px; }
+  .sube { color:#0a7d0a; font-weight:700; } .baja { color:var(--rojo); font-weight:700; }
+
+  /* Gráficas */
+  .graf { position:relative; height:240px; }
+  .graf.alta { height:300px; }
+  .sin-datos { display:grid; place-items:center; height:100%; color:var(--gris-m); text-align:center; }
+  .tabla-toggle { background:none; border:0; color:var(--gris); font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline; }
+
+  /* Tendencias */
+  .tendencia { background:var(--negro); color:#fff; border-radius:8px; padding:20px; border-left:6px solid var(--verde); }
+  .tendencia .label { color:var(--verde); }
+  .tendencia h3 { font-size:22px; letter-spacing:-.02em; margin:6px 0 4px; line-height:1.2; }
+  .tendencia .lead { color:#cbd5e0; margin-bottom:14px; }
+  .insights { list-style:none; display:grid; gap:8px; }
+  .insights li { display:flex; gap:12px; align-items:flex-start; background:#2d3748; border-radius:6px; padding:10px 12px; }
+  .insights .ico { font-size:18px; line-height:1.3; flex:none; }
+  .insights b { display:block; }
+  .insights span { color:#cbd5e0; font-size:13px; }
+
+  /* Tablas */
+  .tabla-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--gris); padding:8px 10px; border-bottom:2px solid var(--gris-c); white-space:nowrap; }
+  td { padding:9px 10px; border-bottom:1px solid var(--gris-c); vertical-align:middle; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.click { cursor:pointer; } tr.click:hover td { background:#f7fafc; }
+  .punto { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:-1px; }
+
+  /* Agenda */
+  .agenda-nav { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .agenda-nav .rango { font-weight:700; font-size:16px; min-width:200px; }
+  .agenda-nav select { border:1px solid var(--gris-c); border-radius:6px; padding:8px 10px; background:#fff; }
+  .semana { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+  .dia { background:#fff; border:1px solid var(--gris-c); border-radius:8px; min-height:160px; display:flex; flex-direction:column; }
+  .dia.hoy { border:2px solid var(--negro); }
+  .dia-cab { padding:8px 10px; border-bottom:1px solid var(--gris-c); display:flex; justify-content:space-between; align-items:baseline; }
+  .dia-cab b { font-size:13px; text-transform:capitalize; }
+  .dia-cab span { font-size:11px; color:var(--gris-m); }
+  .dia.hoy .dia-cab { background:var(--negro); color:#fff; border-radius:6px 6px 0 0; }
+  .dia.hoy .dia-cab span { color:var(--verde); }
+  .dia-citas { padding:6px; display:flex; flex-direction:column; gap:5px; flex:1; }
+  .cita { border-left:4px solid var(--azul); background:#f7fafc; border-radius:4px; padding:5px 7px; cursor:pointer; font-size:12px; line-height:1.35; }
+  .cita:hover { background:#edf2f7; }
+  .cita b { display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cita .h { font-weight:700; }
+  .cita.hecha { opacity:.7; } .cita.hecha .h::after { content:" ✓"; color:var(--verde-o); }
+  .cita.cancelada, .cita.noshow { opacity:.45; text-decoration:line-through; }
+  .dia .mas { background:none; border:1px dashed var(--gris-c); border-radius:4px; color:var(--gris-m); font-size:12px; padding:4px; cursor:pointer; margin:0 6px 6px; }
+  .dias-chips { display:none; gap:6px; overflow-x:auto; margin-bottom:10px; }
+  .dias-chips button { flex:none; border:1px solid var(--gris-c); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; text-align:center; font-size:12px; line-height:1.2; }
+  .dias-chips button b { display:block; font-size:16px; }
+  .dias-chips button.on { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .dias-chips button .n { display:block; font-size:10px; color:var(--gris-m); }
+  .dias-chips button.on .n { color:#a0aec0; }
+
+  /* Listas */
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button { border:1px solid var(--gris-c); background:#fff; border-radius:999px; padding:6px 14px; font-weight:600; cursor:pointer; }
+  .tabs button.on { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .tabs button .n { opacity:.65; margin-left:4px; }
+  .buscar { width:100%; max-width:360px; border:1px solid var(--gris-c); border-radius:6px; padding:9px 12px; background:#fff; }
+  .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--verde); color:var(--negro); margin-left:6px; vertical-align:1px; }
+  .badge.gris { background:var(--gris-c); color:var(--gris); }
+  .badge.ambar { background:#fefcbf; color:#744210; }
+  .estrellas { color:#c98500; font-weight:700; white-space:nowrap; }
+  .estrellas.baja { color:var(--rojo); }
+  .lista-simple { list-style:none; }
+  .lista-simple li { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--gris-c); align-items:center; }
+  .lista-simple li:last-child { border-bottom:0; }
+  .lista-simple .meta { color:var(--gris-m); font-size:12px; }
+  .vacio { padding:32px 16px; text-align:center; color:var(--gris-m); }
+  .vacio b { display:block; color:var(--negro); font-size:16px; margin-bottom:4px; }
+
+  /* Diálogos */
+  dialog { margin:auto; border:0; border-radius:10px; padding:0; width:min(620px, calc(100vw - 24px)); max-height:calc(100vh - 24px); box-shadow:0 24px 64px rgba(0,0,0,.3); }
+  dialog::backdrop { background:rgba(26,26,26,.6); }
+  .m-head { background:var(--negro); color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--verde); position:sticky; top:0; z-index:2; }
+  .m-head h3 { font-size:16px; }
+  .m-head .x { background:none; border:0; color:#fff; font-size:24px; cursor:pointer; line-height:1; }
+  .m-body { padding:18px; }
+  .m-foot { padding:12px 18px; border-top:1px solid var(--gris-c); display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; position:sticky; bottom:0; background:#fff; }
+  .campos { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .campo { display:flex; flex-direction:column; gap:4px; }
+  .campo.full { grid-column:1/-1; }
+  .campo label { font-size:12px; font-weight:600; color:var(--gris); }
+  .campo input[type=time], .campo input[type=date] { min-width:0; max-width:100%; -webkit-appearance:none; appearance:none; text-align:left; min-height:42px; }
+  .campo input, .campo select, .campo textarea { min-width:0; border:1px solid var(--gris-c); border-radius:6px; padding:9px 10px; background:#fff; font-size:15px; width:100%; }
+  .campo textarea { min-height:90px; resize:vertical; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline:2px solid var(--verde); border-color:var(--negro); }
+  .ayuda { font-size:12px; color:var(--gris-m); }
+  .aviso { background:#fffff0; border:1px solid #fefcbf; color:#744210; border-radius:6px; padding:8px 10px; font-size:13px; }
+  .check { display:flex; gap:10px; align-items:flex-start; background:var(--fondo); border:1px solid var(--gris-c); border-radius:6px; padding:10px; cursor:pointer; font-size:13px; }
+  .check input { width:18px; height:18px; accent-color:var(--verde-o); flex:none; margin-top:1px; }
+  .datos { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin-bottom:14px; }
+  .datos dt { color:var(--gris-m); } .datos dd { font-weight:600; }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; }
+  .minis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  .mini { border:1px solid var(--gris-c); border-radius:6px; padding:10px; }
+  .mini .v { font-size:20px; font-weight:800; }
+
+  /* Pantalla de acceso */
+  .acceso { position:fixed; inset:0; z-index:90; background:var(--negro); color:#fff; display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto; }
+  .acceso .in { width:100%; max-width:420px; text-align:center; }
+  .acceso img { width:56px; margin-bottom:14px; }
+  .acceso h1 { font-size:26px; letter-spacing:-.02em; }
+  .acceso p { color:#a0aec0; margin:4px 0 24px; }
+  .quien { display:grid; gap:8px; }
+  .quien button { display:flex; align-items:center; gap:12px; background:#2d3748; border:2px solid transparent; color:#fff; padding:14px 16px; border-radius:8px; cursor:pointer; font-weight:700; font-size:16px; text-align:left; }
+  .quien button:hover { border-color:var(--verde); }
+  .quien button small { display:block; font-weight:500; font-size:12px; color:#a0aec0; }
+  .quien .avatar { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; flex:none; }
+  .pin-box input { width:100%; text-align:center; font-size:30px; letter-spacing:.5em; padding:12px; border-radius:8px; border:2px solid #4a5568; background:#2d3748; color:#fff; margin:8px 0 12px; }
+  .pin-box input:focus { outline:none; border-color:var(--verde); }
+  .acceso .volver { background:none; border:0; color:#a0aec0; margin-top:14px; cursor:pointer; text-decoration:underline; }
+  .acceso .error { color:#feb2b2; min-height:20px; font-weight:600; }
+  .setup .campo label { color:#cbd5e0; text-align:left; }
+  .setup .campo input, .setup .campo select { background:#2d3748; border-color:#4a5568; color:#fff; }
+
+  /* Valoración (modo mostrador) */
+  .kiosco { position:fixed; inset:0; z-index:100; background:var(--negro); color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; overflow:auto; }
+  .kiosco .k-in { width:100%; max-width:460px; }
+  .kiosco img.logo { width:56px; margin-bottom:14px; }
+  .kiosco h2 { font-size:28px; line-height:1.15; letter-spacing:-.02em; margin-bottom:8px; }
+  .kiosco h2 em { font-style:normal; color:var(--verde); }
+  .kiosco p { color:#cbd5e0; margin-bottom:18px; }
+  .k-estrellas { display:flex; justify-content:center; gap:6px; margin:14px 0 6px; }
+  .k-estrellas button { background:none; border:0; color:#4a5568; cursor:pointer; padding:2px; line-height:0; transition:transform .1s; }
+  .k-estrellas button.on { color:#f6b100; }
+  .k-estrellas button:active { transform:scale(1.15); }
+  .k-estrellas svg { width:52px; height:52px; fill:currentColor; display:block; }
+  .k-etq { height:22px; font-weight:700; color:var(--verde); margin-bottom:14px; }
+  .kiosco textarea { width:100%; min-height:84px; border-radius:8px; border:1px solid #4a5568; background:#2d3748; color:#fff; padding:12px; font-size:16px; resize:none; margin-bottom:14px; }
+  .kiosco .btn { width:100%; font-size:17px; padding:15px; }
+  .kiosco .btn:disabled { opacity:.35; }
+  .kiosco .saltar { background:none; border:0; color:#718096; margin-top:16px; font-size:13px; cursor:pointer; text-decoration:underline; }
+  .qr-k { background:#fff; display:inline-block; padding:12px; border-radius:10px; border:3px solid var(--verde); margin:4px 0 14px; }
+  .qr-k img, .qr-k canvas { display:block; width:180px !important; height:180px !important; }
+
+  .cs-info { text-align:left; background:#2d3748; border-radius:8px; padding:12px 14px; font-size:12.5px; line-height:1.5; color:#e2e8f0; max-height:34vh; overflow:auto; margin-bottom:12px; }
+  .cs-info b { color:#fff; }
+  .cs-info dt { color:var(--verde); font-weight:700; margin-top:6px; }
+  .cs-check { display:flex; gap:10px; align-items:flex-start; text-align:left; background:#2d3748; border-radius:8px; padding:10px 12px; margin-bottom:8px; cursor:pointer; font-size:14px; }
+  .cs-check input { width:22px; height:22px; flex:none; accent-color:var(--verde); margin-top:1px; }
+  .cs-check i { color:#a0aec0; font-style:normal; font-size:12px; }
+  .cs-input { width:100%; border-radius:8px; border:1px solid #4a5568; background:#2d3748; color:#fff; padding:10px; font-size:16px; margin-top:4px; }
+  .cs-firma { width:100%; height:120px; background:#fff; border-radius:8px; touch-action:none; cursor:crosshair; display:block; }
+  .rgpd { border:1px solid var(--gris-c); border-radius:8px; padding:12px 14px; margin-bottom:14px; }
+  .rgpd.ok { border-color:#9ae6b4; background:#f0fff4; } .rgpd.mal { border-color:#fbd38d; background:#fffaf0; }
+  .doc-btn { text-align:left; background:#fff; border:1px solid var(--gris-c); border-radius:8px; padding:14px; cursor:pointer; }
+  .doc-btn:hover { border-color:var(--negro); }
+  .doc-btn b { display:block; margin-bottom:2px; } .doc-btn span { font-size:12px; color:var(--gris-m); }
+  .doc { font-size:14px; line-height:1.6; } .doc h2 { font-size:16px; margin:14px 0 4px; } .doc p, .doc li { margin-bottom:6px; } .doc ul { padding-left:20px; }
+  .doc table { width:100%; border-collapse:collapse; font-size:13px; } .doc td, .doc th { border:1px solid var(--gris-c); padding:6px; vertical-align:top; text-align:left; text-transform:none; letter-spacing:0; font-size:13px; color:var(--negro); }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--negro); color:#fff; padding:10px 18px; border-radius:6px; border-left:4px solid var(--verde); font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; z-index:200; }
+  .toast.on { opacity:1; }
+
+  @media (max-width:900px) {
+    .g2, .g3 { grid-template-columns:1fr; }
+    .top { height:auto; flex-wrap:wrap; padding:10px 16px; gap:8px; }
+    .top nav { order:3; flex-basis:100%; }
+    .usuario { margin-left:auto; }
+    .semana { grid-template-columns:1fr; }
+    .semana .dia:not(.activo) { display:none; }
+    .dias-chips { display:flex; }
+    .minis { grid-template-columns:1fr 1fr; }
+    .ocultar-movil { display:none; }
+  }
+  @media (max-width:560px) { .campos { grid-template-columns:1fr; } .kpi .v { font-size:24px; } }
+</style>
+</head>
+<body>
+
+<!-- ============ ACCESO ============ -->
+<div class="acceso" id="acceso" hidden>
+  <div class="in">
+    <img src="../landing/rateloop-simbolo.svg" alt="">
+    <div id="acc-setup" class="setup" hidden>
+      <h1>Configura tu negocio</h1>
+      <p>Solo la primera vez. Tú serás el <b style="color:#fff">jefe</b>.</p>
+      <div class="campos" style="text-align:left">
+        <div class="campo full"><label>Tipo de negocio</label><select id="s-tipo" class="sel-tipo"></select></div>
+        <div class="campo full"><label>Nombre del negocio</label><input id="s-negocio" placeholder="Nombre de tu negocio"></div>
+        <div class="campo"><label>Tu nombre</label><input id="s-jefe" placeholder="Lola"></div>
+        <div class="campo"><label>PIN de jefe (4 cifras)</label><input id="s-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></div>
+        <div class="campo full"><label>Enlace de reseñas de Google (opcional)</label><input id="s-enlace" type="url" placeholder="https://g.page/r/…/review"></div>
+      </div>
+      <div class="error" id="s-error"></div>
+      <div class="grid" style="gap:8px; margin-top:6px">
+        <button class="btn" id="s-vacio">Empezar</button>
+        <button class="btn sec" id="s-demo" style="background:transparent;color:#fff;border-color:#4a5568">Empezar con datos de ejemplo</button>
+      </div>
+      <p style="font-size:12px; margin-top:12px">Con datos de ejemplo de tu sector verás 6 meses de citas, 3 empleados (PIN 1111, 2222 y 3333) y todas las gráficas. Se pueden borrar después en Ajustes.</p>
+      <details class="ya-cuenta" id="s-nube" hidden><summary>¿Ya usas Rateloop en otro dispositivo? Entra con tu cuenta</summary>
+        <div class="campos" style="text-align:left">
+          <div class="campo full"><label for="s-n-email">Correo del negocio</label><input id="s-n-email" type="email" autocomplete="username"></div>
+          <div class="campo full"><label for="s-n-pass">Contraseña</label><input id="s-n-pass" type="password" autocomplete="current-password"></div>
+        </div>
+        <div class="error" id="s-n-error"></div>
+        <button class="btn ancho" id="s-n-entrar">Entrar y traer mis datos</button>
+      </details>
+    </div>
+    <div id="acc-quien" hidden>
+      <h1 id="acc-negocio"></h1>
+      <p>¿Quién eres?</p>
+      <div class="quien" id="acc-lista"></div>
+    </div>
+    <div id="acc-pin" class="pin-box" hidden>
+      <h1 id="acc-pin-nombre"></h1>
+      <p>Escribe tu PIN</p>
+      <input id="acc-pin-input" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+      <div class="error" id="acc-error"></div>
+      <button class="btn ancho" id="acc-entrar">Entrar</button>
+      <button class="volver" id="acc-volver">← Cambiar de usuario</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<header>
+  <div class="top">
+    <div class="marca"><img src="../landing/rateloop-simbolo.svg" alt=""><b id="h-negocio">Mi negocio</b></div>
+    <nav id="nav"></nav>
+    <div class="usuario"><span class="nube" id="h-nube" hidden></span><span class="chip-user" id="h-user"></span><button class="salir" id="b-salir">Salir</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== JEFE · INICIO ===== -->
+  <section class="vista" id="v-inicio" hidden>
+    <div class="fila-tit"><div><h2 class="tit">Resumen</h2><p class="sub" id="ini-fecha"></p></div><button class="btn" data-nueva-cita>+ Nueva cita</button></div>
+    <div class="kpis" id="ini-kpis"></div>
+    <div class="tendencia mb" id="ini-tendencia"></div>
+    <div class="grid g2 mb">
+      <div class="card"><h3>Clientes al mes <span class="label">distintos</span></h3><div class="cuerpo"><div class="graf"><canvas id="ch-clientes"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p></div></div>
+      <div class="card"><h3>Valoración media al mes <span class="label">1 a 5 ★</span></h3><div class="cuerpo"><div class="graf"><canvas id="ch-nota"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Ingresos al mes</h3><div class="cuerpo"><div class="graf"><canvas id="ch-ingresos"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p></div></div>
+      <div class="card"><h3>Hoy <span class="label" id="ini-hoy-n"></span></h3><div class="cuerpo"><ul class="lista-simple" id="ini-hoy"></ul></div></div>
+    </div>
+  </section>
+
+  <!-- ===== AGENDA (jefe y empleado) ===== -->
+  <section class="vista" id="v-agenda" hidden>
+    <div class="fila-tit"><div><h2 class="tit">Agenda</h2><p class="sub" id="ag-sub">Todas las citas de la semana de un vistazo.</p></div><button class="btn" data-nueva-cita>+ Nueva cita</button></div>
+    <div class="agenda-nav">
+      <button class="btn sec peq" id="ag-prev" aria-label="Semana anterior">←</button>
+      <button class="btn sec peq" id="ag-hoy">Hoy</button>
+      <button class="btn sec peq" id="ag-next" aria-label="Semana siguiente">→</button>
+      <span class="rango" id="ag-rango"></span>
+      <select id="ag-emp" aria-label="Filtrar por empleado"></select>
+    </div>
+    <div class="dias-chips" id="ag-chips"></div>
+    <div class="semana" id="ag-semana"></div>
+  </section>
+
+  <!-- ===== CLIENTES (jefe) / MIS CLIENTES (empleado) ===== -->
+  <section class="vista" id="v-clientes" hidden>
+    <div class="fila-tit"><div><h2 class="tit" id="cl-tit">Clientes</h2><p class="sub" id="cl-sub"></p></div><div class="acciones"><input class="buscar" id="cl-buscar" type="search" placeholder="Buscar por nombre, teléfono, DNI, correo…"><button class="btn" id="cl-nuevo">+ Cliente</button></div></div>
+    <div class="tabs" id="cl-tabs"></div>
+    <div class="card"><div class="tabla-wrap"><table>
+      <thead id="cl-thead"></thead><tbody id="cl-tbody"></tbody>
+    </table></div></div>
+  </section>
+
+  <!-- ===== EQUIPO (jefe) ===== -->
+  <section class="vista" id="v-equipo" hidden>
+    <div class="fila-tit"><div><h2 class="tit">Equipo</h2><p class="sub">Lo que ha hecho cada empleado y a quién ha atendido.</p></div>
+      <div class="acciones"><select class="buscar" id="eq-periodo" style="max-width:200px"><option value="mes">Este mes</option><option value="anterior">Mes anterior</option><option value="90">Últimos 90 días</option></select><button class="btn" id="eq-nuevo">+ Empleado</button></div></div>
+    <div class="grid g2 mb">
+      <div class="card"><h3>Clientes atendidos <span class="label" id="eq-per-lbl"></span></h3><div class="cuerpo"><div class="graf"><canvas id="ch-equipo"></canvas></div></div></div>
+      <div class="card"><h3>Valoración media por empleado</h3><div class="cuerpo"><div class="graf"><canvas id="ch-equipo-nota"></canvas></div></div></div>
+    </div>
+    <div class="card"><div class="tabla-wrap"><table>
+      <thead><tr><th>Empleado</th><th class="num">Citas</th><th class="num">Clientes</th><th class="num">Ingresos</th><th class="num">Valoración</th><th class="num ocultar-movil">Reseñas Google</th><th class="ocultar-movil">Servicio más hecho</th><th></th></tr></thead>
+      <tbody id="eq-tbody"></tbody>
+    </table></div></div>
+  </section>
+
+  <!-- ===== SERVICIOS Y TENDENCIAS (jefe) ===== -->
+  <section class="vista" id="v-servicios" hidden>
+    <div class="fila-tit"><div><h2 class="tit">Servicios y tendencias</h2><p class="sub">Qué piden tus clientes, qué crece y qué cae.</p></div><button class="btn" id="sv-nuevo">+ Servicio</button></div>
+    <div class="tendencia mb" id="sv-tendencia"></div>
+    <div class="card mb"><h3>Servicios más pedidos · últimos 6 meses <button class="tabla-toggle" data-tabla="sv-tabla-graf">Ver tabla</button></h3>
+      <div class="cuerpo"><div class="graf alta"><canvas id="ch-servicios"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p><div class="tabla-wrap" id="sv-tabla-graf" hidden></div></div></div>
+    <div class="card"><div class="tabla-wrap"><table>
+      <thead><tr><th>Servicio</th><th class="num">Precio</th><th class="num ocultar-movil">Duración</th><th class="num">Últimos 30 días</th><th class="num">Tendencia</th><th class="num">Valoración</th><th class="num ocultar-movil">Ingresos 30 d</th><th></th></tr></thead>
+      <tbody id="sv-tbody"></tbody>
+    </table></div></div>
+  </section>
+
+  <!-- ===== AJUSTES (jefe) ===== -->
+  <section class="vista" id="v-ajustes" hidden>
+    <h2 class="tit">Ajustes</h2><p class="sub">Solo los ves tú.</p>
+    <div class="grid g2">
+      <div class="card"><h3>Negocio</h3><div class="cuerpo"><div class="campos">
+        <div class="campo"><label>Nombre del negocio</label><input id="a-negocio"></div>
+        <div class="campo"><label>Tu nombre</label><input id="a-jefe"></div>
+        <div class="campo full"><label>Tipo de negocio</label><select id="a-tipo" class="sel-tipo"></select><span class="ayuda">Cambia las palabras de la app (clientes, pacientes, alumnos…). Tus datos no se tocan.</span></div>
+        <div class="campo full"><label>Enlace de reseñas de Google</label><input id="a-enlace" type="url" placeholder="https://g.page/r/…/review"></div>
+        <div class="campo"><label>Abre a las</label><input id="a-abre" type="time" step="900"></div>
+        <div class="campo"><label>Cierra a las</label><input id="a-cierra" type="time" step="900"></div>
+        <div class="campo"><label>Nuevo PIN de jefe</label><input id="a-pin" type="password" inputmode="numeric" maxlength="6" placeholder="Dejar vacío para no cambiar"></div>
+        <div class="campo full"><label>Mensaje de WhatsApp para pedir reseña</label><textarea id="a-msg"></textarea><span class="ayuda">Puedes usar {nombre}, {servicio}, {negocio}, {firma} y {enlace}.</span></div>
+        <label class="check campo full"><input type="checkbox" id="a-valorar"><span><b>Pedir valoración al terminar cada cita</b><br>Se abre la pantalla de estrellas para pasarle el móvil al cliente.</span></label>
+        <label class="check campo full"><input type="checkbox" id="a-obligatoria"><span><b>Valoración obligatoria antes de una nueva cita</b><br>Como Uber: si su última visita está sin valorar, la valora antes de reservar otra.</span></label>
+      </div><button class="btn" id="a-guardar" style="margin-top:14px">Guardar ajustes</button></div></div>
+      <div class="card"><h3>Datos</h3><div class="cuerpo">
+        <p class="ayuda mb" id="a-datos-txt">Todo se guarda solo en este dispositivo. Descarga una copia de seguridad cada semana.</p>
+        <div class="grid" style="gap:8px">
+          <button class="btn sec ancho" id="a-backup">Descargar copia de seguridad</button>
+          <button class="btn sec ancho" id="a-restaurar">Restaurar copia</button><input type="file" id="a-file" accept=".json" hidden>
+          <button class="btn sec ancho" id="a-csv">Descargar clientes (CSV)</button>
+          <button class="btn sec ancho" id="a-demo">Cargar datos de ejemplo</button>
+          <button class="btn peligro ancho" id="a-borrar-demo">Borrar datos de ejemplo</button>
+          <button class="btn peligro ancho" id="a-borrar-todo">Borrar todos los datos</button>
+        </div>
+        <p class="ayuda" style="margin-top:14px">Valoraciones: la valoración con estrellas es interna. A <b>todos</b> los clientes se les invita a Google, pongan la nota que pongan: Google prohíbe exigir reseñas o pedírselas solo a los contentos.</p>
+        <p class="ayuda" style="margin-top:8px">Los PIN separan lo que ve cada uno en este dispositivo; no son una contraseña de banco.</p>
+      </div></div>
+      <div class="card" id="c-nube" hidden><h3>Copia en la nube</h3><div class="cuerpo">
+        <p class="ayuda mb" id="n-estado"></p>
+        <div id="n-fuera">
+          <div class="campos">
+            <div class="campo full"><label for="n-email">Correo del negocio</label><input id="n-email" type="email" autocomplete="username"></div>
+            <div class="campo full"><label for="n-pass">Contraseña (mínimo 8 caracteres)</label><input id="n-pass" type="password" autocomplete="current-password"></div>
+          </div>
+          <div class="error" id="n-error"></div>
+          <div class="grid g2" style="gap:8px; margin-top:6px">
+            <button class="btn" id="n-crear">Crear cuenta</button>
+            <button class="btn sec" id="n-entrar">Ya tengo cuenta</button>
+          </div>
+        </div>
+        <div id="n-dentro" class="grid" style="gap:8px" hidden>
+          <button class="btn sec ancho" id="n-sync">Sincronizar ahora</button>
+          <button class="btn peligro ancho" id="n-salir">Desconectar este dispositivo</button>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ===== JEFE · PROTECCIÓN DE DATOS ===== -->
+  <section class="vista" id="v-privacidad" hidden>
+    <h2 class="tit">Protección de datos</h2>
+    <p class="sub">RGPD y LOPDGDD. Como negocio eres el <b>responsable</b> de los datos de tus clientes: aquí tienes lo necesario para cumplir.</p>
+    <div class="grid g2 mb">
+      <div class="card"><h3>Estado</h3><div class="cuerpo"><ul class="lista-simple" id="pv-estado"></ul></div></div>
+      <div class="card"><h3>Datos del responsable</h3><div class="cuerpo"><div class="campos">
+        <div class="campo full"><label>Razón social o nombre del titular</label><input id="pv-razon" placeholder="Nombre y apellidos o empresa S.L."></div>
+        <div class="campo"><label>NIF / CIF</label><input id="pv-nif" style="text-transform:uppercase"></div>
+        <div class="campo"><label>Correo para ejercer derechos</label><input id="pv-email" type="email"></div>
+        <div class="campo full"><label>Dirección</label><input id="pv-dir" placeholder="Calle, número, CP, ciudad"></div>
+        <div class="campo full"><label>Conservar los datos de clientes inactivos</label><select id="pv-conservar"><option value="1">1 año</option><option value="2">2 años</option><option value="3">3 años</option><option value="5">5 años (clínicas: mínimo legal de la historia clínica)</option><option value="6">6 años</option></select></div>
+      </div><button class="btn" id="pv-guardar" style="margin-top:12px">Guardar</button></div></div>
+    </div>
+    <div class="card mb"><h3>Documentos listos para usar</h3><div class="cuerpo"><div class="grid g3" id="pv-docs"></div></div></div>
+    <div class="card"><h3>Registro de derechos ejercidos <span class="label">sin datos personales</span></h3><div class="cuerpo"><ul class="lista-simple" id="pv-registro"></ul></div></div>
+    <p class="ayuda" style="margin-top:14px">Plantillas basadas en las guías de la Agencia Española de Protección de Datos (aepd.es). No sustituyen el asesoramiento de un profesional: revísalas con tu gestoría antes de usarlas.</p>
+  </section>
+
+  <!-- ===== EMPLEADO · HOY ===== -->
+  <section class="vista" id="v-hoy" hidden>
+    <div class="fila-tit"><div><h2 class="tit" id="hoy-tit">Hoy</h2><p class="sub" id="hoy-fecha"></p></div><button class="btn" data-nueva-cita>+ Nueva cita</button></div>
+    <div class="kpis" id="hoy-kpis"></div>
+    <div class="card"><h3>Tus citas de hoy</h3><div class="cuerpo"><ul class="lista-simple" id="hoy-lista"></ul></div></div>
+  </section>
+
+  <!-- ===== EMPLEADO · MI RESUMEN ===== -->
+  <section class="vista" id="v-resumen" hidden>
+    <h2 class="tit">Mi resumen</h2><p class="sub">Solo lo ves tú (y tu jefe).</p>
+    <div class="kpis" id="res-kpis"></div>
+    <div class="grid g2 mb">
+      <div class="card"><h3>Mis clientes al mes</h3><div class="cuerpo"><div class="graf"><canvas id="ch-mis-clientes"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p></div></div>
+      <div class="card"><h3>Mi valoración media al mes</h3><div class="cuerpo"><div class="graf"><canvas id="ch-mi-nota"></canvas></div><p class="ayuda" style="margin-top:6px">* Mes en curso: aún no ha terminado.</p></div></div>
+    </div>
+    <div class="card"><h3>Lo que más haces <span class="label">últimos 90 días</span></h3><div class="cuerpo"><ul class="lista-simple" id="res-servicios"></ul></div></div>
+  </section>
+</main>
+
+<!-- ============ DIÁLOGOS ============ -->
+<dialog id="d-cita"><form method="dialog" id="f-cita">
+  <div class="m-head"><h3 id="dc-tit">Nueva cita</h3><button class="x" value="cancel" aria-label="Cerrar">×</button></div>
+  <div class="m-body"><div class="campos">
+    <div class="campo full"><label>Cliente *</label><input name="cliente" list="dl-clientes" required autocomplete="off" placeholder="Escribe el nombre"><datalist id="dl-clientes"></datalist></div>
+    <div class="campo" id="dc-tel-wrap"><label>Móvil (si es nuevo)</label><input name="tel" type="tel" inputmode="tel" autocomplete="off"></div>
+    <div class="campo" id="dc-perm-wrap"><label>&nbsp;</label><label class="check" style="padding:8px"><input type="checkbox" name="consiente"><span>Ha aceptado WhatsApp</span></label></div>
+    <div class="campo"><label>Servicio *</label><select name="servicio" required></select></div>
+    <div class="campo"><label>Empleado *</label><select name="empleado" required></select></div>
+    <div class="campo"><label>Día *</label><input name="fecha" type="date" required></div>
+    <div class="campo"><label>Hora *</label><select name="hora" required></select></div>
+    <div class="campo"><label>Precio (€)</label><input name="precio" type="number" min="0" step="0.5"></div>
+    <div class="campo"><label>Notas</label><input name="notas" autocomplete="off"></div>
+    <div class="campo full" id="dc-aviso" hidden><div class="aviso" id="dc-aviso-txt"></div></div>
+  </div></div>
+  <div class="m-foot"><button value="cancel" class="btn sec">Cancelar</button><button type="submit" value="ok" class="btn">Guardar cita</button></div>
+</form></dialog>
+
+<dialog id="d-detalle">
+  <div class="m-head"><h3 id="dd-tit"></h3><button class="x" onclick="this.closest('dialog').close()" aria-label="Cerrar">×</button></div>
+  <div class="m-body" id="dd-body"></div>
+</dialog>
+
+<dialog id="d-form"><form method="dialog" id="f-form">
+  <div class="m-head"><h3 id="df-tit"></h3><button class="x" value="cancel" aria-label="Cerrar">×</button></div>
+  <div class="m-body"><div class="campos" id="df-campos"></div></div>
+  <div class="m-foot"><button type="button" class="btn peligro" id="df-borrar" hidden>Borrar</button><span style="flex:1"></span><button value="cancel" class="btn sec">Cancelar</button><button type="submit" value="ok" class="btn">Guardar</button></div>
+</form></dialog>
+
+<!-- ============ CONSENTIMIENTO (RGPD) ============ -->
+<div class="kiosco" id="consent" hidden>
+  <div class="k-in" style="max-width:560px">
+    <img class="logo" src="../landing/rateloop-simbolo.svg" alt="">
+    <h2>Tus datos, <em id="cs-nombre"></em></h2>
+    <p style="margin-bottom:10px">Antes de seguir, lee cómo usamos tus datos.</p>
+    <div class="cs-info" id="cs-info"></div>
+    <label class="cs-check" id="cs-salud-wrap"><input type="checkbox" id="cs-salud"><span><b>Consiento expresamente</b> que se traten mis datos de salud para mi atención. <i>(necesario para poder atenderte)</i></span></label>
+    <label class="cs-check"><input type="checkbox" id="cs-wa"><span>Quiero recibir por <b>WhatsApp</b> recordatorios de mis citas y peticiones de opinión. <i>(opcional, puedes darte de baja cuando quieras)</i></span></label>
+    <div id="cs-tutor-wrap" style="text-align:left;margin:8px 0"><label style="font-size:13px;color:#cbd5e0">Es menor de 14 años: nombre del padre, madre o tutor que firma</label><input id="cs-tutor" class="cs-input"></div>
+    <div style="text-align:left;font-size:13px;color:#cbd5e0;margin:12px 0 4px;display:flex;justify-content:space-between"><span>Firma aquí con el dedo</span><button class="saltar" style="margin:0" id="cs-borrar">Borrar firma</button></div>
+    <canvas id="cs-firma" class="cs-firma" width="1000" height="300"></canvas>
+    <button class="btn" id="cs-ok" disabled style="margin-top:14px">Firmar y continuar</button>
+    <button class="saltar" id="cs-cancel">Ahora no (personal)</button>
+  </div>
+</div>
+
+<!-- ============ VALORACIÓN INTERNA ============ -->
+<div class="kiosco" id="kiosco" hidden>
+  <div class="k-in" id="k-paso1">
+    <img class="logo" src="../landing/rateloop-simbolo.svg" alt="">
+    <h2>¿Qué tal ha ido, <em id="k-nombre"></em>?</h2>
+    <p id="k-sub"></p>
+    <div class="k-estrellas" id="k-estrellas" role="radiogroup" aria-label="Valoración de 1 a 5"></div>
+    <div class="k-etq" id="k-etq"></div>
+    <textarea id="k-com" placeholder="¿Algo que quieras contarnos? (opcional)"></textarea>
+    <button class="btn" id="k-enviar" disabled>Enviar valoración</button>
+    <button class="btn" id="k-google" style="margin-top:10px;background:transparent;color:#fff;border-color:#4a5568">Prefiero opinar directamente en Google</button>
+    <button class="saltar" id="k-saltar">Ahora no (personal)</button>
+  </div>
+  <div class="k-in" id="k-paso2" hidden>
+    <img class="logo" src="../landing/rateloop-simbolo.svg" alt="">
+    <h2>¡Gracias, <em id="k-nombre2"></em>!</h2>
+    <p>¿Nos lo cuentas también en Google? Ayuda a otras personas a encontrarnos.</p>
+    <div class="qr-k" id="k-qr"></div>
+    <p id="k-qr-txt" style="font-size:13px">Escanea con la cámara de tu móvil</p>
+    <button class="btn" id="k-fin">Listo · devolver al personal</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================================================================
+   Rateloop · Mi negocio
+   App de gestión para el negocio cliente de Rateloop.
+   Dos áreas: JEFE (todo) y EMPLEADO (solo lo suyo), separadas por PIN.
+   Datos en este dispositivo (localStorage). Capa de datos en `db`,
+   preparada para cambiarla por una base de datos en la nube.
+   ================================================================= */
+const CLAVE = 'rateup-negocio-v1';
+const PAL = ['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6','#e34948']; // validada (dataviz)
+const ETQ = ['', 'Muy mal', 'Mal', 'Normal', 'Bien', '¡Genial!'];
+const MSG_DEF = `¡Hola {nombre}! 😊\n\nGracias por venir a {negocio}. ¿Nos ayudas con tu opinión en Google? Son 30 segundos:\n\n👉 {enlace}\n\n¡Muchas gracias!\n{firma}`;
+/* ================= TIPOS DE NEGOCIO =================
+   Cada tipo cambia el vocabulario, el catálogo inicial, el horario y los datos de ejemplo.
+   Vocabulario: la "cita" siempre es femenina (cita, reserva, sesión, clase, venta, visita)
+   y el "servicio" masculino, para que "Nueva cita" o "Servicio más hecho" sigan bien escritos. */
+const TIPOS = {
+  peluqueria: { n:'Peluquería / barbería', v:{}, h:['09:30','20:00'],
+    sv:[['Corte mujer',18,45],['Corte hombre',12,30],['Color',35,90],['Mechas',55,120],['Balayage',70,150],['Peinado',15,30],['Keratina',60,90],['Barba',8,20]], sube:'Balayage', baja:'Mechas' },
+  estetica: { n:'Estética / uñas / spa', v:{ servicio:'tratamiento' }, h:['10:00','20:00'],
+    sv:[['Manicura semipermanente',20,45],['Pedicura',25,50],['Limpieza facial',40,60],['Depilación láser',35,30],['Lifting de pestañas',30,45],['Masaje relajante',45,60],['Uñas de gel',35,75],['Diseño de cejas',12,20]], sube:'Lifting de pestañas', baja:'Uñas de gel' },
+  salud: { n:'Fisioterapia / clínica / podología', v:{ servicio:'tratamiento', cliente:'paciente', empleado:'profesional' }, h:['09:00','20:00'],
+    sv:[['Sesión de fisioterapia',40,50],['Primera valoración',50,60],['Punción seca',45,40],['Masaje deportivo',40,50],['Pilates terapéutico',30,55],['Drenaje linfático',45,50],['Podología',35,30],['Readaptación deportiva',45,60]], sube:'Pilates terapéutico', baja:'Drenaje linfático' },
+  restaurante: { n:'Restaurante / bar / cafetería', v:{ cita:'reserva', servicio:'menú', empleado:'camarero' }, h:['12:30','23:30'],
+    sv:[['Menú del día',14,75],['Comida a la carta',28,90],['Cena a la carta',32,105],['Brunch',18,75],['Menú degustación',45,150],['Celebración / grupo',30,150],['Tapeo',16,60],['Desayuno',6,30]], sube:'Brunch', baja:'Menú del día' },
+  taller: { n:'Taller / reparaciones', v:{ servicio:'trabajo', empleado:'mecánico' }, h:['08:30','19:00'],
+    sv:[['Cambio de aceite',65,45],['Revisión pre-ITV',45,60],['Neumáticos',90,45],['Frenos',120,90],['Diagnosis',35,30],['Aire acondicionado',70,60],['Batería',110,30],['Distribución',380,240]], sube:'Aire acondicionado', baja:'Distribución' },
+  tienda: { n:'Tienda / comercio', v:{ cita:'venta', servicio:'producto', empleado:'dependiente' }, h:['10:00','20:30'],
+    sv:[['Ropa',35,15],['Calzado',55,15],['Complementos',18,10],['Regalo',25,10],['Encargo',40,15],['Arreglos',12,10],['Bolsos',45,10],['Rebajas',20,15]], sube:'Complementos', baja:'Calzado' },
+  gimnasio: { n:'Gimnasio / entrenador / yoga', v:{ cita:'sesión', cliente:'socio', empleado:'entrenador' }, h:['07:00','22:00'],
+    sv:[['Entrenamiento personal',35,60],['Clase de yoga',12,60],['Pilates',12,55],['Funcional',10,45],['Spinning',8,45],['Valoración física',25,45],['Boxeo',12,60],['Hipopresivos',15,45]], sube:'Pilates', baja:'Spinning' },
+  academia: { n:'Academia / clases / autoescuela', v:{ cita:'clase', servicio:'curso', cliente:'alumno', empleado:'profesor' }, h:['09:00','21:00'],
+    sv:[['Clase particular',20,60],['Clase grupal',12,90],['Refuerzo de matemáticas',18,60],['Inglés B2',15,90],['Preparación de examen',25,90],['Clase práctica de conducir',38,45],['Informática',16,60],['Música',22,60]], sube:'Inglés B2', baja:'Informática' },
+  mascotas: { n:'Mascotas / peluquería canina / veterinario', v:{}, h:['09:30','20:00'],
+    sv:[['Baño perro pequeño',25,45],['Baño y corte perro grande',45,90],['Corte de uñas',8,15],['Consulta',35,30],['Vacuna',40,20],['Desparasitación',20,15],['Deslanado',35,60],['Baño gato',30,45]], sube:'Deslanado', baja:'Baño perro pequeño' },
+  otro: { n:'Otro tipo de negocio', v:{}, h:['09:00','20:00'],
+    sv:[['Servicio básico',20,30],['Servicio completo',40,60],['Servicio premium',70,90],['Consulta',25,30],['Revisión',30,45],['Urgente',50,30]], sube:'Servicio premium', baja:'Servicio básico' },
+};
+
+/* ================= FICHA DE CLIENTE: CAMPOS POR SECTOR =================
+   Datos comunes (nombre, apellidos, DNI, correo, teléfono, CP) + los de cada tipo de negocio.
+   `demo` = valores para los datos de ejemplo. RESUMEN = lo que se ve bajo el nombre en la lista. */
+const SEL = (n, l, ops, extra = {}) => ({ n, l, tipo:'select', ops, demo:ops, ...extra });
+const TXT = (n, l, demo, extra = {}) => ({ n, l, demo, ...extra });
+const CAMPOS = {
+  peluqueria: [SEL('tipoPelo','Tipo de pelo',['Liso','Ondulado','Rizado','Afro']), SEL('grosor','Grosor',['Fino','Medio','Grueso']),
+    TXT('colorNatural','Color natural',['Castaño','Rubio','Moreno','Pelirrojo','Canoso']), TXT('formula','Fórmula del tinte / mechas',['6.0 + 20 vol','7.3 + oxidante 30 vol','Mechas babylights','—'],{ full:true }),
+    TXT('alergias','Alergias o sensibilidad',['','','','Cuero cabelludo sensible','Alergia al amoniaco'],{ full:true })],
+  estetica: [TXT('oficio','Oficio / profesión',['Enfermera','Profesora','Abogada','Estudiante','Diseñadora','Administrativa','Dentista']),
+    TXT('colores','Colores favoritos',['Nude','Rojo','Burdeos','Rosa palo','Negro','Blanco','Verde oliva']), SEL('tipoPiel','Tipo de piel',['Normal','Seca','Grasa','Mixta','Sensible']),
+    TXT('alergias','Alergias',['','','','Látex','Cosméticos con perfume']), TXT('cumple','Cumpleaños',['12 de marzo','3 de junio','25 de octubre','8 de enero'])],
+  salud: [TXT('motivo','Motivo de consulta',['Lumbalgia','Cervicalgia','Esguince de tobillo','Tendinitis de hombro','Rehabilitación de rodilla'],{ full:true }),
+    TXT('alergias','Alergias',['','','Ibuprofeno','Látex']), TXT('medicacion','Medicación habitual',['','','Ninguna','Antihipertensivos']),
+    TXT('actividad','Profesión / deporte',['Oficina','Running','Fútbol','Construcción','Pádel']), TXT('nacimiento','Año de nacimiento',['1975','1983','1990','1998','2001'],{ tipo:'number' })],
+  restaurante: [TXT('alergias','Alergias e intolerancias',['','','','Celiaquía','Lactosa','Frutos secos'],{ full:true }), TXT('preferencias','Preferencias',['Vegetariano','Mesa tranquila','Terraza','Sin picante','Le gusta el vino tinto'],{ full:true }),
+    TXT('mesa','Mesa favorita',['Ventana','Terraza','Barra','Mesa 4']), TXT('cumple','Cumpleaños / aniversario',['14 de febrero','2 de mayo','19 de septiembre'])],
+  taller: [TXT('marca','Marca',['Seat','Renault','Volkswagen','Toyota','Peugeot','Ford','Kia','Dacia']), TXT('modelo','Modelo',['León','Clio','Golf','Corolla','308','Focus','Sportage','Sandero']),
+    TXT('matricula','Matrícula',['1234 KLM','5678 JHB','9012 LMN','3456 GTR','7890 KPS'],{ extra:'style="text-transform:uppercase"' }), TXT('anio','Año',['2012','2016','2018','2020','2022'],{ tipo:'number' }),
+    TXT('km','Kilómetros',['45000','98000','132000','61000','150000'],{ tipo:'number' }), SEL('combustible','Combustible',['Gasolina','Diésel','Híbrido','Eléctrico','GLP']),
+    TXT('itv','Próxima ITV',['2026-11-20','2027-02-14','2027-06-01'],{ tipo:'date' })],
+  tienda: [TXT('talla','Talla',['XS','S','M','L','XL']), TXT('calzado','Talla de calzado',['37','38','39','41','43']),
+    TXT('estilo','Estilo / gustos',['Clásico','Deportivo','Casual','Elegante','Colores vivos'],{ full:true }), TXT('cumple','Cumpleaños',['5 de abril','21 de julio','30 de noviembre'])],
+  gimnasio: [SEL('objetivo','Objetivo',['Perder peso','Ganar músculo','Salud','Rendimiento','Rehabilitación']), TXT('lesiones','Lesiones o limitaciones',['','','Rodilla derecha','Espalda baja','Hombro'],{ full:true }),
+    SEL('cuota','Tipo de cuota',['Mensual','Trimestral','Anual','Bono de sesiones']), TXT('alta','Fecha de alta',['2025-09-01','2026-01-10','2026-03-15'],{ tipo:'date' })],
+  academia: [TXT('nivel','Curso / nivel',['4º ESO','2º Bachillerato','B1','B2','Universidad','Teórico aprobado']), TXT('centro','Colegio / centro',['IES Complutense','Colegio San José','UAH','—']),
+    TXT('tutor','Tutor (si es menor)',['','','Padre/madre']), TXT('telTutor','Teléfono del tutor',['','',''],{ tipo:'tel' }), TXT('nacimiento','Año de nacimiento',['2008','2010','2003','1999'],{ tipo:'number' })],
+  mascotas: [TXT('mascota','Nombre de la mascota',['Luna','Rocky','Coco','Nala','Toby','Kira','Max']), SEL('especie','Especie',['Perro','Gato','Otro']),
+    TXT('raza','Raza',['Mestizo','Caniche','Golden','Bulldog francés','Yorkshire','Europeo común']), TXT('peso','Peso (kg)',['4','8','12','25','32'],{ tipo:'number' }),
+    TXT('nacimiento','Año de nacimiento',['2017','2019','2021','2023'],{ tipo:'number' }), TXT('vacuna','Última vacuna',['2026-03-10','2025-11-02','2026-06-20'],{ tipo:'date' }),
+    TXT('caracter','Carácter / cuidados',['','Nervioso con el secador','Muerde al cortar uñas','Muy tranquilo'],{ full:true })],
+  otro: [TXT('extra1','Dato importante',['','Prefiere mañanas','Cliente de empresa'],{ full:true }), TXT('preferencias','Preferencias',['','Avisar por WhatsApp','Factura a nombre de empresa'],{ full:true })],
+};
+const RESUMEN = { peluqueria:['tipoPelo','grosor'], estetica:['oficio','colores'], salud:['motivo'], restaurante:['alergias','preferencias'], taller:['marca','modelo','matricula'],
+  tienda:['talla','estilo'], gimnasio:['objetivo','cuota'], academia:['nivel','centro'], mascotas:['mascota','especie','raza'], otro:['extra1'] };
+const camposTipo = () => CAMPOS[db.ajustes.tipo] || CAMPOS.otro;
+function partirNombre(c) { if (c.nom == null) { const [n, ...r] = (c.nombre || '').trim().split(/\s+/); c.nom = n || ''; c.apellidos = r.join(' '); } }
+function validarDNI(v) {
+  const t = String(v || '').toUpperCase().replace(/[\s-]/g, ''), m = t.match(/^([XYZ]?)(\d{7,8})([A-Z])$/);
+  if (!m || (m[1] && m[2].length !== 7) || (!m[1] && m[2].length !== 8)) return false;
+  return 'TRWAGMYFPDXBNJZSQVHLCKE'[parseInt((m[1] ? 'XYZ'.indexOf(m[1]) : '') + m[2], 10) % 23] === m[3];
+}
+const ocultarDNI = d => d ? '•••••' + d.slice(-4) : '—';
+const resumenSector = c => (RESUMEN[db.ajustes.tipo] || []).map(k => c.extra?.[k]).filter(Boolean).join(' · ');
+function duplicado({ dni, tel, email }, yoMismo) {
+  const t = telWa(tel), dn = String(dni || '').toUpperCase().replace(/[\s-]/g, ''), em = String(email || '').toLowerCase();
+  for (const x of db.clientes) {
+    if (x === yoMismo) continue;
+    if (dn && x.dni === dn) return [x, 'DNI'];
+    if (t && telWa(x.tel) === t) return [x, 'teléfono'];
+    if (em && x.email === em) return [x, 'correo'];
+  }
+  return null;
+}
+const VOC_DEF = { cita:'cita', servicio:'servicio', cliente:'cliente', empleado:'empleado' };
+const plural = w => /[aeiouáéó]$/.test(w) ? w + 's' : w.replace(/ón$/, 'on').replace(/ú$/, 'ú') + 'es';
+function vocab() { return { ...VOC_DEF, ...(TIPOS[db.ajustes.tipo] || TIPOS.peluqueria).v }; }
+// Sustituye las palabras base por las del tipo de negocio en todo el texto visible
+let reglas = [];
+function prepararReglas() {
+  const v = vocab(); reglas = [];
+  for (const base of Object.keys(VOC_DEF)) {
+    if (v[base] === base) continue;
+    const sing = v[base], plu = base === 'servicio' && sing === 'menú' ? 'menús' : base === 'cita' && sing === 'sesión' ? 'sesiones' : plural(sing);
+    reglas.push([new RegExp(`\\b${base}s\\b`, 'gi'), plu], [new RegExp(`\\b${base}\\b`, 'gi'), sing]);
+  }
+}
+const conMayus = (orig, nuevo) => orig[0] === orig[0].toUpperCase() ? nuevo[0].toUpperCase() + nuevo.slice(1) : nuevo;
+function traducirTexto(t) { if (!reglas.length || !t) return t; let r = t; for (const [re, w] of reglas) r = r.replace(re, m => conMayus(m, w)); return r; }
+let traduciendo = false;
+function traducir(raiz) {
+  if (!reglas.length) return;
+  traduciendo = true;
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode:n => n.parentElement?.closest('script,style,textarea,.dato') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n; while ((n = w.nextNode())) { const t = traducirTexto(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+  (raiz.querySelectorAll ? raiz.querySelectorAll('[placeholder],[aria-label],[title]') : []).forEach(el => ['placeholder', 'aria-label', 'title'].forEach(a => { const v = el.getAttribute(a); if (v) { const t = traducirTexto(v); if (t !== v) el.setAttribute(a, t); } }));
+  traduciendo = false;
+}
+const observador = new MutationObserver(ms => { if (traduciendo || !reglas.length) return; for (const m of ms) m.addedNodes.forEach(n => { if (n.nodeType === 3) { const t = traducirTexto(n.nodeValue); if (t !== n.nodeValue) { traduciendo = true; n.nodeValue = t; traduciendo = false; } } else if (n.nodeType === 1) traducir(n); }); });
+function aplicarTipo() {
+  prepararReglas();
+  traducir(document.body);
+  observador.disconnect(); observador.observe(document.body, { childList:true, subtree:true });
+}
+document.querySelectorAll('.sel-tipo').forEach(sel => sel.innerHTML = Object.entries(TIPOS).map(([k, t]) => `<option value="${k}">${t.n}</option>`).join(''));
+
+const CONSENT_V = '2026-10'; // versión del texto informativo: si cambia, se vuelve a pedir la firma
+const AJ_DEF = { razon:'', nif:'', emailPriv:'', direccion:'', conservar:3, tipo:'peluqueria', negocio:'', jefe:'', pinJefe:'', enlace:'', abre:'09:00', cierra:'20:00', msg:MSG_DEF, valorar:true, obligatoria:true };
+
+/* ---------- Datos ---------- */
+let db = cargar();
+function vacio() { return { ajustes:{ ...AJ_DEF }, servicios:[], empleados:[], clientes:[], citas:[], derechos:[] }; }
+function cargar() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CLAVE));
+    if (d && d.ajustes) return { ...vacio(), ...d, ajustes:{ ...AJ_DEF, ...d.ajustes } };
+  } catch (e) {}
+  return vacio();
+}
+const NATIVO = () => window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
+function guardar() {
+  const txt = JSON.stringify(db);
+  try { localStorage.setItem(CLAVE, txt); } catch (e) { toast('No se pudo guardar: descarga una copia'); }
+  // En la app de iPhone/Android, copia también en el almacenamiento nativo (el sistema no lo borra)
+  NATIVO()?.Preferences?.set({ key:CLAVE, value:txt }).catch(() => {});
+  programarSubida();
+}
+
+/* ---------- Nube (Supabase) ----------
+   Copia de los datos en la nube para usarlos en varios dispositivos y no perderlos si se rompe uno.
+   Primero se guarda siempre aquí; se sube cuando hay internet. Si dos dispositivos cambian cosas a la vez,
+   se fusionan elemento a elemento (por id) con la última versión común: lo cambiado aquí gana a lo de la nube.
+   Una cuenta por negocio; el jefe entra con ella en cada dispositivo y los PIN siguen separando a cada uno. */
+const NUBE = { url:'https://aeonucsxndgctjfjqfha.supabase.co', clave:'' }; // clave pública (anon) del proyecto; vacía = nube apagada
+const K_NUBE = CLAVE + '-nube', K_BASE = CLAVE + '-base';
+const leerJSON = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const escribirJSON = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let nube = leerJSON(K_NUBE) || {}; // { email, access, refresh, caduca, id, version }
+let estadoNube = '', sincronizando = false, otraVez = false, tSubida = null;
+const nubeActiva = () => !!(NUBE.clave && nube.refresh);
+const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function programarSubida() { if (!nubeActiva()) return; clearTimeout(tSubida); tSubida = setTimeout(sincronizar, 2500); }
+
+async function llamar(ruta, { method = 'GET', body, prefer, sinSesion } = {}) {
+  if (!sinSesion && nube.caduca && nube.caduca - Date.now() < 60000) await renovar();
+  const r = await fetch(NUBE.url + ruta, { method, body: body && JSON.stringify(body),
+    headers:{ apikey:NUBE.clave, 'Content-Type':'application/json', ...(!sinSesion && nube.access ? { Authorization:'Bearer ' + nube.access } : {}), ...(prefer ? { Prefer:prefer } : {}) } });
+  const txt = await r.text(); let d = null; try { d = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error(d?.msg || d?.error_description || d?.message || 'Error ' + r.status), { estado:r.status });
+  return d;
+}
+function guardarSesion(d) {
+  Object.assign(nube, { email:d.user?.email || nube.email, access:d.access_token, refresh:d.refresh_token, caduca:Date.now() + (d.expires_in || 3600) * 1000 });
+  escribirJSON(K_NUBE, nube);
+}
+async function renovar() {
+  const d = await llamar('/auth/v1/token?grant_type=refresh_token', { method:'POST', body:{ refresh_token:nube.refresh }, sinSesion:true });
+  guardarSesion(d);
+}
+/** Crear cuenta o entrar. Devuelve 'dentro' o 'confirmar' (falta abrir el correo de confirmación). */
+async function entrarNube(email, contrasena, crear) {
+  const d = crear ? await llamar('/auth/v1/signup', { method:'POST', body:{ email, password:contrasena }, sinSesion:true })
+                  : await llamar('/auth/v1/token?grant_type=password', { method:'POST', body:{ email, password:contrasena }, sinSesion:true });
+  if (!d?.access_token) { nube.email = email; escribirJSON(K_NUBE, nube); return 'confirmar'; }
+  guardarSesion(d); await sincronizar(); return 'dentro';
+}
+function salirNube() {
+  if (nube.access) llamar('/auth/v1/logout', { method:'POST' }).catch(() => {});
+  nube = {}; escribirJSON(K_NUBE, null); escribirJSON(K_BASE, null); ponerEstadoNube('');
+}
+
+/** Fusión a tres bandas: base = última versión común, local = este dispositivo, remoto = la nube. */
+function fusionar(base, local, remoto) {
+  const out = {};
+  for (const k of new Set([...Object.keys(local), ...Object.keys(remoto)])) {
+    const b = base?.[k], l = local[k], r = remoto[k];
+    if (Array.isArray(l) || Array.isArray(r)) out[k] = fusionarLista(b || [], l || [], r || []);
+    else if (l && r && typeof l === 'object' && typeof r === 'object') out[k] = fusionarObjeto(b || {}, l, r);
+    else out[k] = igual(l, b) ? r : l;
+  }
+  return out;
+}
+const idDe = x => x && typeof x === 'object' && 'id' in x ? 'i:' + x.id : 'j:' + JSON.stringify(x);
+function fusionarLista(base, local, remoto) {
+  const B = new Map(base.map(x => [idDe(x), x])), L = new Map(local.map(x => [idDe(x), x])), res = new Map(remoto.map(x => [idDe(x), x]));
+  for (const k of B.keys()) if (!L.has(k)) res.delete(k);                          // borrado aquí
+  for (const [k, x] of L) if (!B.has(k) || !igual(x, B.get(k))) res.set(k, x);     // nuevo o cambiado aquí
+  return [...res.values()];
+}
+function fusionarObjeto(base, local, remoto) {
+  const out = {};
+  for (const k of new Set([...Object.keys(local), ...Object.keys(remoto)])) {
+    const v = igual(local[k], base[k]) ? remoto[k] : local[k];
+    if (v !== undefined) out[k] = v;
+  }
+  return out;
+}
+
+async function sincronizar() {
+  if (!nubeActiva()) return;
+  if (sincronizando) { otraVez = true; return; }
+  sincronizando = true; ponerEstadoNube('subiendo');
+  try {
+    for (let intento = 0; intento < 3; intento++) {
+      const [fila] = await llamar('/rest/v1/negocios?select=id,version,datos&limit=1') || [];
+      if (!fila) {
+        if (!db.ajustes.pinJefe) break;                                             // nada que subir todavía
+        const [nueva] = await llamar('/rest/v1/negocios', { method:'POST', body:{ datos:db }, prefer:'return=representation' });
+        Object.assign(nube, { id:nueva.id, version:nueva.version }); escribirJSON(K_BASE, db); break;
+      }
+      // Sin base (primera vez en este dispositivo): los ajustes de la nube mandan y las listas se juntan
+      const base = leerJSON(K_BASE) || (db.ajustes.pinJefe ? { ...vacio(), ajustes:db.ajustes } : db);
+      const mezcla = db.ajustes.pinJefe ? fusionar(base, db, fila.datos) : fila.datos;
+      if (!igual(mezcla, db)) { db = { ...vacio(), ...mezcla, ajustes:{ ...AJ_DEF, ...mezcla.ajustes } }; guardarLocal(); refrescarTrasNube(); }
+      if (igual(db, fila.datos)) { Object.assign(nube, { id:fila.id, version:fila.version }); escribirJSON(K_BASE, fila.datos); break; }
+      const hecho = await llamar(`/rest/v1/negocios?id=eq.${fila.id}&version=eq.${fila.version}`,
+        { method:'PATCH', body:{ datos:db, version:fila.version + 1 }, prefer:'return=representation' });
+      if (hecho?.length) { Object.assign(nube, { id:fila.id, version:fila.version + 1 }); escribirJSON(K_BASE, db); break; }
+      // Otro dispositivo ha subido entre medias: se vuelve a leer y a fusionar
+    }
+    escribirJSON(K_NUBE, nube); ponerEstadoNube('ok');
+  } catch (e) {
+    if (e.estado === 401 || e.estado === 400 && /refresh/i.test(e.message)) { salirNube(); toast('La sesión de la nube ha caducado: vuelve a entrar en Ajustes'); }
+    else ponerEstadoNube(navigator.onLine === false || !e.estado ? 'sin-red' : 'error', e.message);
+  } finally {
+    sincronizando = false;
+    if (otraVez) { otraVez = false; sincronizar(); }
+  }
+}
+function guardarLocal() {
+  const txt = JSON.stringify(db);
+  try { localStorage.setItem(CLAVE, txt); } catch (e) {}
+  NATIVO()?.Preferences?.set({ key:CLAVE, value:txt }).catch(() => {});
+}
+/** Tras recibir cambios de otro dispositivo: repinta sin cerrar lo que esté abierto. */
+function refrescarTrasNube() {
+  aplicarTipo();
+  if (!$('#acceso').hidden) return mostrarAcceso();
+  if (document.querySelector('dialog[open]') || !$('#kiosco').hidden || !$('#consent').hidden) return;
+  if (sesion) arrancar();
+}
+function pintarNube() {
+  $('#c-nube').hidden = !NUBE.clave;
+  const dentro = nubeActiva();
+  $('#n-fuera').hidden = dentro; $('#n-dentro').hidden = !dentro;
+  $('#a-datos-txt').textContent = dentro ? 'Se guarda en este dispositivo y en la nube. Aun así, descarga una copia de seguridad de vez en cuando.'
+    : 'Todo se guarda solo en este dispositivo. Descarga una copia de seguridad cada semana.';
+  $('#n-estado').innerHTML = dentro
+    ? `Conectado como <b>${esc(nube.email)}</b>. ${{ ok:'Todo está guardado en la nube.', subiendo:'Guardando…', 'sin-red':'Sin conexión: se subirá al volver internet.', error:'No se pudo guardar; se reintentará en un minuto.' }[estadoNube] || ''} En otro móvil o tablet, entra con este correo y verás los mismos datos.`
+    : nube.email ? `Te hemos enviado un correo a <b>${esc(nube.email)}</b>. Ábrelo para confirmar la cuenta y después pulsa «Ya tengo cuenta».`
+    : 'Guarda una copia en la nube para no perder nada si se rompe o se pierde este dispositivo, y para usar la app en varios a la vez.';
+}
+const errorNube = e => /invalid login|invalid_credentials/i.test(e.message) ? 'Correo o contraseña incorrectos'
+  : /already registered|already exists/i.test(e.message) ? 'Ese correo ya tiene cuenta: pulsa «Ya tengo cuenta»'
+  : /not confirmed/i.test(e.message) ? 'Falta confirmar la cuenta desde tu correo'
+  : !e.estado ? 'Sin conexión a internet' : e.message;
+async function botonNube(crear, email, contrasena, error) {
+  error.textContent = '';
+  if (!/^\S+@\S+\.\S+$/.test(email)) return error.textContent = 'Escribe un correo válido';
+  if (contrasena.length < 8) return error.textContent = 'La contraseña necesita al menos 8 caracteres';
+  try {
+    const r = await entrarNube(email, contrasena, crear);
+    toast(r === 'dentro' ? 'Conectado a la nube' : 'Revisa tu correo para confirmar la cuenta');
+    if (r === 'dentro' && !db.ajustes.pinJefe) error.textContent = 'Esa cuenta todavía no tiene ningún negocio guardado';
+  } catch (e) { error.textContent = errorNube(e); }
+  pintarNube();
+}
+function conectarBotonesNube() {
+  $('#n-crear').onclick = () => botonNube(true, $('#n-email').value.trim(), $('#n-pass').value, $('#n-error'));
+  $('#n-entrar').onclick = () => botonNube(false, $('#n-email').value.trim(), $('#n-pass').value, $('#n-error'));
+  $('#s-n-entrar').onclick = () => botonNube(false, $('#s-n-email').value.trim(), $('#s-n-pass').value, $('#s-n-error'));
+  $('#n-sync').onclick = () => sincronizar();
+  $('#n-salir').onclick = () => { if (confirm('¿Desconectar este dispositivo de la nube? Los datos siguen aquí y en la nube.')) { salirNube(); pintarNube(); } };
+}
+
+function ponerEstadoNube(e, detalle) {
+  estadoNube = e;
+  const txt = { ok:'Copia en la nube al día', subiendo:'Guardando en la nube…', 'sin-red':'Sin conexión: se subirá al volver internet', error:'No se pudo guardar en la nube' + (detalle ? ': ' + detalle : '') }[e] || '';
+  const el = $('#h-nube'); if (el) { el.hidden = !nubeActiva(); el.className = 'nube ' + e; el.title = txt; }
+  if ($('#n-estado')) pintarNube();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(); });
+window.addEventListener('online', sincronizar);
+setInterval(sincronizar, 60000);
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => d.toLocaleDateString('sv-SE');
+const hoy = () => iso(new Date());
+const sumar = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+const entre = (a, b = hoy()) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const eur = n => (Math.round(n) || 0).toLocaleString('es-ES') + ' €';
+const dec = (n, d = 1) => n == null || isNaN(n) ? '—' : n.toFixed(d).replace('.', ',');
+const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
+const fFecha = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', { weekday:'short', day:'numeric', month:'short' });
+const fCorta = s => { const d = entre(s); return d === 0 ? 'hoy' : d === 1 ? 'ayer' : d === -1 ? 'mañana' : d > 1 && d < 7 ? `hace ${d} días` : new Date(s + 'T12:00').toLocaleDateString('es-ES', { day:'numeric', month:'short' }); };
+const mesesAtras = n => { const out = [], d = new Date(); for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 15); out.push(iso(x).slice(0, 7)); } return out; };
+const nomMes = k => new Date(k + '-15T12:00').toLocaleDateString('es-ES', { month:'short' }).replace('.', '') + (k === hoy().slice(0, 7) ? '*' : '');
+const nomMesLargo = k => new Date(k + '-15T12:00').toLocaleDateString('es-ES', { month:'long' });
+function hashPin(p) { let h = 2166136261; for (const c of 'rateup:' + p) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400); }
+function telWa(t) { let d = String(t || '').replace(/[^\d]/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.length === 9) d = '34' + d; return d.length >= 10 ? d : ''; }
+async function compartirArchivo(nombre, txt) {
+  const P = NATIVO();
+  const r = await P.Filesystem.writeFile({ path:nombre, data:txt, directory:'CACHE', encoding:'utf8' });
+  await P.Share.share({ title:nombre, files:[r.uri] });
+}
+function descargar(nombre, txt, tipo) {
+  if (NATIVO()?.Filesystem && NATIVO()?.Share) { compartirArchivo(nombre, txt).catch(e => { if (!/cancel/i.test(e?.message || '')) toast('No se pudo compartir el archivo'); }); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type:tipo + ';charset=utf-8' })); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+const estrellasHtml = n => n == null || isNaN(n) ? '<span style="color:var(--gris-m)">—</span>' : `<span class="estrellas ${n < 3.5 ? 'baja' : ''}">${dec(n)} ★︎</span>`;
+
+const svc = id => db.servicios.find(s => s.id === id);
+const emp = id => db.empleados.find(e => e.id === id);
+const cli = id => db.clientes.find(c => c.id === id);
+const colorEmp = id => PAL[Math.max(0, db.empleados.findIndex(e => e.id === id)) % PAL.length]; // el color sigue al empleado
+const hechas = () => db.citas.filter(c => c.estado === 'hecha');
+const media = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null;
+
+/* ---------- Sesión y permisos ---------- */
+let sesion = null; // { rol:'jefe' | 'empleado', empId }
+try { sesion = JSON.parse(sessionStorage.getItem('rateup-sesion')); } catch (e) {}
+const esJefe = () => sesion?.rol === 'jefe';
+const yo = () => sesion?.rol === 'empleado' ? sesion.empId : null;
+// Lo que puede ver cada uno: el empleado, solo sus citas
+const misCitas = () => esJefe() ? db.citas : db.citas.filter(c => c.empleadoId === yo());
+
+const VISTAS_JEFE = [['inicio','Resumen'], ['agenda','Agenda'], ['clientes','Clientes'], ['equipo','Equipo'], ['servicios','Servicios y tendencias'], ['privacidad','Privacidad'], ['ajustes','Ajustes']];
+const VISTAS_EMP = [['hoy','Hoy'], ['agenda','Mi agenda'], ['clientes','Mis clientes'], ['resumen','Mi resumen']];
+let vista = null;
+
+/* ================= ACCESO ================= */
+function mostrarAcceso() {
+  $('#acceso').hidden = false;
+  ['#acc-setup', '#acc-quien', '#acc-pin'].forEach(s => $(s).hidden = true);
+  if (!db.ajustes.pinJefe) { $('#acc-setup').hidden = false; $('#s-nube').hidden = !NUBE.clave; return; }
+  $('#acc-negocio').textContent = db.ajustes.negocio;
+  const activos = db.empleados.filter(e => e.activo !== false);
+  $('#acc-lista').innerHTML = `<button data-quien="jefe"><span class="avatar" style="background:var(--verde-o)">★</span><span>${esc(db.ajustes.jefe || 'Jefe')}<small>Jefe · ve todo</small></span></button>` +
+    activos.map(e => `<button data-quien="${e.id}"><span class="avatar" style="background:${colorEmp(e.id)}">${esc(e.nombre[0])}</span><span>${esc(e.nombre)}<small>Empleado</small></span></button>`).join('');
+  $('#acc-quien').hidden = false;
+}
+let pidiendo = null;
+$('#acc-lista').onclick = e => {
+  const b = e.target.closest('[data-quien]'); if (!b) return;
+  pidiendo = b.dataset.quien;
+  $('#acc-pin-nombre').textContent = pidiendo === 'jefe' ? (db.ajustes.jefe || 'Jefe') : emp(pidiendo).nombre;
+  $('#acc-quien').hidden = true; $('#acc-pin').hidden = false; $('#acc-error').textContent = '';
+  $('#acc-pin-input').value = ''; setTimeout(() => $('#acc-pin-input').focus(), 50);
+};
+function entrar() {
+  const h = hashPin($('#acc-pin-input').value.trim());
+  const ok = pidiendo === 'jefe' ? h === db.ajustes.pinJefe : h === emp(pidiendo)?.pin;
+  if (!ok) { $('#acc-error').textContent = 'PIN incorrecto'; $('#acc-pin-input').value = ''; return; }
+  sesion = pidiendo === 'jefe' ? { rol:'jefe' } : { rol:'empleado', empId:pidiendo };
+  try { sessionStorage.setItem('rateup-sesion', JSON.stringify(sesion)); } catch (e) {}
+  $('#acceso').hidden = true; vista = null; arrancar();
+}
+$('#acc-entrar').onclick = entrar;
+$('#acc-pin-input').onkeydown = e => { if (e.key === 'Enter') entrar(); };
+$('#acc-volver').onclick = mostrarAcceso;
+$('#b-salir').onclick = () => { sesion = null; try { sessionStorage.removeItem('rateup-sesion'); } catch (e) {} mostrarAcceso(); };
+
+function configurar(conDemo) {
+  const negocio = $('#s-negocio').value.trim(), pin = $('#s-pin').value.trim();
+  if (!negocio) return $('#s-error').textContent = 'Escribe el nombre del negocio';
+  if (!/^\d{4,6}$/.test(pin)) return $('#s-error').textContent = 'El PIN tiene que tener 4 a 6 cifras';
+  const tipo = $('#s-tipo').value, T = TIPOS[tipo];
+  Object.assign(db.ajustes, { tipo, negocio, jefe:$('#s-jefe').value.trim() || 'Jefe', pinJefe:hashPin(pin), enlace:$('#s-enlace').value.trim(), abre:T.h[0], cierra:T.h[1] });
+  aplicarTipo();
+  if (conDemo) cargarDemo(); else if (!db.servicios.length) serviciosBase();
+  guardar();
+  sesion = { rol:'jefe' }; try { sessionStorage.setItem('rateup-sesion', JSON.stringify(sesion)); } catch (e) {}
+  $('#acceso').hidden = true; arrancar();
+  toast(conDemo ? 'Datos de ejemplo cargados' : 'Listo. Añade tus empleados en Equipo');
+}
+$('#s-vacio').onclick = () => configurar(false);
+$('#s-demo').onclick = () => configurar(true);
+
+function serviciosBase() {
+  (TIPOS[db.ajustes.tipo] || TIPOS.otro).sv.slice(0, 6)
+    .forEach(([nombre, precio, duracion]) => db.servicios.push({ id:uid(), nombre, precio, duracion, activo:true }));
+}
+
+/* ================= ARRANQUE Y NAVEGACIÓN ================= */
+function arrancar() {
+  db.clientes.forEach(partirNombre);
+  if (!sesion || (sesion.rol === 'empleado' && !emp(sesion.empId))) return mostrarAcceso();
+  $('#h-negocio').textContent = db.ajustes.negocio || 'Mi negocio';
+  document.title = (db.ajustes.negocio || 'Mi negocio') + ' · Rateloop';
+  const e = emp(yo());
+  $('#h-user').innerHTML = esJefe() ? `<i style="background:var(--verde)"></i>${esc(db.ajustes.jefe || 'Jefe')} · jefe` : `<i style="background:${colorEmp(e.id)}"></i>${esc(e.nombre)}`;
+  const vs = esJefe() ? VISTAS_JEFE : VISTAS_EMP;
+  $('#nav').innerHTML = vs.map(([k, t]) => `<button data-v="${k}">${t}</button>`).join('');
+  if (!vista || !vs.some(([k]) => k === vista)) vista = vs[0][0];
+  ir(vista);
+}
+$('#nav').onclick = e => { const b = e.target.closest('button'); if (b) ir(b.dataset.v); };
+function ir(v) {
+  vista = v;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('.vista').forEach(s => s.hidden = s.id !== 'v-' + v);
+  pintar();
+  window.scrollTo(0, 0);
+}
+function pintar() {
+  ({ inicio:pInicio, agenda:pAgenda, clientes:pClientes, equipo:pEquipo, servicios:pServicios, ajustes:pAjustes, privacidad:pPrivacidad, hoy:pHoy, resumen:pResumen })[vista]?.();
+}
+
+/* ================= GRÁFICAS (Chart.js) ================= */
+const charts = {};
+if (window.Chart) { Chart.defaults.font.family = 'Inter, sans-serif'; Chart.defaults.font.size = 12; Chart.defaults.color = '#52514e'; }
+function grafica(id, cfg, hayDatos = true) {
+  const cv = document.getElementById(id); if (!cv) return;
+  charts[id]?.destroy(); delete charts[id];
+  const caja = cv.parentElement;
+  caja.querySelector('.sin-datos')?.remove(); cv.hidden = false;
+  if (!window.Chart || !hayDatos) {
+    cv.hidden = true;
+    caja.insertAdjacentHTML('beforeend', `<div class="sin-datos">${window.Chart ? 'Aún no hay datos suficientes' : 'Las gráficas necesitan conexión a internet'}</div>`);
+    return;
+  }
+  // Los textos de los tooltips se dibujan en el lienzo: también pasan por el vocabulario del negocio
+  const cb = cfg.options?.plugins?.tooltip?.callbacks;
+  if (cb) for (const k of ['title', 'label']) if (cb[k]) { const f = cb[k]; cb[k] = (...a) => { const r = f(...a); return Array.isArray(r) ? r.map(traducirTexto) : traducirTexto(r); }; }
+  charts[id] = new Chart(cv, cfg);
+}
+const tooltip = { backgroundColor:'#1a1a1a', padding:10, cornerRadius:4, titleFont:{ weight:'700' }, boxPadding:4 };
+const ejes = (extraY = {}) => ({
+  x:{ grid:{ display:false }, border:{ color:'#cbd5e0' }, ticks:{ color:'#52514e' } },
+  y:{ beginAtZero:true, grid:{ color:'#edf2f7' }, border:{ display:false }, ticks:{ color:'#52514e', precision:0 }, ...extraY },
+});
+// Barras de una serie: negro de marca, el mes actual en verde
+function barrasMes(id, meses, valores, fmt = v => v) {
+  grafica(id, {
+    type:'bar',
+    data:{ labels:meses.map(nomMes), datasets:[{ data:valores, backgroundColor:meses.map((_, i) => i === meses.length - 1 ? '#00AA2E' : '#1a1a1a'), borderRadius:{ topLeft:4, topRight:4 }, borderSkipped:'bottom', maxBarThickness:34 }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false }, tooltip:{ ...tooltip, callbacks:{ title:i => nomMesLargo(meses[i[0].dataIndex]), label:c => ' ' + fmt(c.parsed.y) + (c.dataIndex === meses.length - 1 ? ' (mes en curso)' : '') } } }, scales:ejes() },
+  }, valores.some(v => v > 0));
+}
+function lineaNota(id, meses, valores) {
+  grafica(id, {
+    type:'line',
+    data:{ labels:meses.map(nomMes), datasets:[{ data:valores, borderColor:'#1a1a1a', backgroundColor:'#1a1a1a', borderWidth:2, pointRadius:4, pointHoverRadius:6, pointBackgroundColor:meses.map((_, i) => i === meses.length - 1 ? '#00AA2E' : '#1a1a1a'), tension:.3, spanGaps:true }] },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false }, tooltip:{ ...tooltip, callbacks:{ title:i => nomMesLargo(meses[i[0].dataIndex]), label:c => ` ${dec(c.parsed.y)} ★` } } }, scales:ejes({ beginAtZero:false, min:1, max:5, ticks:{ color:'#52514e', stepSize:1 } }) },
+  }, valores.some(v => v != null));
+}
+
+/* ================= ESTADÍSTICAS ================= */
+function porMes(citas, meses, fn) { return meses.map(m => fn(citas.filter(c => c.fecha.slice(0, 7) === m))); }
+const distintos = cs => new Set(cs.map(c => c.clienteId)).size;
+const notaMedia = cs => media(cs.filter(c => c.valoracion).map(c => c.valoracion.nota));
+const ingresos = cs => cs.reduce((a, c) => a + (Number(c.precio) || 0), 0);
+function enVentana(cs, desde, hasta = hoy()) { return cs.filter(c => c.fecha > desde && c.fecha <= hasta); }
+
+// Tendencias: últimos 30 días frente a la media de los 90 anteriores
+function statsServicios() {
+  const h = hechas(), d30 = sumar(hoy(), -30), d120 = sumar(hoy(), -120);
+  return db.servicios.map(s => {
+    const mias = h.filter(c => c.servicioId === s.id);
+    const ult = enVentana(mias, d30).length;
+    const prev = enVentana(mias, d120, d30).length / 3;
+    return { s, ult, prev, cambio:prev >= 2 ? pct(ult, prev) : null, nota:notaMedia(enVentana(mias, sumar(hoy(), -90))), ing:ingresos(enVentana(mias, d30)), total:mias.length };
+  });
+}
+function tendencias() {
+  const st = statsServicios().filter(x => x.s.activo !== false);
+  const h = hechas(), d30 = sumar(hoy(), -30), ult = enVentana(h, d30);
+  const ins = [];
+  // Lo que más crece en volumen real (no el % de un servicio con 3 citas): mínimo 5 en 30 días y +15 %
+  const crecen = st.filter(x => x.cambio != null && x.ult >= 5).sort((a, b) => (b.ult - b.prev) - (a.ult - a.prev));
+  const topCrece = crecen.find(x => x.cambio >= 15);
+  const top = topCrece;
+  const cae = st.filter(x => x.cambio != null && x.prev >= 5).sort((a, b) => (a.ult - a.prev) - (b.ult - b.prev)).find(x => x.cambio <= -20);
+  const factura = [...st].sort((a, b) => b.ing - a.ing)[0];
+  const valorados = st.filter(x => x.nota != null && enVentana(h.filter(c => c.servicioId === x.s.id && c.valoracion), sumar(hoy(), -90)).length >= 5).sort((a, b) => b.nota - a.nota);
+  if (cae) ins.push(['📉', `En caída: ${cae.s.nombre} (${cae.cambio}%)`, 'Revisa precio o pregunta a tus clientes qué buscan en su lugar.']);
+  if (factura && factura.ing > 0) ins.push(['💰', `Lo que más factura: ${factura.s.nombre} (${eur(factura.ing)} en 30 días)`, 'Es tu servicio estrella: que se vea en tus fotos de Google e Instagram.']);
+  if (valorados.length >= 2) {
+    const peor = valorados.at(-1), mejor = valorados[0];
+    ins.push(['⭐', `Mejor valorado: ${mejor.s.nombre} (${dec(mejor.nota)} ★)`, `El menos valorado es ${peor.s.nombre} (${dec(peor.nota)} ★)${peor.nota < 4.2 ? ': mira los comentarios.' : '.'}`]);
+  }
+  // Hora punta y día más fuerte
+  if (ult.length >= 10) {
+    const porHora = {}, porDia = {};
+    ult.forEach(c => { const hh = c.hora.slice(0, 2); porHora[hh] = (porHora[hh] || 0) + 1; const d = new Date(c.fecha + 'T12:00').getDay(); porDia[d] = (porDia[d] || 0) + 1; });
+    const hp = Object.entries(porHora).sort((a, b) => b[1] - a[1])[0];
+    const dp = Object.entries(porDia).sort((a, b) => b[1] - a[1])[0];
+    const dias = ['domingos','lunes','martes','miércoles','jueves','viernes','sábados'];
+    ins.push(['🕐', `Hora punta: de ${+hp[0]} a ${+hp[0] + 1} h · día más fuerte: los ${dias[dp[0]]}`, 'Refuerza el equipo en esa franja y ofrece las horas flojas a clientes frecuentes.']);
+  }
+  const perdidos = frecuentes().filter(x => x.dias > 45);
+  if (perdidos.length) ins.push(['👋', `${perdidos.length} clientes frecuentes llevan más de 45 días sin venir`, 'Escríbeles desde Clientes → “Sin volver”.']);
+  return { top, ins };
+}
+function pintarTendencia(el) {
+  const { top, ins } = tendencias();
+  const mes = nomMesLargo(hoy().slice(0, 7));
+  el.innerHTML = `<div class="label">Tendencia de ${mes}</div>` +
+    (top && top.cambio > 0
+      ? `<h3>${esc(top.s.nombre)} ↑ ${top.cambio}%</h3><p class="lead">${top.ult} veces en los últimos 30 días frente a ${dec(top.prev, 0)} de media en los 3 meses anteriores. Es lo que más está creciendo en tu negocio: dale visibilidad y asegúrate de tener hueco.</p>`
+      : `<h3>Aún no hay una tendencia clara</h3><p class="lead">Con unas semanas más de citas registradas verás aquí qué servicio está creciendo.</p>`) +
+    (ins.length ? `<ul class="insights">${ins.map(([i, t, s]) => `<li><span class="ico">${i}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div></li>`).join('')}</ul>` : '');
+}
+
+/* ================= JEFE · INICIO ================= */
+function pInicio() {
+  const h = hechas(), mes = hoy().slice(0, 7), mAnt = mesesAtras(2)[0];
+  const cMes = h.filter(c => c.fecha.slice(0, 7) === mes), cAnt = h.filter(c => c.fecha.slice(0, 7) === mAnt);
+  // Comparación justa: el mes anterior hasta el mismo día
+  const dia = hoy().slice(8);
+  const cAntHastaHoy = cAnt.filter(c => c.fecha.slice(8) <= dia);
+  const comp = (a, b) => { const p = pct(a, b); return p == null ? 'sin mes anterior' : `<span class="${p >= 0 ? 'sube' : 'baja'}">${p >= 0 ? '↑' : '↓'} ${Math.abs(p)}%</span> vs. mismo día de ${nomMesLargo(mAnt)}`; };
+  $('#ini-fecha').textContent = new Date().toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const nm = notaMedia(cMes), na = notaMedia(cAnt);
+  const pedidas = cMes.filter(c => c.pedida).length, resenas = cMes.filter(c => c.resena).length;
+  $('#ini-kpis').innerHTML = `
+    <div class="card kpi"><div class="label">Clientes este mes</div><div class="v">${distintos(cMes)}</div><div class="d">${comp(distintos(cMes), distintos(cAntHastaHoy))}</div></div>
+    <div class="card kpi"><div class="label">Valoración media</div><div class="v">${dec(nm)} <small>★</small></div><div class="d">${na != null && nm != null ? `${nm >= na ? '<span class="sube">↑' : '<span class="baja">↓'} ${dec(Math.abs(nm - na))}</span> vs. ${nomMesLargo(mAnt)} · ` : ''}${cMes.filter(c => c.valoracion).length} valoraciones</div></div>
+    <div class="card kpi"><div class="label">Ingresos este mes</div><div class="v">${eur(ingresos(cMes))}</div><div class="d">${comp(ingresos(cMes), ingresos(cAntHastaHoy))}</div></div>
+    <div class="card kpi"><div class="label">Reseñas en Google</div><div class="v">${resenas}<small> de ${pedidas} pedidas</small></div><div class="d">este mes</div></div>`;
+  pintarTendencia($('#ini-tendencia'));
+  const meses = mesesAtras(6);
+  barrasMes('ch-clientes', meses, porMes(h, meses, distintos), v => `${v} clientes`);
+  lineaNota('ch-nota', meses, porMes(h, meses, notaMedia));
+  barrasMes('ch-ingresos', meses, porMes(h, meses, ingresos), eur);
+  const hoyC = db.citas.filter(c => c.fecha === hoy() && c.estado !== 'cancelada').sort((a, b) => a.hora.localeCompare(b.hora));
+  $('#ini-hoy-n').textContent = `${hoyC.length} citas`;
+  $('#ini-hoy').innerHTML = hoyC.length ? hoyC.map(itemCita).join('') : '<li class="vacio" style="display:block">No hay citas hoy</li>';
+}
+function itemCita(c) {
+  const s = svc(c.servicioId), e = emp(c.empleadoId), cl = cli(c.clienteId);
+  const est = { hecha:'<span class="badge">✓ Hecha</span>', noshow:'<span class="badge ambar">No vino</span>', cancelada:'<span class="badge gris">Cancelada</span>', pendiente:'' }[c.estado];
+  return `<li style="cursor:pointer" data-cita="${c.id}"><div><b>${c.hora} · ${esc(cl?.nombre || '¿?')}</b>${est}<div class="meta">${esc(s?.nombre || '')}${esJefe() && e ? ` · <span class="punto" style="background:${colorEmp(e.id)};margin:0 4px 0 0"></span>${esc(e.nombre)}` : ''}</div></div><span class="ayuda">${c.estado === 'pendiente' ? 'Abrir →' : ''}</span></li>`;
+}
+
+/* ================= AGENDA ================= */
+let agLunes = lunesDe(hoy()), agDia = hoy(), agEmp = '';
+function lunesDe(s) { const d = new Date(s + 'T12:00'); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return iso(d); }
+function pAgenda() {
+  const sel = $('#ag-emp');
+  sel.hidden = !esJefe();
+  if (esJefe()) sel.innerHTML = `<option value="">Todo el equipo</option>` + db.empleados.filter(e => e.activo !== false).map(e => `<option value="${e.id}" ${e.id === agEmp ? 'selected' : ''}>${esc(e.nombre)}</option>`).join('');
+  $('#ag-sub').textContent = esJefe() ? 'Todas las citas de la semana de un vistazo. Pulsa una cita para gestionarla.' : 'Tus citas de la semana.';
+  const dias = [...Array(7)].map((_, i) => sumar(agLunes, i));
+  if (!dias.includes(agDia)) agDia = dias.includes(hoy()) ? hoy() : dias[0];
+  const f = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', { day:'numeric', month:'short' });
+  $('#ag-rango').textContent = `${f(dias[0])} – ${f(dias[6])}`;
+  const citas = misCitas().filter(c => (!agEmp || c.empleadoId === agEmp) && dias.includes(c.fecha));
+  $('#ag-chips').innerHTML = dias.map(d => { const n = citas.filter(c => c.fecha === d && c.estado !== 'cancelada').length; const x = new Date(d + 'T12:00');
+    return `<button data-dia="${d}" class="${d === agDia ? 'on' : ''}">${x.toLocaleDateString('es-ES', { weekday:'short' })}<b>${x.getDate()}</b><span class="n">${n} citas</span></button>`; }).join('');
+  $('#ag-semana').innerHTML = dias.map(d => {
+    const cs = citas.filter(c => c.fecha === d).sort((a, b) => a.hora.localeCompare(b.hora));
+    const x = new Date(d + 'T12:00');
+    return `<div class="dia ${d === hoy() ? 'hoy' : ''} ${d === agDia ? 'activo' : ''}">
+      <div class="dia-cab"><b>${x.toLocaleDateString('es-ES', { weekday:'short', day:'numeric' })}</b><span>${cs.filter(c => c.estado !== 'cancelada').length || ''}</span></div>
+      <div class="dia-citas">${cs.map(c => `<div class="cita ${c.estado}" style="border-left-color:${colorEmp(c.empleadoId)}" data-cita="${c.id}" title="${esc(svc(c.servicioId)?.nombre || '')}">
+        <span class="h">${c.hora}</span> ${esJefe() ? `<span style="color:var(--gris-m)">· ${esc(emp(c.empleadoId)?.nombre || '')}</span>` : ''}<b>${esc(cli(c.clienteId)?.nombre || '¿?')}</b>${esc(svc(c.servicioId)?.nombre || '')}</div>`).join('')}</div>
+      ${d >= hoy() ? `<button class="mas" data-nueva-cita="${d}">+ cita</button>` : ''}</div>`;
+  }).join('');
+}
+$('#ag-prev').onclick = () => { agLunes = sumar(agLunes, -7); agDia = agLunes; pAgenda(); };
+$('#ag-next').onclick = () => { agLunes = sumar(agLunes, 7); agDia = agLunes; pAgenda(); };
+$('#ag-hoy').onclick = () => { agLunes = lunesDe(hoy()); agDia = hoy(); pAgenda(); };
+$('#ag-emp').onchange = e => { agEmp = e.target.value; pAgenda(); };
+$('#ag-chips').onclick = e => { const b = e.target.closest('[data-dia]'); if (b) { agDia = b.dataset.dia; pAgenda(); } };
+
+/* ================= CLIENTES ================= */
+function fichaCliente(c, cs) {
+  const h = cs.filter(x => x.clienteId === c.id && x.estado === 'hecha').sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const conteo = arr => Object.entries(arr.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1])[0]?.[0];
+  return { c, visitas:h.length, ultima:h[0]?.fecha, gasto:ingresos(h), nota:notaMedia(h), fav:svc(conteo(h.map(x => x.servicioId)))?.nombre, empHab:emp(conteo(h.map(x => x.empleadoId)))?.nombre,
+    v180:h.filter(x => entre(x.fecha) <= 180).length, dias:h[0] ? entre(h[0].fecha) : null, historial:h };
+}
+function frecuentes() { return db.clientes.map(c => fichaCliente(c, db.citas)).filter(x => x.v180 >= 3); }
+let clTab = 'todos';
+function pClientes() {
+  const jefe = esJefe();
+  $('#cl-tit').textContent = jefe ? 'Clientes' : 'Mis clientes';
+  $('#cl-sub').textContent = jefe ? 'Tu base de datos de clientes. Frecuentes = 3 o más visitas en 6 meses.' : 'Los clientes que has atendido tú.';
+  const cs = misCitas();
+  let filas = db.clientes.map(c => fichaCliente(c, cs));
+  if (!jefe) filas = filas.filter(x => x.visitas > 0 || cs.some(z => z.clienteId === x.c.id));
+  const frec = filas.filter(x => x.v180 >= 3), perd = frec.filter(x => x.dias > 45);
+  const tabs = [['todos', 'Todos', filas.length], ['frecuentes', 'Frecuentes', frec.length], ['sinvolver', 'Sin volver', perd.length]];
+  if (!tabs.some(t => t[0] === clTab)) clTab = 'todos';
+  $('#cl-tabs').innerHTML = tabs.map(([k, t, n]) => `<button data-tab="${k}" class="${k === clTab ? 'on' : ''}">${t}<span class="n">${n}</span></button>`).join('');
+  const q = $('#cl-buscar').value.trim().toLowerCase();
+  let lista = clTab === 'frecuentes' ? frec : clTab === 'sinvolver' ? perd : filas;
+  if (q) { const qd = q.replace(/\D/g, ''); lista = lista.filter(x => { const c = x.c;
+    return [c.nombre, c.email, ...(jefe ? [c.dni, c.cp] : []), ...Object.values(c.extra || {})].join(' ').toLowerCase().includes(q) || (qd.length >= 3 && String(c.tel || '').replace(/\D/g, '').includes(qd)); }); }
+  lista.sort((a, b) => clTab === 'sinvolver' ? b.dias - a.dias : (b.ultima || '').localeCompare(a.ultima || ''));
+  $('#cl-thead').innerHTML = `<tr><th>Cliente</th><th class="num">Visitas</th><th>Última</th><th class="ocultar-movil">Servicio favorito</th>${jefe ? '<th class="ocultar-movil">Le atiende</th><th class="num">Gasto</th>' : ''}<th class="num">Valoración</th></tr>`;
+  $('#cl-tbody').innerHTML = lista.length ? lista.slice(0, 300).map(x => `<tr class="click" data-cliente="${x.c.id}">
+    <td><b class="dato">${esc(x.c.nombre)}</b>${x.v180 >= 3 ? '<span class="badge">Frecuente</span>' : ''}${x.v180 >= 3 && x.dias > 45 ? `<span class="badge ambar">${x.dias} días sin venir</span>` : ''}${resumenSector(x.c) ? `<div class="ayuda dato">${esc(resumenSector(x.c))}</div>` : ''}</td>
+    <td class="num">${x.visitas}</td><td>${x.ultima ? fCorta(x.ultima) : '—'}</td><td class="ocultar-movil">${esc(x.fav || '—')}</td>
+    ${jefe ? `<td class="ocultar-movil">${esc(x.empHab || '—')}</td><td class="num">${eur(x.gasto)}</td>` : ''}<td class="num">${estrellasHtml(x.nota)}</td></tr>`).join('')
+    : `<tr><td colspan="7"><div class="vacio"><b>${q ? 'Sin resultados' : 'Aún no hay clientes aquí'}</b>${q ? '' : 'Se añaden solos al crear citas.'}</div></td></tr>`;
+}
+$('#cl-tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { clTab = b.dataset.tab; pClientes(); } };
+$('#cl-buscar').oninput = () => pClientes();
+$('#cl-nuevo').onclick = () => editarCliente();
+
+function abrirCliente(id) {
+  if (!cli(id)) return;
+  partirNombre(cli(id));
+  const x = fichaCliente(cli(id), misCitas());
+  const c = x.c, jefe = esJefe();
+  $('#dd-tit').textContent = c.nombre;
+  $('#dd-body').innerHTML = `
+    <div class="minis">
+      <div class="mini"><div class="label">Visitas</div><div class="v">${x.visitas}</div></div>
+      <div class="mini"><div class="label">Última</div><div class="v" style="font-size:16px">${x.ultima ? fCorta(x.ultima) : '—'}</div></div>
+      <div class="mini"><div class="label">Valoración</div><div class="v">${estrellasHtml(x.nota)}</div></div>
+      ${jefe ? `<div class="mini"><div class="label">Gasto total</div><div class="v">${eur(x.gasto)}</div></div>` : `<div class="mini"><div class="label">Favorito</div><div class="v" style="font-size:15px">${esc(x.fav || '—')}</div></div>`}
+    </div>
+    <div class="grid g2" style="gap:12px;margin-bottom:14px">
+      <div><div class="label" style="margin-bottom:6px">Datos personales</div><dl class="datos dato" style="margin:0">
+        <dt>Teléfono</dt><dd>${esc(c.tel || '—')}</dd>
+        ${jefe ? `<dt>Correo</dt><dd>${esc(c.email || '—')}</dd>
+        <dt>DNI / NIE</dt><dd>${c.dni ? `<span id="dni-txt">${ocultarDNI(c.dni)}</span> <button class="tabla-toggle" onclick="this.previousElementSibling.textContent='${esc(c.dni)}';this.remove()">ver</button>` : '—'}</dd>
+        <dt>Código postal</dt><dd>${esc(c.cp || '—')}</dd>` : ''}
+        <dt>WhatsApp</dt><dd>${c.consiente ? 'Acepta mensajes' : 'No ha dado permiso'}</dd>
+        ${jefe ? `<dt>Le atiende</dt><dd>${esc(x.empHab || '—')}</dd>` : ''}
+        <dt>Favorito</dt><dd>${esc(x.fav || '—')}</dd>
+      </dl></div>
+      <div><div class="label" style="margin-bottom:6px">${esc((TIPOS[db.ajustes.tipo] || TIPOS.otro).n.split(' / ')[0])}</div><dl class="datos dato" style="margin:0">
+        ${camposTipo().map(f => `<dt>${esc(f.l)}</dt><dd>${c.extra?.[f.n] ? esc(f.tipo === 'date' ? fFecha(c.extra[f.n]) : c.extra[f.n]) : '<span style="color:var(--gris-m);font-weight:400">—</span>'}</dd>`).join('')}
+        ${c.notas ? `<dt>Notas</dt><dd>${esc(c.notas)}</dd>` : ''}
+      </dl></div>
+    </div>
+    <div class="rgpd ${consentOk(c) ? 'ok' : 'mal'}">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+        <div><b>${consentOk(c) ? '✅ Consentimiento firmado' : '⚠️ Sin consentimiento firmado'}</b>
+          <div class="ayuda">${c.consent ? `${new Date(c.consent.fecha).toLocaleDateString('es-ES')} · ${esc(c.consent.metodo)}${c.consent.tutor ? ` · tutor: ${esc(c.consent.tutor)}` : ''} · WhatsApp: ${c.consiente ? 'sí' : 'no'}${c.consent.v !== CONSENT_V ? ' · versión antigua del texto' : ''}` : 'Pásale el dispositivo para que lea la información y firme.'}${c.bajaWhatsapp ? ` · baja de mensajes el ${new Date(c.bajaWhatsapp).toLocaleDateString('es-ES')}` : ''}</div></div>
+        <button class="btn ${consentOk(c) ? 'sec' : ''} peq" data-firmar="${c.id}">${consentOk(c) ? 'Volver a firmar' : 'Firmar consentimiento'}</button>
+      </div>
+      ${jefe ? `<div class="acciones" style="margin-top:10px"><button class="btn sec peq" data-exportar="${c.id}">Descargar sus datos</button>${c.consiente ? `<button class="btn sec peq" data-baja="${c.id}">Baja de mensajes</button>` : ''}${c.consent?.firma ? `<button class="btn sec peq" data-ver-firma="${c.id}">Ver firma</button>` : ''}</div>` : ''}
+    </div>
+    <div class="acciones mb">
+      <button class="btn" data-nueva-cita data-para="${c.id}">+ Cita</button>
+      ${telWa(c.tel) && c.consiente ? `<a class="btn sec" href="https://wa.me/${telWa(c.tel)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+      <button class="btn sec" data-editar-cliente="${c.id}">${jefe ? 'Editar ficha' : 'Completar ficha'}</button>
+    </div>
+    <div class="label" style="margin-bottom:4px">Historial</div>
+    <ul class="lista-simple">${x.historial.length ? x.historial.slice(0, 30).map(h => `<li data-cita="${h.id}" style="cursor:pointer"><div><b>${esc(svc(h.servicioId)?.nombre || '')}</b><div class="meta">${fFecha(h.fecha)} · ${esc(emp(h.empleadoId)?.nombre || '')}${h.valoracion?.comentario ? ` · “${esc(h.valoracion.comentario)}”` : ''}</div></div>${h.valoracion ? estrellasHtml(h.valoracion.nota) : '<span class="ayuda">sin valorar</span>'}</li>`).join('') : '<li class="ayuda">Sin visitas todavía</li>'}</ul>`;
+  if (!$('#d-detalle').open) $('#d-detalle').showModal();
+}
+
+/* ================= EQUIPO ================= */
+function periodoEquipo() {
+  const v = $('#eq-periodo').value, h = hechas();
+  if (v === 'anterior') { const m = mesesAtras(2)[0]; return [h.filter(c => c.fecha.slice(0, 7) === m), nomMesLargo(m)]; }
+  if (v === '90') return [enVentana(h, sumar(hoy(), -90)), 'últimos 90 días'];
+  return [h.filter(c => c.fecha.slice(0, 7) === hoy().slice(0, 7)), 'este mes'];
+}
+function pEquipo() {
+  const [cs, lbl] = periodoEquipo();
+  $('#eq-per-lbl').textContent = lbl;
+  const filas = db.empleados.map(e => {
+    const m = cs.filter(c => c.empleadoId === e.id);
+    const cont = m.reduce((o, c) => (o[c.servicioId] = (o[c.servicioId] || 0) + 1, o), {});
+    const top = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
+    return { e, citas:m.length, clientes:distintos(m), ing:ingresos(m), nota:notaMedia(m), resenas:m.filter(c => c.resena).length, pedidas:m.filter(c => c.pedida).length, top:top ? `${svc(top[0])?.nombre} (${top[1]})` : '—' };
+  });
+  const act = filas.filter(f => f.e.activo !== false);
+  grafica('ch-equipo', { type:'bar',
+    data:{ labels:act.map(f => f.e.nombre), datasets:[{ data:act.map(f => f.clientes), backgroundColor:act.map(f => colorEmp(f.e.id)), borderRadius:4, borderSkipped:false, maxBarThickness:28 }] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false }, tooltip:{ ...tooltip, callbacks:{ label:c => ` ${c.parsed.x} clientes · ${act[c.dataIndex].citas} citas` } } },
+      scales:{ x:{ beginAtZero:true, grid:{ color:'#edf2f7' }, border:{ display:false }, ticks:{ precision:0 } }, y:{ grid:{ display:false }, ticks:{ color:'#1a1a1a', font:{ weight:'600' } } } } },
+  }, act.some(f => f.clientes));
+  grafica('ch-equipo-nota', { type:'bar',
+    data:{ labels:act.map(f => f.e.nombre), datasets:[{ data:act.map(f => f.nota), backgroundColor:act.map(f => colorEmp(f.e.id)), borderRadius:4, borderSkipped:false, maxBarThickness:28 }] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ display:false }, tooltip:{ ...tooltip, callbacks:{ label:c => ` ${dec(c.parsed.x)} ★ (${cs.filter(z => z.empleadoId === act[c.dataIndex].e.id && z.valoracion).length} valoraciones)` } } },
+      scales:{ x:{ min:1, max:5, grid:{ color:'#edf2f7' }, border:{ display:false }, ticks:{ stepSize:1 } }, y:{ grid:{ display:false }, ticks:{ color:'#1a1a1a', font:{ weight:'600' } } } } },
+  }, act.some(f => f.nota != null));
+  $('#eq-tbody').innerHTML = filas.length ? filas.map(f => `<tr class="click" data-empleado="${f.e.id}" style="${f.e.activo === false ? 'opacity:.5' : ''}">
+    <td><span class="punto" style="background:${colorEmp(f.e.id)}"></span><b>${esc(f.e.nombre)}</b>${f.e.activo === false ? '<span class="badge gris">Inactivo</span>' : ''}</td>
+    <td class="num">${f.citas}</td><td class="num">${f.clientes}</td><td class="num">${eur(f.ing)}</td><td class="num">${estrellasHtml(f.nota)}</td>
+    <td class="num ocultar-movil">${f.resenas} / ${f.pedidas}</td><td class="ocultar-movil">${esc(f.top)}</td>
+    <td class="num"><button class="btn sec peq" data-editar-empleado="${f.e.id}">Editar</button></td></tr>`).join('')
+    : `<tr><td colspan="8"><div class="vacio"><b>Aún no tienes empleados</b>Añádelos con “+ Empleado”. Cada uno tendrá su PIN y su propia app.</div></td></tr>`;
+}
+$('#eq-periodo').onchange = pEquipo;
+function abrirEmpleado(id) {
+  const e = emp(id), [cs, lbl] = periodoEquipo();
+  const m = cs.filter(c => c.empleadoId === id).sort((a, b) => b.fecha.localeCompare(a.fecha) || b.hora.localeCompare(a.hora));
+  $('#dd-tit').textContent = `${e.nombre} · ${lbl}`;
+  $('#dd-body').innerHTML = `<div class="minis">
+      <div class="mini"><div class="label">Citas</div><div class="v">${m.length}</div></div>
+      <div class="mini"><div class="label">Clientes</div><div class="v">${distintos(m)}</div></div>
+      <div class="mini"><div class="label">Ingresos</div><div class="v">${eur(ingresos(m))}</div></div>
+      <div class="mini"><div class="label">Valoración</div><div class="v">${estrellasHtml(notaMedia(m))}</div></div></div>
+    <div class="label" style="margin-bottom:4px">Clientes atendidos</div>
+    <ul class="lista-simple">${m.length ? m.slice(0, 80).map(c => `<li data-cita="${c.id}" style="cursor:pointer"><div><b>${esc(cli(c.clienteId)?.nombre || '')}</b><div class="meta">${fFecha(c.fecha)} · ${esc(svc(c.servicioId)?.nombre || '')} · ${eur(c.precio)}${c.valoracion?.comentario ? ` · “${esc(c.valoracion.comentario)}”` : ''}</div></div>${c.valoracion ? estrellasHtml(c.valoracion.nota) : '<span class="ayuda">sin valorar</span>'}</li>`).join('') : '<li class="ayuda">Sin citas en este periodo</li>'}</ul>`;
+  $('#d-detalle').showModal();
+}
+
+/* ================= SERVICIOS Y TENDENCIAS ================= */
+function pServicios() {
+  pintarTendencia($('#sv-tendencia'));
+  const meses = mesesAtras(6), h = hechas().filter(c => c.fecha.slice(0, 7) >= meses[0]);
+  // Top 5 por volumen; el resto se agrupa en "Otros" (máx. 6 series)
+  const vol = db.servicios.map(s => [s, h.filter(c => c.servicioId === s.id).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const top = vol.slice(0, 5).map(x => x[0]), resto = vol.slice(5).map(x => x[0].id);
+  // El color sigue al servicio (orden fijo en el catálogo), no a su puesto
+  const colorSvc = s => PAL[db.servicios.indexOf(s) % PAL.length];
+  const series = top.map(s => ({ label:s.nombre, color:colorSvc(s), data:porMes(h, meses, cs => cs.filter(c => c.servicioId === s.id).length) }));
+  if (resto.length) series.push({ label:'Otros', color:'#a0aec0', data:porMes(h, meses, cs => cs.filter(c => resto.includes(c.servicioId)).length) });
+  grafica('ch-servicios', { type:'line',
+    data:{ labels:meses.map(nomMes), datasets:series.map(s => ({ label:s.label, data:s.data, borderColor:s.color, backgroundColor:s.color, borderWidth:2, pointRadius:4, pointHoverRadius:6, tension:.3, borderDash:s.label === 'Otros' ? [4, 4] : [] })) },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false, interaction:{ mode:'index', intersect:false },
+      plugins:{ legend:{ display:true, position:'bottom', labels:{ usePointStyle:true, pointStyle:'circle', boxWidth:8, boxHeight:8, padding:16, color:'#1a1a1a' } }, tooltip:{ ...tooltip, itemSort:(a, b) => b.parsed.y - a.parsed.y, callbacks:{ title:i => nomMesLargo(meses[i[0].dataIndex]) } } }, scales:ejes() },
+  }, series.length > 0);
+  $('#sv-tabla-graf').innerHTML = `<table><thead><tr><th>Servicio</th>${meses.map(m => `<th class="num">${nomMes(m)}</th>`).join('')}</tr></thead><tbody>${series.map(s => `<tr><td><span class="punto" style="background:${s.color}"></span>${esc(s.label)}</td>${s.data.map(v => `<td class="num">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const st = statsServicios().sort((a, b) => b.ult - a.ult);
+  $('#sv-tbody').innerHTML = st.length ? st.map(x => `<tr style="${x.s.activo === false ? 'opacity:.5' : ''}">
+    <td><b>${esc(x.s.nombre)}</b>${x.s.activo === false ? '<span class="badge gris">Inactivo</span>' : ''}</td><td class="num">${eur(x.s.precio)}</td><td class="num ocultar-movil">${x.s.duracion} min</td>
+    <td class="num">${x.ult}</td><td class="num">${x.cambio == null ? '<span class="ayuda">—</span>' : `<span class="${x.cambio >= 0 ? 'sube' : 'baja'}">${x.cambio >= 0 ? '↑' : '↓'} ${Math.abs(x.cambio)}%</span>`}</td>
+    <td class="num">${estrellasHtml(x.nota)}</td><td class="num ocultar-movil">${eur(x.ing)}</td><td class="num"><button class="btn sec peq" data-editar-servicio="${x.s.id}">Editar</button></td></tr>`).join('')
+    : `<tr><td colspan="8"><div class="vacio"><b>Sin servicios</b>Añade tu carta de servicios con “+ Servicio”.</div></td></tr>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tabla]'); if (!b) return; const t = document.getElementById(b.dataset.tabla); t.hidden = !t.hidden; b.textContent = t.hidden ? 'Ver tabla' : 'Ocultar tabla'; });
+
+/* ================= FORMULARIO GENÉRICO (servicio, empleado, cliente) ================= */
+let formGuardar = null, formBorrar = null;
+function abrirForm(titulo, campos, alGuardar, alBorrar) {
+  $('#df-tit').textContent = titulo;
+  $('#df-campos').innerHTML = campos.map(c => {
+    const ayuda = c.ayuda ? `<span class="ayuda">${c.ayuda}</span>` : '';
+    if (c.tipo === 'section') return `<div class="campo full" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--gris-c)"><div class="label">${c.l}</div></div>`;
+    if (c.tipo === 'info') return `<div class="campo full"><p class="ayuda">${c.l}</p></div>`;
+    if (c.tipo === 'check') return `<label class="check campo full"><input type="checkbox" name="${c.n}" ${c.v ? 'checked' : ''}><span>${c.l}</span></label>`;
+    if (c.tipo === 'select') return `<div class="campo ${c.full ? 'full' : ''}"><label>${c.l}</label><select name="${c.n}"><option value="">—</option>${c.ops.map(o => `<option ${o === c.v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${ayuda}</div>`;
+    if (c.tipo === 'textarea') return `<div class="campo full"><label>${c.l}</label><textarea name="${c.n}">${esc(c.v ?? '')}</textarea>${ayuda}</div>`;
+    return `<div class="campo ${c.full ? 'full' : ''}"><label>${c.l}</label><input name="${c.n}" type="${c.tipo || 'text'}" value="${esc(c.v ?? '')}" ${c.req ? 'required' : ''} ${c.extra || ''}>${ayuda}</div>`;
+  }).join('');
+  formGuardar = alGuardar; formBorrar = alBorrar;
+  $('#df-borrar').hidden = !alBorrar;
+  $('#d-form').showModal();
+}
+$('#f-form').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'ok' || !formGuardar) return;
+  const f = $('#f-form'), d = {};
+  [...f.elements].filter(x => x.name).forEach(x => d[x.name] = x.type === 'checkbox' ? x.checked : x.value.trim());
+  if (formGuardar(d) === false) { e.preventDefault(); return; }
+  guardar(); pintar();
+});
+$('#df-borrar').onclick = () => { if (formBorrar && formBorrar() !== false) { guardar(); $('#d-form').close(); $('#d-detalle').open && $('#d-detalle').close(); pintar(); } };
+
+$('#sv-nuevo').onclick = () => editarServicio();
+function editarServicio(id) {
+  const s = id ? svc(id) : null;
+  abrirForm(s ? 'Editar servicio' : 'Nuevo servicio', [
+    { n:'nombre', l:'Nombre', v:s?.nombre, req:true, full:true }, { n:'precio', l:'Precio (€)', tipo:'number', v:s?.precio, extra:'min="0" step="0.5"' },
+    { n:'duracion', l:'Duración (min)', tipo:'number', v:s?.duracion ?? 30, extra:'min="5" step="5"' }, { n:'activo', l:'<b>Activo</b> (se puede reservar)', tipo:'check', v:s ? s.activo !== false : true },
+  ], d => {
+    const datos = { nombre:d.nombre, precio:Number(d.precio) || 0, duracion:Number(d.duracion) || 30, activo:d.activo };
+    if (s) Object.assign(s, datos); else db.servicios.push({ id:uid(), ...datos });
+    toast('Servicio guardado');
+  }, s && (() => {
+    if (db.citas.some(c => c.servicioId === s.id)) { toast('Tiene citas: márcalo como inactivo en vez de borrarlo'); return false; }
+    if (!confirm(`¿Borrar ${s.nombre}?`)) return false;
+    db.servicios = db.servicios.filter(x => x !== s);
+  }));
+}
+$('#eq-nuevo').onclick = () => editarEmpleado();
+function editarEmpleado(id) {
+  const e = id ? emp(id) : null;
+  abrirForm(e ? 'Editar empleado' : 'Nuevo empleado', [
+    { n:'nombre', l:'Nombre', v:e?.nombre, req:true }, { n:'pin', l:e ? 'Nuevo PIN (vacío = no cambiar)' : 'PIN (4 cifras)', tipo:'password', extra:'inputmode="numeric" maxlength="6"', ayuda:'Con este PIN entra a su app de empleado.' },
+    { n:'activo', l:'<b>Activo</b> (trabaja aquí ahora)', tipo:'check', v:e ? e.activo !== false : true },
+    { n:'confidencialidad', l:'Ha firmado el <b>compromiso de confidencialidad</b> (Privacidad → Documentos)', tipo:'check', v:e?.confidencialidad },
+  ], d => {
+    if (d.pin && !/^\d{4,6}$/.test(d.pin)) { toast('El PIN tiene que tener 4 a 6 cifras'); return false; }
+    if (!e && !d.pin) { toast('Ponle un PIN'); return false; }
+    const datos = { nombre:d.nombre, activo:d.activo, confidencialidad:d.confidencialidad, ...(d.pin ? { pin:hashPin(d.pin) } : {}) };
+    if (e) Object.assign(e, datos); else db.empleados.push({ id:uid(), ...datos });
+    toast('Empleado guardado');
+  }, e && (() => {
+    if (db.citas.some(c => c.empleadoId === e.id)) { toast('Tiene citas: márcalo como inactivo en vez de borrarlo'); return false; }
+    if (!confirm(`¿Borrar a ${e.nombre}?`)) return false;
+    db.empleados = db.empleados.filter(x => x !== e);
+  }));
+}
+function editarCliente(id) {
+  const c = id ? cli(id) : null; if (c) partirNombre(c);
+  const jefe = esJefe(), puedePers = jefe || !c, ex = c?.extra || {}, T = TIPOS[db.ajustes.tipo] || TIPOS.otro;
+  const sector = camposTipo().map(f => ({ ...f, n:'x_' + f.n, v:ex[f.n] }));
+  const personales = puedePers ? [
+    { tipo:'section', l:'Datos personales' },
+    { n:'nom', l:'Nombre *', v:c?.nom, req:true }, { n:'apellidos', l:'Apellidos *', v:c?.apellidos, req:true },
+    { n:'tel', l:'Teléfono *', tipo:'tel', v:c?.tel, req:true, extra:'inputmode="tel"' }, { n:'email', l:'Correo', tipo:'email', v:c?.email },
+    { n:'dni', l:'DNI / NIE', v:c?.dni, extra:'maxlength="10" style="text-transform:uppercase" autocomplete="off"', ayuda:'Opcional: pídelo solo si lo necesitas (por ejemplo, para facturar).' },
+    { n:'cp', l:'Código postal', v:c?.cp, extra:'inputmode="numeric" maxlength="5"' },
+    { n:'menor', l:'Es <b>menor de 14 años</b>: firma su padre, madre o tutor', tipo:'check', v:c?.menor },
+  ] : [{ tipo:'section', l:'Datos personales' }, { tipo:'info', l:`<span class="dato"><b>${esc(c.nombre)}</b> · ${esc(c.tel || 'sin teléfono')}</span>. El DNI, el correo y el código postal solo los ve el jefe.` }];
+  abrirForm(c ? `Ficha · ${c.nombre}` : 'Nuevo cliente', [
+    ...personales,
+    ...(sector.length ? [{ tipo:'section', l:`Datos de ${T.n.split(' / ')[0].toLowerCase()}` }, ...sector] : []),
+    { tipo:'section', l:'Otros' },
+    { n:'notas', l:'Notas', tipo:'textarea', v:c?.notas },
+    ...(c ? [] : [{ tipo:'info', l:'Al guardar se abrirá la pantalla de <b>información y firma</b> para el cliente: ahí acepta (o no) los mensajes de WhatsApp.' }]),
+    ...(db.ajustes.tipo === 'salud' ? [{ tipo:'info', l:'⚕︎ Los datos de salud están especialmente protegidos (RGPD, art. 9): apunta solo lo necesario para atender.' }] : []),
+  ], d => {
+    if (puedePers) {
+      if (!d.nom || !d.apellidos) { toast('Nombre y apellidos son obligatorios'); return false; }
+      if (String(d.tel).replace(/\D/g, '').length < 9) { toast('Revisa el teléfono'); return false; }
+      if (d.dni && !validarDNI(d.dni)) { toast('El DNI/NIE no es válido: revisa la letra'); return false; }
+      if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { toast('Revisa el correo'); return false; }
+      if (d.cp && !/^\d{5}$/.test(d.cp)) { toast('El código postal tiene 5 cifras'); return false; }
+      const dup = duplicado({ dni:d.dni, tel:d.tel, email:d.email }, c);
+      if (dup && !confirm(`Ya existe ${dup[0].nombre} con ese ${dup[1]}. ¿Guardar igualmente?`)) return false;
+    }
+    const extra = { ...(c?.extra || {}) };
+    camposTipo().forEach(f => { const v = d['x_' + f.n]; if (v) extra[f.n] = v; else delete extra[f.n]; });
+    const datos = { notas:d.notas, extra };
+    if (puedePers) Object.assign(datos, { menor:!!d.menor, nom:d.nom, apellidos:d.apellidos, nombre:`${d.nom} ${d.apellidos}`.trim(), tel:d.tel, email:d.email.toLowerCase(), dni:d.dni.toUpperCase().replace(/[\s-]/g, ''), cp:d.cp });
+    let destino = c;
+    if (c) Object.assign(c, datos); else { destino = { id:uid(), creado:hoy(), consiente:false, ...datos }; db.clientes.push(destino); }
+    toast(c ? 'Ficha guardada' : 'Cliente creado: ahora firma la información');
+    setTimeout(() => c ? abrirCliente(destino.id) : abrirConsent(destino, () => abrirCliente(destino.id)), 60);
+  }, c && jefe && (() => {
+    if (!confirm(`¿Borrar a ${c.nombre} y todo su historial? (derecho de supresión)`)) return false;
+    registrarDerecho('Supresión de datos', c);
+    db.citas = db.citas.filter(x => x.clienteId !== c.id); db.clientes = db.clientes.filter(x => x !== c); toast('Cliente borrado');
+  }));
+}
+
+/* ================= CITAS ================= */
+const dCita = $('#d-cita'), fCita = $('#f-cita');
+let citaEdit = null;
+function horas() { const out = []; const [ha, ma] = db.ajustes.abre.split(':').map(Number), [hc, mc] = db.ajustes.cierra.split(':').map(Number); for (let m = ha * 60 + ma; m < hc * 60 + mc; m += 15) out.push(`${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`); return out; }
+function abrirCita(opts = {}) {
+  citaEdit = opts.id ? db.citas.find(c => c.id === opts.id) : null;
+  const c = citaEdit;
+  const activos = db.servicios.filter(s => s.activo !== false || s.id === c?.servicioId);
+  if (!activos.length) { toast(esJefe() ? 'Primero añade tus servicios' : 'El jefe aún no ha añadido servicios'); if (esJefe()) ir('servicios'); return; }
+  const emps = esJefe() ? db.empleados.filter(e => e.activo !== false || e.id === c?.empleadoId) : [emp(yo())];
+  if (!emps.length) { toast('Primero añade a tu equipo'); ir('equipo'); return; }
+  fCita.reset();
+  $('#dc-tit').textContent = c ? 'Editar cita' : 'Nueva cita';
+  $('#dl-clientes').innerHTML = db.clientes.map(x => `<option value="${esc(x.nombre)}">`).join('');
+  fCita.servicio.innerHTML = activos.map(s => `<option value="${s.id}">${esc(s.nombre)} · ${eur(s.precio)}</option>`).join('');
+  fCita.empleado.innerHTML = emps.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('');
+  fCita.hora.innerHTML = horas().map(h => `<option>${h}</option>`).join('');
+  fCita.cliente.value = c ? cli(c.clienteId)?.nombre : (opts.cliente ? cli(opts.cliente).nombre : '');
+  fCita.servicio.value = c?.servicioId || activos[0].id;
+  fCita.empleado.value = c?.empleadoId || (esJefe() ? (agEmp || emps[0].id) : yo());
+  fCita.fecha.value = c?.fecha || opts.fecha || hoy();
+  fCita.hora.value = c?.hora || siguienteHora();
+  fCita.precio.value = c?.precio ?? svc(fCita.servicio.value).precio;
+  fCita.notas.value = c?.notas || '';
+  revisarCita();
+  dCita.showModal();
+  if (!c) setTimeout(() => fCita.cliente.focus(), 50);
+}
+function siguienteHora() { const n = new Date(), m = Math.ceil((n.getHours() * 60 + n.getMinutes()) / 15) * 15; const h = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; return horas().includes(h) ? h : horas()[0]; }
+function clientePorNombre(n) { const k = n.trim().toLowerCase(); return db.clientes.find(c => c.nombre.trim().toLowerCase() === k); }
+function revisarCita() {
+  const existe = clientePorNombre(fCita.cliente.value);
+  $('#dc-tel-wrap').hidden = $('#dc-perm-wrap').hidden = !!existe || citaEdit != null;
+  // Aviso de solape con otra cita del mismo empleado
+  const s = svc(fCita.servicio.value), ini = fCita.hora.value, dur = s?.duracion || 30;
+  const aMin = h => +h.slice(0, 2) * 60 + +h.slice(3);
+  const choque = db.citas.find(c => c !== citaEdit && c.estado === 'pendiente' && c.empleadoId === fCita.empleado.value && c.fecha === fCita.fecha.value &&
+    aMin(c.hora) < aMin(ini) + dur && aMin(ini) < aMin(c.hora) + (svc(c.servicioId)?.duracion || 30));
+  $('#dc-aviso').hidden = !choque;
+  if (choque) $('#dc-aviso-txt').textContent = `⚠ ${emp(choque.empleadoId)?.nombre} ya tiene a ${cli(choque.clienteId)?.nombre} a las ${choque.hora}. Puedes guardarla igualmente.`;
+}
+fCita.addEventListener('input', e => { if (e.target.name === 'servicio') fCita.precio.value = svc(fCita.servicio.value)?.precio ?? ''; revisarCita(); });
+fCita.addEventListener('change', revisarCita);
+fCita.addEventListener('submit', e => {
+  if (e.submitter?.value !== 'ok') return;
+  const nombre = fCita.cliente.value.trim(); if (!nombre) return;
+  let c = clientePorNombre(nombre);
+  const datos = { servicioId:fCita.servicio.value, empleadoId:esJefe() ? fCita.empleado.value : yo(), fecha:fCita.fecha.value, hora:fCita.hora.value, precio:Number(fCita.precio.value) || 0, notas:fCita.notas.value.trim() };
+  const crear = () => {
+    if (!c) {
+      const tel = fCita.tel.value.trim(), dup = tel && duplicado({ tel }, null);
+      if (dup) { c = dup[0]; toast(`Ese teléfono ya era de ${c.nombre}: la cita va a su ficha`); }
+      else { const [nom, ...ap] = nombre.split(/\s+/); c = { id:uid(), nom, apellidos:ap.join(' '), nombre, tel, consiente:fCita.consiente.checked, creado:hoy(), extra:{} }; db.clientes.push(c); }
+    }
+    if (citaEdit) Object.assign(citaEdit, datos, { clienteId:c.id });
+    else db.citas.push({ id:uid(), clienteId:c.id, estado:'pendiente', ...datos });
+    guardar(); pintar(); toast(citaEdit ? 'Cita actualizada' : `Cita guardada: ${fFecha(datos.fecha)} a las ${datos.hora}`);
+  };
+  // Como Uber: si su última visita está sin valorar, primero la valora
+  const pend = c && !citaEdit && db.ajustes.obligatoria && db.citas.filter(x => x.clienteId === c.id && x.estado === 'hecha').sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  if (pend && !pend.valoracion && !pend.soloGoogle) {
+    toast(`Antes, ${c.nombre.split(' ')[0]} valora su última visita`);
+    setTimeout(() => abrirKiosco(pend, crear, `tu visita del ${new Date(pend.fecha + 'T12:00').toLocaleDateString('es-ES', { day:'numeric', month:'long' })}`), 300);
+  } else crear();
+});
+
+function abrirDetalleCita(id) {
+  const c = db.citas.find(x => x.id === id); if (!c) return;
+  if (!esJefe() && c.empleadoId !== yo()) return;
+  const cl = cli(c.clienteId), s = svc(c.servicioId), e = emp(c.empleadoId);
+  $('#dd-tit').textContent = `${c.hora} · ${cl?.nombre || ''}`;
+  const est = { pendiente:'Pendiente', hecha:'✓ Hecha', noshow:'No vino', cancelada:'Cancelada' }[c.estado];
+  let acc = '';
+  if (c.estado === 'pendiente') acc += `<button class="btn" data-accion="hecha">✓ Terminada</button><button class="btn sec" data-accion="noshow">No vino</button><button class="btn sec" data-accion="cancelada">Cancelar</button><button class="btn sec" data-accion="editar">Editar</button>`;
+  if (c.estado === 'hecha') {
+    if (!c.valoracion) acc += `<button class="btn oscuro" data-accion="valorar">Pedir valoración (pásale el móvil)</button>`;
+    if (!c.pedida && telWa(cl?.tel) && cl?.consiente) acc += `<button class="btn" data-accion="whatsapp">Pedir reseña de Google por WhatsApp</button>`;
+    if (c.pedida && !c.resena) acc += `<button class="btn sec" data-accion="resena">✓ Ya dejó reseña en Google</button>`;
+  }
+  if (c.estado !== 'pendiente') acc += `<button class="btn sec" data-accion="reabrir">Volver a pendiente</button>`;
+  if (esJefe()) acc += `<button class="btn peligro" data-accion="borrar">Borrar cita</button>`;
+  $('#dd-body').innerHTML = `<dl class="datos">
+      <dt>Cliente</dt><dd><a href="#" data-cliente="${cl?.id}">${esc(cl?.nombre || '')}</a>${cl?.tel ? ` · ${esc(cl.tel)}` : ''}</dd>
+      <dt>Servicio</dt><dd>${esc(s?.nombre || '')} · ${eur(c.precio)}</dd>
+      <dt>Cuándo</dt><dd>${fFecha(c.fecha)} a las ${c.hora}</dd>
+      <dt>Empleado</dt><dd><span class="punto" style="background:${colorEmp(c.empleadoId)}"></span>${esc(e?.nombre || '')}</dd>
+      <dt>Estado</dt><dd>${est}</dd>
+      ${c.valoracion ? `<dt>Valoración</dt><dd>${estrellasHtml(c.valoracion.nota)} ${ETQ[c.valoracion.nota]}${c.valoracion.comentario ? `<br><span style="font-weight:400">“${esc(c.valoracion.comentario)}”</span>` : ''}</dd>` : ''}
+      ${c.pedida ? `<dt>Reseña Google</dt><dd>${c.resena ? '★ Dejada' : 'Pedida ' + fCorta(c.pedida)}</dd>` : ''}
+      ${c.notas ? `<dt>Notas</dt><dd>${esc(c.notas)}</dd>` : ''}
+    </dl><div class="acciones" data-cita-acc="${c.id}">${acc}</div>`;
+  if (!$('#d-detalle').open) $('#d-detalle').showModal();
+}
+function rellenar(t, c) {
+  const a = db.ajustes, cl = cli(c.clienteId);
+  return t.replace(/\{nombre\}/g, (cl?.nombre || '').split(' ')[0]).replace(/\{servicio\}/g, svc(c.servicioId)?.nombre || '').replace(/\{negocio\}/g, a.negocio)
+    .replace(/\{firma\}/g, esJefe() ? (a.jefe || a.negocio) : (emp(yo())?.nombre || a.negocio)).replace(/\{enlace\}/g, a.enlace || '[enlace de reseñas]');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-accion]'); if (!b) return;
+  const c = db.citas.find(x => x.id === b.closest('[data-cita-acc]').dataset.citaAcc); if (!c) return;
+  const a = b.dataset.accion;
+  if (a === 'hecha') {
+    c.estado = 'hecha'; guardar(); pintar();
+    const valorar = () => db.ajustes.valorar ? abrirKiosco(c, () => abrirDetalleCita(c.id)) : abrirDetalleCita(c.id);
+    $('#d-detalle').close();
+    const cl = cli(c.clienteId);
+    if (cl && !consentOk(cl)) abrirConsent(cl, valorar); else valorar();
+  } else if (a === 'noshow' || a === 'cancelada') { c.estado = a; guardar(); pintar(); abrirDetalleCita(c.id); }
+  else if (a === 'reabrir') { c.estado = 'pendiente'; guardar(); pintar(); abrirDetalleCita(c.id); }
+  else if (a === 'editar') { $('#d-detalle').close(); abrirCita({ id:c.id }); }
+  else if (a === 'valorar') { $('#d-detalle').close(); abrirKiosco(c, () => abrirDetalleCita(c.id)); }
+  else if (a === 'whatsapp') {
+    if (!db.ajustes.enlace) { toast('Falta el enlace de reseñas en Ajustes'); return; }
+    window.open(`https://wa.me/${telWa(cli(c.clienteId).tel)}?text=${encodeURIComponent(rellenar(db.ajustes.msg, c))}`, '_blank', 'noopener');
+    c.pedida = hoy(); guardar(); pintar(); abrirDetalleCita(c.id); toast('Abierto en WhatsApp: pulsa enviar allí');
+  } else if (a === 'resena') { c.resena = hoy(); guardar(); pintar(); abrirDetalleCita(c.id); toast('★ ¡Una reseña más!'); }
+  else if (a === 'borrar') { if (confirm('¿Borrar esta cita?')) { db.citas = db.citas.filter(x => x !== c); guardar(); $('#d-detalle').close(); pintar(); } }
+});
+
+/* ================= VALORACIÓN INTERNA (kiosco) ================= */
+let kCita = null, kNota = 0, kFin = null;
+$('#k-estrellas').innerHTML = [1, 2, 3, 4, 5].map(n => `<button data-n="${n}" aria-label="${n} estrella${n > 1 ? 's' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button>`).join('');
+function abrirKiosco(c, fin, sobre) {
+  kCita = c; kNota = 0; kFin = fin || null;
+  if (dCita.open) dCita.close();
+  const n = (cli(c.clienteId)?.nombre || '').split(' ')[0];
+  $('#k-nombre').textContent = $('#k-nombre2').textContent = n;
+  $('#k-sub').textContent = `${sobre ? `Cuéntanos qué tal ${sobre}. ` : ''}Tu valoración es privada: solo la ve ${db.ajustes.negocio} para mejorar.`;
+  $('#k-com').value = ''; $('#k-etq').textContent = ''; $('#k-enviar').disabled = true;
+  document.querySelectorAll('#k-estrellas button').forEach(b => b.classList.remove('on'));
+  $('#k-paso1').hidden = false; $('#k-paso2').hidden = true; $('#kiosco').hidden = false;
+}
+function cerrarKiosco() { $('#kiosco').hidden = true; const f = kFin; kFin = null; kCita = null; pintar(); f?.(); }
+$('#k-estrellas').onclick = e => { const b = e.target.closest('button'); if (!b) return; kNota = +b.dataset.n; document.querySelectorAll('#k-estrellas button').forEach(x => x.classList.toggle('on', +x.dataset.n <= kNota)); $('#k-etq').textContent = ETQ[kNota]; $('#k-enviar').disabled = false; };
+// Paso 2: invitación a Google IGUAL para todos, valoren o no y pongan la nota que pongan (Google prohíbe filtrar)
+function mostrarGoogle() {
+  const qr = $('#k-qr'); qr.innerHTML = '';
+  if (db.ajustes.enlace && window.QRCode) new QRCode(qr, { text:db.ajustes.enlace, width:360, height:360, colorDark:'#1a1a1a', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M });
+  qr.hidden = !qr.innerHTML;
+  $('#k-qr-txt').hidden = qr.hidden;
+  $('#k-paso1').hidden = true; $('#k-paso2').hidden = false;
+}
+$('#k-enviar').onclick = () => {
+  if (!kNota || !kCita) return;
+  kCita.valoracion = { nota:kNota, comentario:$('#k-com').value.trim(), fecha:hoy() }; delete kCita.soloGoogle;
+  guardar(); mostrarGoogle();
+};
+// La valoración interna nunca es un paso obligatorio antes de Google: quien quiera va directo
+$('#k-google').onclick = () => {
+  if (!kCita) return;
+  kCita.soloGoogle = hoy(); guardar(); mostrarGoogle();
+};
+$('#k-fin').onclick = cerrarKiosco;
+$('#k-saltar').onclick = () => { if (confirm('¿Saltar la valoración? Quedará como “sin valorar”.')) cerrarKiosco(); };
+
+
+/* ================= PROTECCIÓN DE DATOS (RGPD / LOPDGDD) =================
+   Protocolo habitual de las apps de reservas y gestión de clientes en España:
+   información en dos capas · consentimiento separado, sin casillas premarcadas y demostrable
+   (fecha, versión, método y firma) · derechos del interesado con registro · plazo de conservación
+   · menores de 14 con firma del tutor · minimización (el DNI es opcional) · acceso por roles. */
+const R = () => { const a = db.ajustes; return { razon:a.razon || '[Razón social]', nif:a.nif || '[NIF]', dir:a.direccion || '[Dirección]', email:a.emailPriv || '[correo de contacto]', negocio:a.negocio || '[Negocio]', anos:a.conservar || 3 }; };
+const esSalud = () => db.ajustes.tipo === 'salud';
+const consentOk = c => c?.consent && c.consent.v === CONSENT_V && (!esSalud() || c.consent.salud);
+function registrarDerecho(tipo, c) { db.derechos = db.derechos || []; db.derechos.unshift({ fecha:hoy(), tipo, ref:(c?.id || '').slice(-5) }); }
+
+function capa1() {
+  const r = R();
+  return `<dl>
+    <dt>Responsable</dt><dd>${esc(r.razon)} (${esc(r.nif)}) · ${esc(r.negocio)}</dd>
+    <dt>Para qué</dt><dd>Gestionar tus citas, el servicio y tu historial${esSalud() ? ' asistencial' : ''}. Si lo aceptas abajo, enviarte por WhatsApp recordatorios y peticiones de opinión.</dd>
+    <dt>Base legal</dt><dd>La prestación del servicio que nos pides${esSalud() ? ' y tu consentimiento explícito para los datos de salud' : ''}; tu consentimiento para los mensajes.</dd>
+    <dt>A quién se comunican</dt><dd>A nadie, salvo obligación legal. Los mensajes se envían por WhatsApp (Meta), que puede tratar datos en EE. UU. bajo el Marco de Privacidad de Datos UE-EE. UU.</dd>
+    <dt>Cuánto tiempo</dt><dd>Mientras seas cliente y ${r.anos} año${r.anos > 1 ? 's' : ''} más desde tu última visita.</dd>
+    <dt>Tus derechos</dt><dd>Acceso, rectificación, supresión, oposición, limitación y portabilidad: pídelo en el mostrador o en ${esc(r.email)}. Puedes reclamar ante la AEPD (aepd.es).</dd>
+    <dt>Más información</dt><dd>Pide nuestra política de privacidad completa en el mostrador.</dd></dl>`;
+}
+
+/* ---------- Pantalla de consentimiento con firma ---------- */
+let csCliente = null, csFin = null, csHayFirma = false;
+const lienzo = $('#cs-firma'), ctx = lienzo.getContext('2d');
+function limpiarFirma() { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, lienzo.width, lienzo.height); ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 4; ctx.lineCap = ctx.lineJoin = 'round'; csHayFirma = false; revisarConsent(); }
+function revisarConsent() { $('#cs-ok').disabled = !csHayFirma || (esSalud() && !$('#cs-salud').checked) || (csCliente?.menor && !$('#cs-tutor').value.trim()); }
+(() => {
+  let dibujando = false;
+  const pos = e => { const r = lienzo.getBoundingClientRect(); return [(e.clientX - r.left) * lienzo.width / r.width, (e.clientY - r.top) * lienzo.height / r.height]; };
+  lienzo.addEventListener('pointerdown', e => { dibujando = true; lienzo.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.moveTo(...pos(e)); });
+  lienzo.addEventListener('pointermove', e => { if (!dibujando) return; ctx.lineTo(...pos(e)); ctx.stroke(); if (!csHayFirma) { csHayFirma = true; revisarConsent(); } });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => lienzo.addEventListener(t, () => dibujando = false));
+})();
+function abrirConsent(c, fin) {
+  csCliente = c; csFin = fin || null;
+  [$('#d-detalle'), $('#d-form'), dCita].forEach(d => d.open && d.close());
+  $('#cs-nombre').textContent = (c.nombre || '').split(' ')[0];
+  $('#cs-info').innerHTML = capa1();
+  $('#cs-salud-wrap').hidden = !esSalud(); $('#cs-salud').checked = false;
+  $('#cs-wa').checked = false; // nunca premarcada
+  $('#cs-tutor-wrap').hidden = !c.menor; $('#cs-tutor').value = '';
+  $('#consent').hidden = false; limpiarFirma();
+}
+function cerrarConsent() { $('#consent').hidden = true; const f = csFin; csFin = null; csCliente = null; pintar(); f?.(); }
+['#cs-salud', '#cs-wa'].forEach(s => $(s).addEventListener('change', revisarConsent));
+$('#cs-tutor').addEventListener('input', revisarConsent);
+$('#cs-borrar').onclick = limpiarFirma;
+$('#cs-cancel').onclick = () => { if (confirm('¿Seguir sin firma? El cliente quedará sin consentimiento registrado y no se le podrán enviar mensajes.')) cerrarConsent(); };
+$('#cs-ok').onclick = () => {
+  const c = csCliente; if (!c) return;
+  c.consent = { v:CONSENT_V, fecha:new Date().toISOString(), metodo:'firma en dispositivo', whatsapp:$('#cs-wa').checked, salud:esSalud() ? true : null,
+    tutor:c.menor ? $('#cs-tutor').value.trim() : null, firma:lienzo.toDataURL('image/jpeg', .5), por:esJefe() ? 'jefe' : emp(yo())?.nombre };
+  c.consiente = c.consent.whatsapp;
+  guardar(); toast('Consentimiento firmado y guardado'); cerrarConsent();
+};
+
+/* ---------- Derechos del interesado ---------- */
+function exportarCliente(c) {
+  const datos = { exportado:new Date().toISOString(), responsable:R(), cliente:{ ...c, firma:undefined, consent:c.consent ? { ...c.consent, firma:c.consent.firma ? '(firma guardada)' : null } : null },
+    visitas:db.citas.filter(x => x.clienteId === c.id).map(x => ({ fecha:x.fecha, hora:x.hora, servicio:svc(x.servicioId)?.nombre, estado:x.estado, precio:x.precio, valoracion:x.valoracion || null })) };
+  descargar(`datos_${(c.nombre || 'cliente').replace(/\W+/g, '_')}_${hoy()}.json`, JSON.stringify(datos, null, 2), 'application/json');
+  registrarDerecho('Acceso / portabilidad (datos entregados)', c); guardar();
+}
+function bajaMensajes(c) {
+  c.consiente = false; if (c.consent) c.consent.whatsapp = false;
+  c.bajaWhatsapp = new Date().toISOString(); registrarDerecho('Oposición: baja de mensajes', c); guardar();
+}
+function ultimaActividad(c) { const fs = db.citas.filter(x => x.clienteId === c.id).map(x => x.fecha); return fs.length ? fs.sort().at(-1) : (c.creado || hoy()); }
+function inactivos() { const lim = sumar(hoy(), -365 * (db.ajustes.conservar || 3)); return db.clientes.filter(c => ultimaActividad(c) < lim); }
+
+/* ---------- Vista Privacidad ---------- */
+function pPrivacidad() {
+  const a = db.ajustes;
+  $('#pv-razon').value = a.razon; $('#pv-nif').value = a.nif; $('#pv-email').value = a.emailPriv; $('#pv-dir').value = a.direccion; $('#pv-conservar').value = String(a.conservar || 3);
+  const total = db.clientes.length, firmados = db.clientes.filter(consentOk).length, viejos = inactivos();
+  const waSin = db.clientes.filter(c => c.consiente && !c.consent).length, sinConf = db.empleados.filter(e => e.activo !== false && !e.confidencialidad).length;
+  const item = (ok, t, d, btn = '') => `<li><div><b>${ok ? '✅' : '⚠️'} ${t}</b><div class="meta">${d}</div></div>${btn}</li>`;
+  $('#pv-estado').innerHTML =
+    item(a.razon && a.nif && a.emailPriv && a.direccion, 'Datos del responsable', a.razon && a.nif && a.emailPriv && a.direccion ? 'Completos' : 'Rellénalos en “Datos del responsable”: salen en todos los documentos') +
+    item(total && firmados === total, `Consentimientos firmados: ${firmados} de ${total}`, total - firmados ? `${total - firmados} ${total - firmados === 1 ? 'cliente' : 'clientes'} sin firma: se les pedirá al terminar su próxima cita` : 'Todos al día') +
+    item(!waSin, 'Mensajes solo con permiso', waSin ? `${waSin} clientes marcados para WhatsApp sin firma: pídeles que firmen` : 'Correcto') +
+    item(!viejos.length, `Plazo de conservación (${a.conservar || 3} años)`, viejos.length ? `${viejos.length} clientes sin actividad desde hace más de ${a.conservar || 3} años` : 'Ningún cliente fuera de plazo',
+      viejos.length ? `<button class="btn sec peq" id="pv-purgar">Suprimir</button>` : '') +
+    item(!sinConf, 'Confidencialidad del equipo', sinConf ? `${sinConf} ${sinConf === 1 ? 'empleado' : 'empleados'} sin el compromiso firmado (Equipo → Editar)` : 'Todo el equipo lo ha firmado') +
+    item(true, 'Seguridad', `Acceso por PIN y por rol; el DNI se muestra oculto; ${nubeActiva() ? 'los datos se guardan en este dispositivo y en la nube de Rateloop, con contraseña' : 'los datos se quedan en este dispositivo'}.`);
+  const docs = [['politica', 'Política de privacidad', 'Segunda capa: la información completa'], ['cartel', 'Cartel para el mostrador', 'Información básica a la vista'],
+    ['rat', 'Registro de actividades', 'Obligatorio (art. 30 RGPD)'], ['confidencialidad', 'Compromiso de confidencialidad', 'Para que lo firme cada empleado'],
+    ['brechas', 'Protocolo ante brechas', 'Qué hacer si se pierden o roban datos'], ['derechos', 'Cómo atender derechos', 'Plazos y pasos para cada solicitud']];
+  $('#pv-docs').innerHTML = docs.map(([k, t, d]) => `<button class="doc-btn" data-doc="${k}"><b>${t}</b><span>${d}</span></button>`).join('');
+  const reg = db.derechos || [];
+  $('#pv-registro').innerHTML = reg.length ? reg.slice(0, 50).map(r => `<li><div><b>${esc(r.tipo)}</b><div class="meta">Ref. …${esc(r.ref)}</div></div><span class="ayuda">${fCorta(r.fecha)}</span></li>`).join('') : '<li class="ayuda">Aún no se ha ejercido ningún derecho.</li>';
+  const purgar = $('#pv-purgar');
+  if (purgar) purgar.onclick = () => {
+    if (!confirm(`¿Suprimir ${viejos.length} clientes sin actividad desde hace más de ${a.conservar} años, con su historial?`)) return;
+    const ids = new Set(viejos.map(c => c.id));
+    db.citas = db.citas.filter(x => !ids.has(x.clienteId)); db.clientes = db.clientes.filter(c => !ids.has(c.id));
+    registrarDerecho(`Supresión por fin de plazo (${ids.size} clientes)`); guardar(); pintar(); toast('Clientes suprimidos');
+  };
+}
+$('#pv-guardar').onclick = () => {
+  const nif = $('#pv-nif').value.trim().toUpperCase(), email = $('#pv-email').value.trim();
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Revisa el correo');
+  Object.assign(db.ajustes, { razon:$('#pv-razon').value.trim(), nif, emailPriv:email, direccion:$('#pv-dir').value.trim(), conservar:Number($('#pv-conservar').value) });
+  guardar(); pPrivacidad(); toast('Datos del responsable guardados');
+};
+
+/* ---------- Documentos ---------- */
+function doc(k) {
+  const r = R(), tipo = (TIPOS[db.ajustes.tipo] || TIPOS.otro).n, salud = esSalud(), cat = camposTipo().map(f => f.l.toLowerCase()).join(', ');
+  const D = {
+    politica:['Política de privacidad', `<h1>Política de privacidad · ${esc(r.negocio)}</h1>
+      <h2>1. Responsable</h2><p>${esc(r.razon)}, NIF ${esc(r.nif)}, ${esc(r.dir)}. Contacto: ${esc(r.email)}.</p>
+      <h2>2. Qué datos tratamos</h2><p>Identificación y contacto (nombre, apellidos, teléfono, correo, código postal y, solo si es necesario, DNI/NIE); historial de citas, servicios y valoraciones; datos propios del servicio (${esc(cat || 'preferencias')})${salud ? '; <b>datos de salud</b> necesarios para tu tratamiento' : ''}; y, si la das, tu firma de consentimiento.</p>
+      <h2>3. Para qué y con qué base legal</h2><ul>
+        <li>Gestionar tus citas y prestarte el servicio: ejecución del contrato (art. 6.1.b RGPD).</li>
+        ${salud ? '<li>Tratar tus datos de salud para tu asistencia: tu consentimiento explícito (art. 9.2.a RGPD) y la asistencia sanitaria (art. 9.2.h).</li>' : ''}
+        <li>Enviarte por WhatsApp recordatorios y peticiones de opinión: tu consentimiento (art. 6.1.a RGPD y art. 21 LSSI). Puedes retirarlo cuando quieras.</li>
+        <li>Cumplir obligaciones legales (fiscales y contables): obligación legal (art. 6.1.c RGPD).</li></ul>
+      <h2>4. Cuánto tiempo</h2><p>Mientras seas cliente y, después, ${r.anos} año${r.anos > 1 ? 's' : ''} desde tu última visita para atender posibles responsabilidades${salud ? ' (la historia clínica se conserva como mínimo 5 años, Ley 41/2002)' : ''}. Las facturas se conservan el tiempo que exige la ley.</p>
+      <h2>5. A quién se comunican</h2><p>No cedemos tus datos a terceros salvo obligación legal. Si aceptas los mensajes, se envían a través de WhatsApp (Meta Platforms), que puede tratar datos en EE. UU. bajo el Marco de Privacidad de Datos UE-EE. UU. Si dejas una reseña en Google, la publicas tú directamente según las condiciones de Google.</p>
+      <h2>6. Tus derechos</h2><p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento en cualquier momento, en el mostrador o escribiendo a ${esc(r.email)}. Te responderemos en un mes como máximo. Si no estás conforme, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+      <h2>7. Menores</h2><p>Los datos de menores de 14 años solo se tratan con el consentimiento de su padre, madre o tutor (art. 7 LOPDGDD).</p>
+      <h2>8. Seguridad</h2><p>Aplicamos medidas para proteger tus datos: acceso con PIN y por perfiles, datos sensibles ocultos en pantalla y copias de seguridad.</p>
+      <p><i>Versión ${CONSENT_V}.</i></p>`],
+    cartel:['Cartel para el mostrador', `<h1>Protección de datos</h1><p><b>${esc(r.negocio)}</b> trata tus datos para gestionar tus citas y el servicio. Si lo aceptas, te enviaremos por WhatsApp recordatorios y peticiones de opinión.</p>
+      <p><b>Responsable:</b> ${esc(r.razon)} (${esc(r.nif)}). <b>Base legal:</b> prestación del servicio y tu consentimiento. <b>Destinatarios:</b> no se ceden datos salvo obligación legal.${nubeActiva() ? ' Rateloop guarda una copia en la nube como encargado del tratamiento.' : ''}</p>
+      <p><b>Tus derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, aquí mismo o en ${esc(r.email)}. Puedes reclamar ante la AEPD (aepd.es).</p>
+      <p>Pide nuestra política de privacidad completa en el mostrador.</p>`],
+    rat:['Registro de actividades de tratamiento', `<h1>Registro de actividades de tratamiento</h1><p>Responsable: ${esc(r.razon)} (${esc(r.nif)}), ${esc(r.dir)}, ${esc(r.email)}. Sector: ${esc(tipo)}.</p>
+      <table><tr><th>Actividad</th><td>Gestión de clientes y citas</td></tr>
+      <tr><th>Finalidades</th><td>Agenda, prestación del servicio, historial, valoraciones internas, recordatorios y peticiones de reseña por WhatsApp (con consentimiento)</td></tr>
+      <tr><th>Base jurídica</th><td>Art. 6.1.b (contrato), 6.1.a (consentimiento para mensajes), 6.1.c (obligaciones legales)${salud ? ', 9.2.a y 9.2.h (datos de salud)' : ''}</td></tr>
+      <tr><th>Interesados</th><td>Clientes${db.ajustes.tipo === 'academia' ? ', alumnos y sus tutores' : ''}</td></tr>
+      <tr><th>Categorías de datos</th><td>Identificativos (nombre, apellidos, DNI/NIE opcional), contacto (teléfono, correo, CP), servicios y citas, valoraciones, ${esc(cat)}${salud ? ', <b>datos de salud</b>' : ''}, firma</td></tr>
+      <tr><th>Destinatarios</th><td>Ninguno salvo obligación legal. Meta (WhatsApp) como medio de envío de mensajes${nubeActiva() ? '. Rateloop, encargado del tratamiento, guarda una copia en la nube (proveedor: Supabase)' : ''}</td></tr>
+      <tr><th>Transferencias internacionales</th><td>EE. UU. (WhatsApp/Meta), amparadas en el Marco de Privacidad de Datos UE-EE. UU.</td></tr>
+      <tr><th>Plazo de supresión</th><td>${r.anos} años desde la última visita${salud ? '; historia clínica mínimo 5 años' : ''}</td></tr>
+      <tr><th>Medidas de seguridad</th><td>Acceso con PIN por perfil (jefe / empleado), empleados con compromiso de confidencialidad, DNI oculto en pantalla, copias de seguridad, supresión periódica de inactivos</td></tr></table>
+      <p><i>Actualizado: ${new Date().toLocaleDateString('es-ES')}.</i></p>`],
+    confidencialidad:['Compromiso de confidencialidad', `<h1>Compromiso de confidencialidad</h1><p>Yo, ____________________________, con DNI __________, empleado/a de ${esc(r.razon)} (${esc(r.negocio)}), me comprometo a:</p>
+      <ul><li>Usar los datos de los clientes solo para mi trabajo y según las instrucciones de la empresa.</li><li>No copiarlos, sacarlos del negocio ni comunicarlos a nadie, tampoco por redes sociales o mensajería personal.</li>
+      <li>No compartir mi PIN de acceso y cerrar sesión al terminar.</li><li>Avisar de inmediato de cualquier pérdida, robo o acceso indebido.</li><li>Mantener este deber incluso después de terminar mi relación con la empresa.</li></ul>
+      <p>En ____________, a ___ de __________ de 20___.</p><p>Firma del empleado: ______________________ &nbsp;&nbsp; Firma de la empresa: ______________________</p>`],
+    brechas:['Protocolo ante brechas de seguridad', `<h1>Qué hacer si hay una brecha de datos</h1><p>Una brecha es cualquier pérdida, robo, borrado o acceso no autorizado a datos personales (por ejemplo, perder la tablet o que alguien vea la lista de clientes).</p>
+      <ol><li><b>Contener:</b> cambia los PIN, recupera o bloquea el dispositivo y restaura la copia de seguridad.</li><li><b>Evaluar:</b> qué datos, cuántos clientes y qué riesgo hay para ellos.</li>
+      <li><b>Notificar a la AEPD en 72 horas</b> si hay riesgo para los clientes (sede.agpd.gob.es). Si el riesgo es alto, avisa también a los afectados.</li><li><b>Documentar</b> siempre la brecha, aunque no se notifique: fecha, qué pasó, datos afectados y medidas tomadas.</li></ol>
+      <p>Herramienta de ayuda: “Comunica-Brecha RGPD” en aepd.es.</p>`],
+    derechos:['Cómo atender los derechos', `<h1>Cómo atender los derechos de un cliente</h1><p>Responde siempre en <b>un mes</b> como máximo y de forma gratuita. Comprueba antes la identidad de quien lo pide.</p>
+      <ul><li><b>Acceso y portabilidad:</b> ficha del cliente → “Descargar sus datos”. Entrégale el archivo.</li><li><b>Rectificación:</b> ficha → “Editar ficha”.</li>
+      <li><b>Oposición a mensajes / retirar consentimiento:</b> ficha → “Baja de mensajes”.</li><li><b>Supresión:</b> ficha → “Editar ficha” → “Borrar”. Conserva solo lo que la ley obligue (por ejemplo, facturas).</li>
+      <li><b>Limitación:</b> anótalo en las notas de la ficha y no uses sus datos más que para conservarlos.</li></ul><p>Cada solicitud queda anotada (sin datos personales) en “Registro de derechos ejercidos”.</p>`],
+  };
+  return D[k];
+}
+function abrirDoc(k) {
+  const [t, html] = doc(k);
+  $('#dd-tit').textContent = t;
+  $('#dd-body').innerHTML = `<div class="acciones mb"><button class="btn" id="doc-imprimir">Imprimir / PDF</button><button class="btn sec" id="doc-copiar">Copiar texto</button></div><div class="doc" id="doc-cuerpo">${html}</div>`;
+  $('#doc-imprimir').onclick = () => imprimir(t, html);
+  $('#doc-copiar').onclick = async () => { try { await navigator.clipboard.writeText($('#doc-cuerpo').innerText); toast('Texto copiado'); } catch (e) { toast('No se pudo copiar'); } };
+  if (!$('#d-detalle').open) $('#d-detalle').showModal();
+}
+function imprimir(titulo, html) {
+  if (NATIVO()?.Share) { descargar(`${titulo.replace(/[^\wáéíóúñ]+/gi, '_')}.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(titulo)}</title><style>body{font-family:-apple-system,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#1a1a1a;max-width:720px;margin:24px auto;padding:0 16px}h1{font-size:18pt;border-bottom:3px solid #00FF41;padding-bottom:6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}</style></head><body>${html}</body></html>`, 'text/html'); return; }
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0'; document.body.append(f);
+  f.contentDocument.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>body{font-family:Inter,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#1a1a1a;max-width:720px;margin:24px auto;padding:0 16px}h1{font-size:18pt;border-bottom:3px solid #00FF41;padding-bottom:6px}h2{font-size:12pt;margin-top:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}th{width:28%}</style></head><body>${html}</body></html>`);
+  f.contentDocument.close(); setTimeout(() => { f.contentWindow.print(); setTimeout(() => f.remove(), 1500); }, 300);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-doc]'); if (b) abrirDoc(b.dataset.doc); });
+
+/* ================= EMPLEADO · HOY Y RESUMEN ================= */
+function pHoy() {
+  const e = emp(yo()), mias = misCitas(), h = mias.filter(c => c.estado === 'hecha');
+  $('#hoy-tit').textContent = `Hola, ${e.nombre}`;
+  $('#hoy-fecha').textContent = new Date().toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long' });
+  const mes = h.filter(c => c.fecha.slice(0, 7) === hoy().slice(0, 7));
+  const hoyC = mias.filter(c => c.fecha === hoy() && c.estado !== 'cancelada').sort((a, b) => a.hora.localeCompare(b.hora));
+  $('#hoy-kpis').innerHTML = `
+    <div class="card kpi"><div class="label">Citas hoy</div><div class="v">${hoyC.length}</div><div class="d">${hoyC.filter(c => c.estado === 'hecha').length} terminadas</div></div>
+    <div class="card kpi"><div class="label">Mis clientes este mes</div><div class="v">${distintos(mes)}</div><div class="d">${mes.length} servicios</div></div>
+    <div class="card kpi"><div class="label">Mi valoración este mes</div><div class="v">${dec(notaMedia(mes))} <small>★</small></div><div class="d">${mes.filter(c => c.valoracion).length} valoraciones</div></div>`;
+  $('#hoy-lista').innerHTML = hoyC.length ? hoyC.map(itemCita).join('') : '<li class="vacio" style="display:block"><b>Sin citas hoy</b>Pulsa “+ Nueva cita” cuando llegue alguien.</li>';
+}
+function pResumen() {
+  const h = misCitas().filter(c => c.estado === 'hecha'), meses = mesesAtras(6);
+  const mes = h.filter(c => c.fecha.slice(0, 7) === hoy().slice(0, 7));
+  $('#res-kpis').innerHTML = `
+    <div class="card kpi"><div class="label">Clientes este mes</div><div class="v">${distintos(mes)}</div></div>
+    <div class="card kpi"><div class="label">Valoración este mes</div><div class="v">${dec(notaMedia(mes))} <small>★</small></div></div>
+    <div class="card kpi"><div class="label">Reseñas de Google conseguidas</div><div class="v">${mes.filter(c => c.resena).length}</div><div class="d">este mes</div></div>`;
+  barrasMes('ch-mis-clientes', meses, porMes(h, meses, distintos), v => `${v} clientes`);
+  lineaNota('ch-mi-nota', meses, porMes(h, meses, notaMedia));
+  const u90 = enVentana(h, sumar(hoy(), -90)), cont = {};
+  u90.forEach(c => cont[c.servicioId] = (cont[c.servicioId] || 0) + 1);
+  const max = Math.max(1, ...Object.values(cont));
+  $('#res-servicios').innerHTML = Object.entries(cont).sort((a, b) => b[1] - a[1]).map(([id, n]) => `<li><div style="flex:1"><b>${esc(svc(id)?.nombre || '')}</b><div style="height:6px;background:var(--gris-c);border-radius:3px;margin-top:6px"><div style="height:6px;width:${n / max * 100}%;background:var(--negro);border-radius:3px"></div></div></div><span style="font-weight:700;min-width:36px;text-align:right">${n}</span></li>`).join('') || '<li class="ayuda">Aún sin servicios terminados</li>';
+}
+
+/* ================= AJUSTES ================= */
+function pAjustes() {
+  const a = db.ajustes;
+  $('#a-negocio').value = a.negocio; $('#a-jefe').value = a.jefe; $('#a-tipo').value = a.tipo; $('#a-enlace').value = a.enlace; $('#a-abre').value = a.abre; $('#a-cierra').value = a.cierra;
+  $('#a-msg').value = a.msg; $('#a-valorar').checked = a.valorar; $('#a-obligatoria').checked = a.obligatoria; $('#a-pin').value = '';
+  $('#a-borrar-demo').hidden = !db.citas.some(c => c.demo);
+}
+$('#a-guardar').onclick = () => {
+  const a = db.ajustes, pin = $('#a-pin').value.trim();
+  if (pin && !/^\d{4,6}$/.test(pin)) return toast('El PIN tiene que tener 4 a 6 cifras');
+  if ($('#a-abre').value >= $('#a-cierra').value) return toast('La hora de cierre tiene que ser después de la de apertura');
+  const cambiaTipo = $('#a-tipo').value !== a.tipo;
+  Object.assign(a, { tipo:$('#a-tipo').value, negocio:$('#a-negocio').value.trim() || a.negocio, jefe:$('#a-jefe').value.trim(), enlace:$('#a-enlace').value.trim(), abre:$('#a-abre').value, cierra:$('#a-cierra').value, msg:$('#a-msg').value.trim() || MSG_DEF, valorar:$('#a-valorar').checked, obligatoria:$('#a-obligatoria').checked });
+  if (pin) a.pinJefe = hashPin(pin);
+  guardar();
+  if (cambiaTipo) { location.reload(); return; } // recarga para aplicar el vocabulario nuevo a toda la app
+  arrancar(); toast('Ajustes guardados');
+};
+$('#a-backup').onclick = () => descargar(`copia_${(db.ajustes.negocio || 'negocio').replace(/\W+/g, '_')}_${hoy()}.json`, JSON.stringify(db, null, 2), 'application/json');
+$('#a-restaurar').onclick = () => $('#a-file').click();
+$('#a-file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  try { const d = JSON.parse(await f.text()); if (!d.ajustes || !Array.isArray(d.citas)) throw 0;
+    if (!confirm(`Se sustituirán los datos actuales por la copia (${d.clientes?.length || 0} clientes, ${d.citas.length} citas). ¿Seguir?`)) return;
+    db = { ...vacio(), ...d, ajustes:{ ...AJ_DEF, ...d.ajustes } }; guardar(); arrancar(); toast('Copia restaurada'); } catch (err) { toast('Ese archivo no es una copia válida'); }
+};
+$('#a-csv').onclick = () => {
+  const q = v => { const s = String(v ?? ''); return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const ct = camposTipo();
+  const cab = ['nombre','apellidos','dni_nie','telefono','correo','codigo_postal','acepta_whatsapp', ...ct.map(f => f.l.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g, '_')), 'visitas','ultima_visita','servicio_favorito','le_atiende','gasto_total','valoracion_media','notas'];
+  const filas = db.clientes.map(c => { partirNombre(c); const x = fichaCliente(c, db.citas);
+    return [c.nom, c.apellidos, c.dni, c.tel, c.email, c.cp, c.consiente ? 'sí' : 'no', ...ct.map(f => c.extra?.[f.n]), x.visitas, x.ultima, x.fav, x.empHab, Math.round(x.gasto), x.nota ? dec(x.nota) : '', c.notas].map(q).join(','); });
+  descargar(`clientes_${hoy()}.csv`, '﻿' + [cab.join(','), ...filas].join('\n'), 'text/csv');
+};
+$('#a-demo').onclick = () => { if (db.citas.some(c => c.demo)) return toast('Ya hay datos de ejemplo'); if (!confirm('¿Cargar 6 meses de datos de ejemplo? Se pueden borrar después.')) return; cargarDemo(); guardar(); arrancar(); toast('Datos de ejemplo cargados'); };
+$('#a-borrar-demo').onclick = () => {
+  if (!confirm('¿Borrar todos los datos de ejemplo? Tus datos reales se quedan.')) return;
+  db.citas = db.citas.filter(c => !c.demo); db.clientes = db.clientes.filter(c => !c.demo || db.citas.some(x => x.clienteId === c.id));
+  db.empleados = db.empleados.filter(e => !e.demo || db.citas.some(x => x.empleadoId === e.id)); db.servicios = db.servicios.filter(s => !s.demo || db.citas.some(x => x.servicioId === s.id));
+  guardar(); arrancar(); toast('Datos de ejemplo borrados');
+};
+$('#a-borrar-todo').onclick = () => {
+  if (!confirm('¿Borrar TODO (clientes, citas, equipo, ajustes) de este dispositivo? Descarga antes una copia.')) return;
+  if (prompt('Escribe BORRAR para confirmar') !== 'BORRAR') return;
+  localStorage.removeItem(CLAVE); db = vacio(); sesion = null; try { sessionStorage.removeItem('rateup-sesion'); } catch (e) {} mostrarAcceso();
+};
+
+/* ================= DATOS DE EJEMPLO ================= */
+function cargarDemo() {
+  let semilla = 7; const rnd = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+  const elige = arr => arr[Math.floor(rnd() * arr.length)];
+  const pondera = pares => { const t = pares.reduce((a, p) => a + p[1], 0); let r = rnd() * t; for (const [v, w] of pares) { if ((r -= w) <= 0) return v; } return pares[0][0]; };
+  const T = TIPOS[db.ajustes.tipo] || TIPOS.otro;
+  const sv = T.sv.map(([nombre, precio, duracion]) => ({ id:uid(), nombre, precio, duracion, activo:true, demo:true }));
+  db.servicios.push(...sv);
+  const em = [['Ana','1111'],['Carlos','2222'],['Marta','3333']].map(([nombre, pin]) => ({ id:uid(), nombre, pin:hashPin(pin), activo:true, demo:true }));
+  db.empleados.push(...em);
+  const nombres = ['María','Lucía','Carmen','Laura','Sofía','Paula','Elena','Sara','Marta','Andrea','Cristina','Alba','Julia','Irene','Raquel','Noelia','Pilar','Rosa','Beatriz','Silvia','Javier','David','Daniel','Pablo','Alejandro','Sergio','Jorge','Adrián','Álvaro','Diego','Iván','Rubén','Hugo','Mario','Óscar','Nerea','Claudia','Lorena','Patricia','Inés'];
+  const apellidos = ['García','López','Martín','Sánchez','Pérez','Gómez','Ruiz','Díaz','Moreno','Muñoz','Álvarez','Romero','Navarro','Torres','Gil'];
+  const cl = [];
+  const sinTilde = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (let i = 0; i < 90; i++) {
+    const nom = nombres[i % nombres.length], ap = `${elige(apellidos)} ${elige(apellidos)}`;
+    // DNI de ejemplo claramente ficticio (empieza por 0000) pero con letra válida; correo en el dominio reservado ejemplo.com
+    const num = 10000 + i, dni = String(num).padStart(8, '0') + 'TRWAGMYFPDXBNJZSQVHLCKE'[num % 23];
+    const extra = {}; camposTipo().forEach(f => { if (rnd() < .85) { const v = elige(f.demo || ['']); if (v && v !== '—') extra[f.n] = v; } });
+    cl.push({ id:uid(), nom, apellidos:ap, nombre:`${nom} ${ap}`, tel:`600 000 ${String(100 + i).padStart(3, '0')}`, email:`${sinTilde(nom)}.${sinTilde(ap.split(' ')[0])}${i}@ejemplo.com`,
+      consent:rnd() < .85 ? { v:CONSENT_V, fecha:new Date(Date.now() - 864e5 * 150).toISOString(), metodo:'firma en dispositivo', whatsapp:true, salud:esSalud() ? true : null, tutor:null, firma:null, por:'jefe' } : null,
+      dni:rnd() < .6 ? dni : '', cp:elige(['28801','28802','28803','28804','28805','28806','28807']), extra, consiente:rnd() > .15, creado:sumar(hoy(), -200), demo:true, peso:rnd() < .25 ? 6 : 1 });
+  }
+  cl.forEach(c => { if (c.consent) c.consent.whatsapp = c.consiente; else c.consiente = false; });
+  db.empleados.forEach(e => { if (e.demo) e.confidencialidad = e.nombre !== 'Carlos'; });
+  db.clientes.push(...cl.map(({ peso, ...c }) => c));
+  // Cada empleado tiene sus especialidades (los 3 primeros servicios se reparten)
+  const espec = sv.map((s, i) => i % 3);
+  const sube = sv.find(s => s.nombre === T.sube), baja = sv.find(s => s.nombre === T.baja), malo = sv[sv.length - 2];
+  const [ha, ma] = db.ajustes.abre.split(':').map(Number), [hc, mc] = db.ajustes.cierra.split(':').map(Number);
+  const iniMin = ha * 60 + ma, huecos = Math.max(4, Math.floor((hc * 60 + mc - 45 - iniMin) / 15));
+  for (let d = -180; d <= 10; d++) {
+    const f = sumar(hoy(), d), wd = new Date(f + 'T12:00').getDay();
+    if (wd === 0) continue;
+    const t = (d + 180) / 180;
+    const n = Math.round((wd === 6 ? 8 : wd === 5 ? 7 : 5) * (0.8 + rnd() * 0.5) * (d > 0 ? 0.6 : 1));
+    const usadas = new Set();
+    // Volumen estable para el resto; el servicio que sube y el que baja llevan su propio volumen,
+    // así la tendencia de la demo no depende del azar ni "roba" citas a los demás
+    const fd = n / 6, otros = sv.filter(x => x !== sube && x !== baja);
+    const nSube = Math.max(0, Math.round((0.3 + 2.4 * t * t) * fd + rnd() - .5)), nBaja = Math.max(0, Math.round((2.4 - 2.2 * t) * fd + rnd() - .5));
+    for (let k = 0; k < n + nSube + nBaja; k++) {
+      const c = pondera(cl.map(x => [x, x.peso]));
+      const s = k >= n + nSube ? baja : k >= n ? sube : pondera(otros.map((x, i) => [x, i === 0 ? 6 : i === 1 ? 4 : i === 2 ? 3 : 1.4]));
+      const e = pondera(em.map((x, i) => [x, espec[sv.indexOf(s)] === i ? 5 : 1.5]));
+      let hora, intentos = 0;
+      do { const m = iniMin + Math.floor(rnd() * huecos) * 15; hora = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; } while (usadas.has(e.id + hora) && ++intentos < 20);
+      usadas.add(e.id + hora);
+      const cita = { id:uid(), clienteId:c.id, servicioId:s.id, empleadoId:e.id, fecha:f, hora, precio:s.precio, estado:'pendiente', demo:true };
+      if (d < 0 || (d === 0 && hora < new Date().toTimeString().slice(0, 5))) {
+        const r = rnd(); cita.estado = r < .04 ? 'noshow' : r < .07 ? 'cancelada' : 'hecha';
+        if (cita.estado === 'hecha' && rnd() < .82) {
+          const base = e === em[2] ? [[5, 70], [4, 24], [3, 4], [2, 1], [1, 1]] : e === em[1] ? [[5, 55], [4, 30], [3, 9], [2, 4], [1, 2]] : [[5, 62], [4, 28], [3, 6], [2, 2], [1, 2]];
+          const nota = s === malo ? pondera([[5, 40], [4, 30], [3, 18], [2, 8], [1, 4]]) : pondera(base);
+          cita.valoracion = { nota, comentario:nota <= 2 ? elige(['Esperé mucho', 'No era lo que pedí', 'Caro para lo que es']) : nota === 5 && rnd() < .2 ? elige(['¡Me encanta!', 'Como siempre, genial', 'Muy buen trato']) : '', fecha:f };
+          if (cl.find(x => x.id === c.id).consiente && rnd() < .6) { cita.pedida = f; if (rnd() < .42) cita.resena = sumar(f, 1); }
+        }
+      }
+      db.citas.push(cita);
+    }
+  }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-firmar],[data-exportar],[data-baja],[data-ver-firma]'); if (!b) return;
+  const c = cli(Object.values(b.dataset)[0]); if (!c) return;
+  if ('firmar' in b.dataset) abrirConsent(c, () => abrirCliente(c.id));
+  else if ('exportar' in b.dataset) { exportarCliente(c); toast('Datos descargados: entrégaselos al cliente'); abrirCliente(c.id); }
+  else if ('baja' in b.dataset) { if (confirm(`¿Dar de baja a ${c.nombre} de los mensajes de WhatsApp?`)) { bajaMensajes(c); abrirCliente(c.id); toast('Baja registrada'); } }
+  else if ('verFirma' in b.dataset) { const w = $('#dd-body'); w.insertAdjacentHTML('afterbegin', `<img src="${c.consent.firma}" alt="Firma" style="width:100%;max-width:400px;border:1px solid var(--gris-c);border-radius:6px;margin-bottom:10px">`); b.remove(); }
+});
+
+/* ================= DELEGACIÓN DE CLICS ================= */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-nueva-cita],[data-cita],[data-cliente],[data-empleado],[data-editar-empleado],[data-editar-servicio],[data-editar-cliente]');
+  if (!t) return;
+  if ('editarEmpleado' in t.dataset) { e.stopPropagation(); return editarEmpleado(t.dataset.editarEmpleado); }
+  if ('editarServicio' in t.dataset) return editarServicio(t.dataset.editarServicio);
+  if ('editarCliente' in t.dataset) return editarCliente(t.dataset.editarCliente);
+  if ('nuevaCita' in t.dataset) { if ($('#d-detalle').open) $('#d-detalle').close(); return abrirCita({ fecha:t.dataset.nuevaCita || undefined, cliente:t.dataset.para }); }
+  if ('cita' in t.dataset) return abrirDetalleCita(t.dataset.cita);
+  if ('cliente' in t.dataset) { e.preventDefault(); return abrirCliente(t.dataset.cliente); }
+  if ('empleado' in t.dataset) return abrirEmpleado(t.dataset.empleado);
+});
+
+/* ================= INICIO ================= */
+if (db.ajustes.pinJefe) aplicarTipo();
+if (!db.ajustes.pinJefe || !sesion) mostrarAcceso(); else arrancar();
+conectarBotonesNube(); ponerEstadoNube(''); sincronizar();
+</script>
+</body>
+</html>

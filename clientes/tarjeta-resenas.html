@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rateloop · Tarjeta de reseñas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root { --verde:#00FF41; --verde-o:#00AA2E; --negro:#1a1a1a; --gris:#2d3748; --gris-c:#E2E8F0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,-apple-system,sans-serif; background:#f7fafc; color:var(--negro); -webkit-font-smoothing:antialiased; }
+  .panel { max-width:960px; margin:24px auto; padding:0 16px; display:grid; grid-template-columns:320px 1fr; gap:24px; align-items:start; }
+  .form { background:#fff; border:1px solid var(--gris-c); border-radius:4px; padding:20px; position:sticky; top:16px; }
+  .form h1 { font-size:18px; margin-bottom:4px; }
+  .form p.s { font-size:13px; color:var(--gris); margin-bottom:16px; line-height:1.5; }
+  label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); margin:12px 0 4px; }
+  input, select { width:100%; font:inherit; font-size:14px; border:1px solid var(--gris-c); border-radius:4px; padding:8px 10px; }
+  input:focus, select:focus { outline:2px solid var(--verde); border-color:var(--negro); }
+  .btn { width:100%; margin-top:16px; background:var(--verde); border:0; font:inherit; font-weight:700; padding:12px; border-radius:4px; cursor:pointer; }
+  .ayuda { font-size:12px; color:var(--gris); margin-top:12px; line-height:1.5; border-left:3px solid var(--verde); padding-left:10px; }
+  .ayuda b { color:var(--negro); }
+
+  /* Hoja A4 con 1 tarjeta de mesa (A6 apaisada x2 por plegar) + 4 tarjetas pequeñas */
+  .hoja { background:#fff; width:210mm; min-height:297mm; padding:10mm; box-shadow:0 2px 12px rgba(0,0,0,.08); margin:0 auto; display:flex; flex-direction:column; gap:8mm; }
+  .grande { border:1px dashed #cbd5e0; height:130mm; display:flex; }
+  .cara { flex:1; padding:10mm; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:5mm; }
+  .cara.osc { background:var(--negro); color:#fff; }
+  .neg { font-size:9mm; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+  .pregunta { font-size:6mm; font-weight:800; line-height:1.15; letter-spacing:-.02em; }
+  .pregunta em { font-style:normal; color:var(--verde); }
+  .estrellas { color:#f6b100; font-size:8mm; letter-spacing:1mm; }
+  .qr { background:#fff; padding:3mm; border-radius:2mm; border:1mm solid var(--verde); }
+  .qr img, .qr canvas { display:block; width:42mm !important; height:42mm !important; }
+  .paso { font-size:3.6mm; color:var(--gris); }
+  .osc .paso { color:#cbd5e0; }
+  .pie-rateloop { font-size:2.6mm; color:#a0aec0; margin-top:auto; }
+  .peq { display:grid; grid-template-columns:1fr 1fr; gap:6mm; }
+  .tarjeta { border:1px dashed #cbd5e0; height:55mm; display:flex; align-items:center; gap:5mm; padding:5mm; }
+  .tarjeta .qr { padding:1.5mm; border-width:.7mm; }
+  .tarjeta .qr img, .tarjeta .qr canvas { width:30mm !important; height:30mm !important; }
+  .tarjeta .t1 { font-size:4.6mm; font-weight:800; line-height:1.15; }
+  .tarjeta .t2 { font-size:3mm; color:var(--gris); margin-top:2mm; }
+  .tarjeta .estrellas { font-size:4.5mm; }
+  .corte { font-size:2.6mm; color:#a0aec0; text-align:center; }
+
+  @media (max-width:900px) { .panel { grid-template-columns:1fr; } .form { position:static; } .vista { overflow-x:auto; } }
+  @media print {
+    @page { size:A4; margin:0; }
+    body { background:#fff; } .form { display:none; } .panel { display:block; margin:0; padding:0; max-width:none; }
+    .hoja { box-shadow:none; margin:0; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="form">
+    <h1>Tarjeta de reseñas</h1>
+    <p class="s">Para el mostrador o la mesa de tu cliente. Rellena, revisa y pulsa imprimir (A4, sin márgenes).</p>
+    <label for="nombre">Nombre del negocio</label>
+    <input id="nombre" placeholder="Nombre del negocio del cliente">
+    <label for="enlace">Enlace para dejar reseña</label>
+    <input id="enlace" placeholder="https://g.page/r/…/review">
+    <label for="frase">Pregunta</label>
+    <select id="frase">
+      <option value="¿Te ha gustado? <em>Cuéntalo en Google.</em>">¿Te ha gustado? Cuéntalo en Google.</option>
+      <option value="Tu opinión <em>nos ayuda a crecer.</em>">Tu opinión nos ayuda a crecer.</option>
+      <option value="¿Qué tal ha ido? <em>Déjanos tu reseña.</em>">¿Qué tal ha ido? Déjanos tu reseña.</option>
+    </select>
+    <button class="btn" onclick="print()">Imprimir / Guardar PDF</button>
+    <div class="ayuda"><b>Dónde sacar el enlace:</b> en Google, busca el negocio estando dentro de su cuenta → “Pedir reseñas” → copiar enlace.</div>
+    <div class="ayuda"><b>Normas de Google:</b> no ofrezcas descuentos ni regalos a cambio de reseñas, ni pidas solo reseñas positivas. Puede costarle la ficha al cliente.</div>
+  </div>
+
+  <div class="vista"><div class="hoja" id="hoja"></div></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guardado = (() => { try { return JSON.parse(localStorage.getItem('rateup-tarjeta')) || {}; } catch (e) { return {}; } })();
+if (guardado.nombre) $('#nombre').value = guardado.nombre;
+if (guardado.enlace) $('#enlace').value = guardado.enlace;
+if (guardado.frase) $('#frase').value = guardado.frase;
+
+function pintar() {
+  const nombre = $('#nombre').value.trim() || 'Tu negocio';
+  const enlace = $('#enlace').value.trim();
+  const frase = $('#frase').value;
+  try { localStorage.setItem('rateup-tarjeta', JSON.stringify({ nombre, enlace, frase })); } catch (e) {}
+  const qrVacio = '<div style="width:42mm;height:42mm;display:grid;place-items:center;font-size:3mm;color:#a0aec0;text-align:center;padding:4mm">Pega el enlace de reseñas para generar el QR</div>';
+  const tarjetaPeq = `<div class="tarjeta"><div class="qr" data-qr></div><div><div class="estrellas">★★★★★</div><div class="t1">${esc(nombre)}</div><div class="t2">Escanea y déjanos tu reseña en Google. ¡Gracias!</div></div></div>`;
+  $('#hoja').innerHTML = `
+    <div class="grande">
+      <div class="cara">
+        <div class="estrellas">★★★★★</div>
+        <div class="neg">${esc(nombre)}</div>
+        <div class="pregunta">${frase}</div>
+        <div class="paso">Gracias por venir.</div>
+      </div>
+      <div class="cara osc">
+        <div class="pregunta" style="color:#fff">${frase}</div>
+        <div class="qr" data-qr data-grande>${enlace ? '' : qrVacio}</div>
+        <div class="paso">Abre la cámara del móvil y apunta al código</div>
+        <div class="pie-rateloop">Rateloop</div>
+      </div>
+    </div>
+    <div class="corte">✂ Doblar por la mitad la tarjeta de arriba · recortar las de abajo</div>
+    <div class="peq">${tarjetaPeq.repeat(4)}</div>`;
+  if (!enlace) { document.querySelectorAll('.tarjeta [data-qr]').forEach(el => el.innerHTML = qrVacio.replace(/42mm/g, '30mm')); return; }
+  document.querySelectorAll('[data-qr]').forEach(el => {
+    el.innerHTML = '';
+    if (window.QRCode) new QRCode(el, { text: enlace, width: 512, height: 512, colorDark: '#1a1a1a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    else el.innerHTML = '<div style="width:42mm;padding:4mm;font-size:3mm">No se pudo cargar el generador de QR. Comprueba tu conexión.</div>';
+  });
+}
+['#nombre', '#enlace', '#frase'].forEach(s => $(s).addEventListener('input', pintar));
+pintar();
+</script>
+</body>
+</html>

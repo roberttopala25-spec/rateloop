@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rateloop · Respuestas a reseñas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --verde:#00FF41; --verde-o:#00AA2E; --negro:#1a1a1a; --gris:#2d3748; --gris-c:#E2E8F0; --rojo:#c53030; --ambar:#b7791f; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:Inter,-apple-system,sans-serif; background:#f7fafc; color:var(--negro); font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  header { background:var(--negro); color:#fff; border-bottom:3px solid var(--verde); }
+  header .in { max-width:1000px; margin:0 auto; padding:18px 16px; display:flex; align-items:center; gap:10px; }
+  header img { width:28px; } header h1 { font-size:18px; }
+  main { max-width:1000px; margin:0 auto; padding:20px 16px 60px; }
+  .datos { background:#fff; border:1px solid var(--gris-c); border-radius:4px; padding:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); margin-bottom:4px; }
+  input { width:100%; font:inherit; border:1px solid var(--gris-c); border-radius:4px; padding:8px 10px; }
+  input:focus { outline:2px solid var(--verde); border-color:var(--negro); }
+  .filtros { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .filtros button { border:1px solid var(--gris-c); background:#fff; border-radius:999px; padding:6px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  .filtros button.on { background:var(--negro); color:var(--verde); border-color:var(--negro); }
+  .reglas { background:var(--negro); color:#cbd5e0; border-radius:4px; padding:14px 18px; margin-bottom:16px; font-size:13px; }
+  .reglas b { color:var(--verde); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .r { background:#fff; border:1px solid var(--gris-c); border-left:4px solid var(--gris-c); border-radius:4px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+  .r.pos { border-left-color:var(--verde-o); } .r.neu { border-left-color:var(--ambar); } .r.neg { border-left-color:var(--rojo); }
+  .r .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .r h3 { font-size:14px; }
+  .r .tag { font-size:11px; font-weight:600; color:var(--gris); white-space:nowrap; }
+  .r .txt { white-space:pre-wrap; color:var(--gris); flex:1; }
+  .r button { align-self:flex-start; background:var(--verde); border:0; font:inherit; font-weight:700; padding:6px 14px; border-radius:4px; cursor:pointer; }
+  .r button.ok { background:var(--negro); color:var(--verde); }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--negro); color:#fff; padding:10px 18px; border-radius:4px; border-left:4px solid var(--verde); font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  @media (max-width:760px) { .datos { grid-template-columns:1fr 1fr; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="in"><img src="../landing/icon.svg" alt=""><h1>Respuestas a reseñas</h1></div></header>
+<main>
+  <div class="datos">
+    <div><label for="neg">Negocio</label><input id="neg" placeholder="Nombre de tu negocio"></div>
+    <div><label for="cli">Nombre del cliente</label><input id="cli" placeholder="(de la reseña)"></div>
+    <div><label for="det">Algo concreto que mencionó</label><input id="det" placeholder="el corte, el trato…"></div>
+    <div><label for="firma">Firma</label><input id="firma" placeholder="Tu nombre, del equipo"></div>
+  </div>
+
+  <div class="reglas"><b>Reglas:</b> responde en 48 h · siempre en público · nunca discutas · no des datos del cliente · si hay un problema real, lleva la conversación a privado · no ofrezcas regalos ni descuentos a cambio de cambiar la reseña.</div>
+
+  <div class="filtros" id="filtros">
+    <button data-t="" class="on">Todas</button>
+    <button data-t="pos">⭐⭐⭐⭐⭐ Positivas</button>
+    <button data-t="neu">⭐⭐⭐ Neutras</button>
+    <button data-t="neg">⭐ Negativas</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+// {cli} cliente · {neg} negocio · {det} detalle · {firma} firma
+const R = [
+  ['pos','5⭐ con detalle','¡Gracias, {cli}! Nos alegra mucho que te gustara {det}. Te esperamos pronto en {neg}.\n— {firma}'],
+  ['pos','5⭐ sin texto','¡Gracias por tus 5 estrellas, {cli}! Nos ayuda mucho. ¡Hasta la próxima!\n— {firma}'],
+  ['pos','Cliente habitual','{cli}, gracias por seguir confiando en nosotros. Clientes como tú hacen que {neg} merezca la pena. ¡Nos vemos pronto!\n— {firma}'],
+  ['pos','Menciona a alguien del equipo','¡Gracias, {cli}! Se lo hemos dicho al equipo y le ha hecho mucha ilusión. Encantados de verte otra vez.\n— {firma}'],
+  ['neu','4⭐ con pequeña queja','Gracias por tu reseña, {cli}. Nos alegra que te gustara {det}, y tomamos nota de lo que comentas para mejorar. Esperamos que la próxima sea de 5.\n— {firma}'],
+  ['neu','3⭐ sin explicación','Gracias por tu valoración, {cli}. Nos gustaría saber qué podemos mejorar: si te apetece, cuéntanoslo en persona o por teléfono. Queremos que salgas contento de {neg}.\n— {firma}'],
+  ['neu','Esperó demasiado','Gracias, {cli}, y perdona la espera. Ese día fue complicado, pero no es excusa. Estamos ajustando las citas para que no vuelva a pasar.\n— {firma}'],
+  ['neg','Mala experiencia general','Hola {cli}. Sentimos de verdad que tu visita no fuera como esperabas. No es lo que queremos para nadie en {neg}. ¿Nos escribes o llamas para contarnos qué pasó y poder arreglarlo?\n— {firma}'],
+  ['neg','Queja de trato','Hola {cli}. Lamentamos que te sintieras así. El trato es lo más importante para nosotros y lo vamos a hablar con el equipo. Si quieres contarnos más, estamos a tu disposición en privado.\n— {firma}'],
+  ['neg','Queja de precio','Hola {cli}, gracias por tu opinión. Entendemos lo que dices. Nuestros precios incluyen {det}, pero queremos que sientas que vale la pena: si quieres, lo hablamos en persona.\n— {firma}'],
+  ['neg','1⭐ sin texto','Hola {cli}. Vemos tu valoración y nos gustaría entender qué ha fallado. Si nos lo cuentas, haremos lo posible por mejorarlo.\n— {firma}'],
+  ['neg','No reconocemos al cliente','Hola {cli}. No encontramos tu visita en nuestras citas y nos preocupa. ¿Podrías escribirnos con la fecha para revisarlo? Queremos aclararlo.\n— {firma}'],
+];
+const $ = s => document.querySelector(s);
+let filtro = '';
+const vals = () => ({ cli:$('#cli').value.trim() || '[nombre]', neg:$('#neg').value.trim() || '[negocio]', det:$('#det').value.trim() || '[detalle]', firma:$('#firma').value.trim() || 'El equipo' });
+const rellenar = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function pintar() {
+  const v = vals();
+  $('#grid').innerHTML = R.map((r, i) => [r, i]).filter(([r]) => !filtro || r[0] === filtro).map(([[t, titulo, txt], i]) => `
+    <div class="r ${t}"><div class="top"><h3>${titulo}</h3><span class="tag">${{pos:'Positiva', neu:'Neutra', neg:'Negativa'}[t]}</span></div>
+    <div class="txt">${esc(rellenar(txt, v))}</div><button data-i="${i}">Copiar</button></div>`).join('');
+}
+$('#grid').onclick = async e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  const t = rellenar(R[b.dataset.i][2], vals());
+  try { await navigator.clipboard.writeText(t); } catch (err) { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  b.textContent = '✓ Copiado'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1500);
+  const el = $('#toast'); el.textContent = 'Copiado. Pégalo en Google y revísalo antes de publicar.'; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200);
+};
+$('#filtros').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtro = b.dataset.t; document.querySelectorAll('#filtros button').forEach(x => x.classList.toggle('on', x === b)); pintar(); };
+['#neg', '#cli', '#det', '#firma'].forEach(s => $(s).addEventListener('input', pintar));
+pintar();
+</script>
+</body>
+</html>

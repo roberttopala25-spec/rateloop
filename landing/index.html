@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src https://aeonucsxndgctjfjqfha.supabase.co">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rateloop · Más estrellas. Más clientes.</title>
+  <meta name="description" content="Gestión de reputación en Google Maps para negocios locales. €80/mes, primer mes gratis.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Marca (Rateloop Brand Guide v1.0) ---- */
+    :root {
+      --verde: #00FF41;
+      --verde-oscuro: #00AA2E;
+      --negro: #1a1a1a;
+      --blanco: #FFFFFF;
+      --gris-oscuro: #2d3748;
+      --gris-claro: #E2E8F0;
+      --sombra: 0 2px 8px rgba(0,0,0,0.1);
+      --radio: 4px;
+    }
+
+    /* ---------- AJUSTA AQUÍ TUS DATOS ---------- */
+    /* WhatsApp: cambia 34651165046 en los enlaces wa.me (busca "34651165046") */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, Montserrat, Ubuntu, -apple-system, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      color: var(--negro); background: var(--blanco);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Botones: verde neón con texto negro (contraste 15:1) */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--verde); color: var(--negro);
+      font-weight: 700; font-size: 16px; text-decoration: none;
+      padding: 16px 32px; border-radius: var(--radio);
+      border: 2px solid var(--verde);
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .btn:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid var(--negro); outline-offset: 3px; }
+    .btn-ghost { background: transparent; color: var(--blanco); border-color: var(--blanco); }
+    .btn-ghost:hover { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+
+    .label {
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--gris-oscuro);
+    }
+
+    /* ---- Header ---- */
+    header { border-bottom: 1px solid var(--gris-claro); background: var(--blanco); position: sticky; top: 0; z-index: 10; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 24px; letter-spacing: -.02em; }
+    .logo img { width: 36px; height: 36px; }
+    header .btn { padding: 10px 20px; font-size: 14px; }
+
+    /* ---- Hero (negro + verde) ---- */
+    .hero { background: var(--negro); color: var(--blanco); padding: 96px 0 88px; position: relative; overflow: hidden; }
+    .hero::before { /* grilla de fondo muy sutil */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+    .hero .label { color: var(--verde); }
+    .hero h1 { font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; margin: 16px 0 24px; }
+    .hero h1 em { font-style: normal; color: var(--verde); }
+    .hero p.lead { font-size: 18px; color: #cbd5e0; max-width: 520px; margin-bottom: 32px; }
+    .hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero .nota { margin-top: 16px; font-size: 14px; color: #a0aec0; }
+
+    /* Tarjeta "antes / después" (ilustrativa, no datos reales) */
+    .card-maps {
+      background: var(--blanco); color: var(--negro); border-radius: 8px;
+      box-shadow: 0 0 0 2px var(--verde), 0 24px 48px rgba(0,0,0,.4);
+      padding: 24px;
+    }
+    .card-maps .label { color: var(--gris-oscuro); }
+    .card-maps .fila { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gris-claro); }
+    .card-maps .fila:last-of-type { border-bottom: 0; }
+    .card-maps .num { font-size: 36px; font-weight: 700; letter-spacing: -.02em; }
+    .card-maps .num small { font-size: 16px; font-weight: 500; color: var(--gris-oscuro); }
+    .estrellas { color: #f6b100; letter-spacing: 2px; font-size: 18px; }
+    .estrellas .off { color: var(--gris-claro); }
+    .flecha { display: flex; justify-content: center; margin: 4px 0; }
+    .flecha span { background: var(--verde); color: var(--negro); font-weight: 700; font-size: 12px; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: .06em; }
+    .card-maps .pie { font-size: 12px; color: var(--gris-oscuro); margin-top: 8px; }
+
+    /* ---- Secciones ---- */
+    section { padding: 88px 0; }
+    section h2 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: 8px 0 16px; }
+    section .intro { color: var(--gris-oscuro); max-width: 600px; margin-bottom: 48px; font-size: 18px; }
+
+    /* Problema */
+    .problema { background: #f7fafc; border-bottom: 1px solid var(--gris-claro); }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .item {
+      background: var(--blanco); border: 1px solid var(--gris-claro); border-radius: var(--radio);
+      padding: 32px; box-shadow: var(--sombra);
+    }
+    .item .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--negro); color: var(--verde); display: grid; place-items: center; font-weight: 700; margin-bottom: 16px; }
+    .item h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .item p { color: var(--gris-oscuro); }
+
+    /* Plan 4 semanas */
+    .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 2px solid var(--negro); border-radius: var(--radio); overflow: hidden; }
+    .paso { padding: 32px 24px; border-right: 2px solid var(--negro); }
+    .paso:last-child { border-right: 0; background: var(--negro); color: var(--blanco); }
+    .paso .sem { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .paso:last-child .sem { color: var(--verde); }
+    .paso h3 { font-size: 20px; margin: 8px 0 12px; }
+    .paso ul { list-style: none; }
+    .paso li { padding-left: 20px; position: relative; margin-bottom: 8px; font-size: 15px; color: var(--gris-oscuro); }
+    .paso:last-child li { color: #cbd5e0; }
+    .paso li::before { content: "↑"; position: absolute; left: 0; font-weight: 700; color: var(--verde-oscuro); }
+    .paso:last-child li::before { color: var(--verde); }
+
+    /* Auditoría */
+    .auditoria .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .check { list-style: none; border: 1px solid var(--gris-claro); border-radius: var(--radio); }
+    .check li { display: flex; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--gris-claro); }
+    .check li:last-child { border-bottom: 0; }
+    .check li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: var(--negro); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+
+    /* Precio */
+    .precio { background: var(--negro); color: var(--blanco); }
+    .precio .label { color: var(--verde); }
+    .precio .intro { color: #cbd5e0; }
+    .plan {
+      max-width: 520px; margin: 0 auto; background: var(--blanco); color: var(--negro);
+      border-radius: 8px; padding: 40px; box-shadow: 0 0 0 2px var(--verde);
+      text-align: left;
+    }
+    .plan .cifra { font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+    .plan .cifra small { font-size: 18px; font-weight: 500; color: var(--gris-oscuro); letter-spacing: 0; }
+    .plan .badge { display: inline-block; background: var(--verde); color: var(--negro); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+    .plan ul { list-style: none; margin: 24px 0 32px; }
+    .plan li { padding: 10px 0; border-bottom: 1px solid var(--gris-claro); display: flex; gap: 12px; }
+    .plan li::before { content: "✓"; font-weight: 700; color: var(--verde-oscuro); }
+    .plan .btn { width: 100%; justify-content: center; }
+    .plan .letra { font-size: 14px; color: var(--gris-oscuro); margin-top: 16px; text-align: center; }
+    .precio .centro { text-align: center; }
+    .precio .centro .intro { margin-left: auto; margin-right: auto; }
+
+    /* FAQ */
+    .faq details { border-bottom: 1px solid var(--gris-claro); padding: 20px 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-weight: 700; font-size: 24px; line-height: 1; color: var(--verde-oscuro); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { color: var(--gris-oscuro); margin-top: 12px; max-width: 720px; }
+
+    /* CTA final */
+    .final { text-align: center; border-top: 4px solid var(--verde); }
+    .final h2 { font-size: 44px; }
+    .final .intro { margin: 0 auto 32px; }
+
+    footer { background: var(--negro); color: #a0aec0; padding: 32px 0; font-size: 14px; border-top: 4px solid var(--verde); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    footer .logo { color: var(--blanco); font-size: 18px; }
+    footer .logo img { width: 28px; height: 28px; }
+
+    /* ---- Móvil ---- */
+    @media (max-width: 860px) {
+      .hero { padding: 64px 0; }
+      .hero .wrap, .auditoria .wrap { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 38px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .pasos { grid-template-columns: 1fr 1fr; }
+      .paso:nth-child(2) { border-right: 0; }
+      .paso:nth-child(-n+2) { border-bottom: 2px solid var(--negro); }
+      section { padding: 64px 0; }
+      section h2, .final h2 { font-size: 30px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .pasos { grid-template-columns: 1fr; }
+      .paso { border-right: 0; border-bottom: 2px solid var(--negro); }
+      .paso:last-child { border-bottom: 0; }
+      header .btn { display: none; }
+      .plan { padding: 28px 20px; }
+      .plan .cifra { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logotipo-claro.svg" alt="Rateloop" style="width:auto;height:26px"></a>
+    <a class="btn" href="https://wa.me/34651165046?text=Hola%2C%20quiero%20la%20auditor%C3%ADa%20gratis%20de%20mi%20negocio" target="_blank" rel="noopener">Auditoría gratis</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="label">Reputación en Google Maps</span>
+        <h1>Más estrellas.<br><em>Más clientes.</em></h1>
+        <p class="lead">Tus clientes te buscan en Google antes de entrar por la puerta. Nos encargamos de que lo que vean les convenza. Tú sigues con tu negocio.</p>
+        <div class="ctas">
+          <a class="btn" href="https://wa.me/34651165046?text=Hola%2C%20quiero%20la%20auditor%C3%ADa%20gratis%20de%20mi%20negocio" target="_blank" rel="noopener">Empieza gratis esta semana →</a>
+          <a class="btn btn-ghost" href="#como">Cómo funciona</a>
+        </div>
+        <p class="nota">Primer mes gratis · Luego €80/mes · Sin permanencia</p>
+      </div>
+
+      <div class="card-maps" aria-label="Ejemplo ilustrativo de mejora en Google Maps">
+        <span class="label">Tu ficha en Google Maps</span>
+        <div class="fila">
+          <div>
+            <div class="label">Hoy</div>
+            <div class="estrellas">★★★★<span class="off">★</span></div>
+          </div>
+          <div class="num">3.7 <small>· 38 reseñas</small></div>
+        </div>
+        <div class="flecha"><span>↑ 30 días con Rateloop</span></div>
+        <div class="fila">
+          <div>
+            <div class="label">Objetivo</div>
+            <div class="estrellas">★★★★★</div>
+          </div>
+          <div class="num">4.5+ <small>· 60+ reseñas</small></div>
+        </div>
+        <p class="pie">Ejemplo ilustrativo. Cada negocio parte de un punto distinto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMA -->
+  <section class="problema">
+    <div class="wrap">
+      <span class="label">El problema</span>
+      <h2>Tu competencia no es mejor. Tiene mejores reseñas.</h2>
+      <p class="intro">Si tu ficha se queda atrás, los clientes eligen al de al lado sin conocerte.</p>
+      <div class="grid-3">
+        <div class="item">
+          <div class="ico">1</div>
+          <h3>Pocas reseñas nuevas</h3>
+          <p>La última es de hace semanas. Google y tus clientes lo notan.</p>
+        </div>
+        <div class="item">
+          <div class="ico">2</div>
+          <h3>Reseñas negativas sin respuesta</h3>
+          <p>Una mala reseña sin contestar pesa más que diez buenas.</p>
+        </div>
+        <div class="item">
+          <div class="ico">3</div>
+          <h3>Ficha incompleta</h3>
+          <p>Horarios viejos, pocas fotos, categorías mal puestas. Apareces menos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CÓMO FUNCIONA -->
+  <section id="como">
+    <div class="wrap">
+      <span class="label">Cómo funciona</span>
+      <h2>Tu primer mes, semana a semana</h2>
+      <p class="intro">Sin experiencia previa. Tú nos das acceso y nosotros nos encargamos.</p>
+      <div class="pasos">
+        <div class="paso">
+          <div class="sem">Semana 1</div>
+          <h3>Auditoría</h3>
+          <ul>
+            <li>Revisamos tu ficha de Google</li>
+            <li>Analizamos 3 competidores cercanos</li>
+            <li>Anotamos tu punto de partida</li>
+          </ul>
+        </div>
+        <div class="paso">
+          <div class="sem">Semana 2</div>
+          <h3>Captación</h3>
+          <ul>
+            <li>QR, WhatsApp o tarjeta para pedir reseñas</li>
+            <li>Mensaje listo para tus clientes</li>
+            <li>Completamos tu ficha</li>
+          </ul>
+        </div>
+        <div class="paso">
+          <div class="sem">Semana 3</div>
+          <h3>Gestión</h3>
+          <ul>
+            <li>Respondemos todas las reseñas</li>
+            <li>Medimos reseñas nuevas cada semana</li>
+            <li>Revisamos tus datos en redes</li>
+          </ul>
+        </div>
+        <div class="paso">
+          <div class="sem">Semana 4</div>
+          <h3>Resultados</h3>
+          <ul>
+            <li>Informe: estrellas antes y después</li>
+            <li>Tu posición frente a la competencia</li>
+            <li>Decides si sigues</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AUDITORÍA GRATIS -->
+  <section class="auditoria problema">
+    <div class="wrap">
+      <div>
+        <span class="label">Gratis, sin compromiso</span>
+        <h2>Te decimos qué falla en tu ficha</h2>
+        <p class="intro" style="margin-bottom:32px">En 10 minutos revisamos tu perfil de Google Maps y te mandamos por WhatsApp los fallos más claros. Aunque no contrates.</p>
+        <a class="btn" href="https://wa.me/34651165046?text=Hola%2C%20quiero%20la%20auditor%C3%ADa%20gratis%20de%20mi%20negocio" target="_blank" rel="noopener">Pide tu auditoría gratis →</a>
+      </div>
+      <ul class="check">
+        <li>Categorías y descripción del negocio</li>
+        <li>Horarios, teléfono y dirección iguales en Google, Instagram y web</li>
+        <li>Ritmo de reseñas nuevas en el último mes</li>
+        <li>Reseñas sin responder (sobre todo las negativas)</li>
+        <li>Fotos: cuántas hay y si son recientes</li>
+        <li>Preguntas sin contestar y fichas duplicadas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. PRECIO -->
+  <section class="precio" id="precio">
+    <div class="wrap centro">
+      <span class="label">Precio</span>
+      <h2>Un precio. Sin sorpresas.</h2>
+      <p class="intro">Pruébalo un mes entero sin pagar. Si no ves avances, lo dejamos. Sin dramas.</p>
+      <div class="plan">
+        <span class="badge">Primer mes gratis</span>
+        <div class="cifra">€80 <small>/ mes</small></div>
+        <ul>
+          <li>Auditoría completa de tu ficha y tu competencia</li>
+          <li>Sistema para pedir reseñas a tus clientes</li>
+          <li>Respuesta a todas tus reseñas</li>
+          <li>Informe mensual de resultados</li>
+          <li>Contacto directo por WhatsApp</li>
+        </ul>
+        <a class="btn" href="https://wa.me/34651165046?text=Hola%2C%20quiero%20empezar%20el%20mes%20gratis" target="_blank" rel="noopener">Empieza gratis esta semana →</a>
+        <p class="letra">Sin permanencia. Cancelas cuando quieras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <span class="label">Preguntas</span>
+      <h2>Lo que nos suelen preguntar</h2>
+      <details>
+        <summary>¿Compráis reseñas o las inventáis?</summary>
+        <p>No. Nunca. Las reseñas falsas van contra las normas de Google y pueden hacer que te borren la ficha. Solo conseguimos reseñas reales de tus clientes reales, pidiéndoselas en el momento justo.</p>
+      </details>
+      <details>
+        <summary>¿Qué tengo que hacer yo?</summary>
+        <p>Darnos acceso a tu ficha de Google y enseñar a tu equipo a pedir la reseña (te damos el mensaje y el QR). Del resto nos encargamos nosotros.</p>
+      </details>
+      <details>
+        <summary>¿Cuándo veo resultados?</summary>
+        <p>Las primeras reseñas nuevas suelen llegar en la segunda semana. El informe del mes 1 te enseña la diferencia con números.</p>
+      </details>
+      <details>
+        <summary>¿Hay permanencia?</summary>
+        <p>No. Pagas mes a mes y lo dejas cuando quieras. El primer mes es gratis.</p>
+      </details>
+      <details>
+        <summary>¿Para qué negocios funciona?</summary>
+        <p>Negocios locales con clientes que pasan por la puerta: restaurantes, bares, peluquerías, estética, clínicas, fisios, talleres, tiendas, gimnasios, academias y veterinarios.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. CTA FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2>¿Empezamos?</h2>
+      <p class="intro">Escríbenos el nombre de tu negocio. Te contestamos hoy con tu auditoría gratis.</p>
+      <a class="btn" href="https://wa.me/34651165046?text=Hola%2C%20quiero%20la%20auditor%C3%ADa%20gratis%20de%20mi%20negocio" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logotipo-oscuro.svg" alt="Rateloop" style="width:auto;height:20px"></a>
+    <span>Más estrellas. Más clientes. · © 2026 Rateloop</span>
+  </div>
+</footer>
+
+</body>
+</html>
